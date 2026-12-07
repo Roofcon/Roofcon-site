@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+  <script>
+    /* Toujours afficher la dernière version de cette page (cache GitHub de 10 minutes) */
+    (function () {
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        var fromCache = nav && nav.transferSize === 0 && nav.decodedBodySize > 0;
+        var key = "roofcon-refresh:" + location.pathname;
+        var last = Number(sessionStorage.getItem(key) || 0);
+
+        if (!fromCache || Date.now() - last < 15000) return;
+
+        var url = location.href.split("#")[0];
+
+        fetch(url, { cache: "only-if-cached", mode: "same-origin" })
+          .then(function (r) { return r.text(); })
+          .then(function (oldHtml) {
+            return fetch(url, { cache: "no-cache" })
+              .then(function (r) { return r.text(); })
+              .then(function (newHtml) {
+                if (newHtml !== oldHtml) {
+                  sessionStorage.setItem(key, String(Date.now()));
+                  location.reload();
+                }
+              });
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
