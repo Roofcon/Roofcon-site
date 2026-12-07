@@ -2706,6 +2706,48 @@ function render(){
 
 }
 
+/* LANGUE DE LA PAGE PRÉCÉDENTE DU SITE */
+
+function langFromPreviousPage(){
+
+  try {
+
+    // Seulement quand on arrive par un lien (pas après F5 ou « retour »)
+    const nav = performance.getEntriesByType('navigation')[0];
+    if(nav && nav.type !== 'navigate') return null;
+
+    if(!document.referrer) return null;
+
+    const previous = new URL(document.referrer);
+    if(previous.origin !== window.location.origin) return null;
+
+    const path = previous.pathname.replace(/^\/+|\/+$/g, '');
+    if(path === '') return null;
+
+    const firstPart = path.split('/')[0];
+
+    const germanPages = [
+      'de',
+      'leistungen',
+      'referenzen',
+      'aktuelle-projekte',
+      'karriere',
+      'kontakt',
+      'wer-sind-wir',
+      'wer-wir-sind',
+      'impressum.html',
+      'datenschutz.html',
+      'cookies.html'
+    ];
+
+    return germanPages.includes(firstPart) ? 'de' : 'fr';
+
+  } catch(error) {
+    return null;
+  }
+
+}
+
 /* CHARGEMENT */
 
 fetch('/content.json?v='+Date.now())
@@ -2765,11 +2807,12 @@ fetch('/content.json?v='+Date.now())
     localStorage.setItem('roofconLang', 'fr');
 
   } else if (currentPath === '') {
-    // Page d'accueil : conserver la langue demandée
-    // ou celle déjà enregistrée.
+    // Page d'accueil : langue demandée dans l'adresse,
+    // sinon langue de la page du site d'où vient le visiteur,
+    // sinon langue déjà enregistrée.
     LANG = (requestedLang === 'de' || requestedLang === 'fr')
       ? requestedLang
-      : (localStorage.getItem('roofconLang') || 'fr');
+      : (langFromPreviousPage() || localStorage.getItem('roofconLang') || 'fr');
 
     localStorage.setItem('roofconLang', LANG);
 
