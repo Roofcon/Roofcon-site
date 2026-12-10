@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>Aktuelle Projekte | Baustellen von ROOFCON in Luxemburg</title>
-  <meta name="description" content="Entdecken Sie die aktuellen Bauprojekte der ROOFCON-Teams in Luxemburg und der Großregion.">
+  <meta name="description" content="Entdecken Sie die aktuellen Bauprojekte, die von den Teams von ROOFCON in Luxemburg realisiert werden.">
   <meta name="robots" content="index, follow">
-
   <link rel="canonical" href="https://roof-con.com/aktuelle-projekte/">
   <link rel="alternate" hreflang="fr" href="https://roof-con.com/projets-en-cours/">
   <link rel="alternate" hreflang="de" href="https://roof-con.com/aktuelle-projekte/">
@@ -17,12 +16,12 @@
   <meta property="og:site_name" content="ROOFCON">
   <meta property="og:url" content="https://roof-con.com/aktuelle-projekte/">
   <meta property="og:title" content="Aktuelle Projekte | Baustellen von ROOFCON in Luxemburg">
-  <meta property="og:description" content="Entdecken Sie die aktuellen Bauprojekte der ROOFCON-Teams in Luxemburg und der Großregion.">
+  <meta property="og:description" content="Entdecken Sie die aktuellen Projekte der ROOFCON-Teams in Luxemburg.">
   <meta property="og:image" content="https://roof-con.com/images/projets-en-cours/current-project-1791179907640-1791549024832-ccv5ci.jpeg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Aktuelle Projekte | ROOFCON">
-  <meta name="twitter:description" content="Entdecken Sie die aktuellen Bauprojekte der ROOFCON-Teams in Luxemburg und der Großregion.">
+  <meta name="twitter:description" content="Entdecken Sie die aktuellen Projekte der ROOFCON-Teams in Luxemburg.">
 
   <script type="application/ld+json">
   {
@@ -30,7 +29,7 @@
     "@type": "WebPage",
     "name": "Aktuelle Projekte | ROOFCON",
     "url": "https://roof-con.com/aktuelle-projekte/",
-    "description": "Entdecken Sie die aktuellen Bauprojekte der ROOFCON-Teams in Luxemburg und der Großregion.",
+    "description": "Entdecken Sie die aktuellen Bauprojekte, die von den Teams von ROOFCON in Luxemburg realisiert werden.",
     "inLanguage": "de",
     "isPartOf": {
       "@type": "WebSite",
@@ -82,25 +81,50 @@
       margin:auto;
     }
 
-     
-/* BARRE SUPÉRIEURE */
-.top {
+    /* ÉLARGIR LA ZONE DES PROJETS */
+.projects .container {
+  width: 96%;
+  max-width: 1500px;
+  margin: auto;
+}
+    
+     .top {
+  display: block;
   background: var(--black);
   color: #ddd;
   font-size: 14px;
   padding: 8px 0;
 }
 
-.top-inner {
+   .top-inner {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 15px;
 }
 
-.top a {
-  color: inherit;
-  text-decoration: none;
+    .top a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+.top {
+  font-size: 14px;
+}
+
+.top-contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+/* BARRE SUPÉRIEURE */
+.top-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
 }
 
 .top-contact {
@@ -114,31 +138,39 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   width: 16px;
   height: 16px;
-  flex-shrink: 0;
+  color: inherit;
+  text-decoration: none;
 }
 
 .top-social svg {
-  width: 16px;
-  height: 16px;
-  max-width: 16px;
-  max-height: 16px;
-  display: block;
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
 }
 
 .top-social:hover {
   color: var(--brown2);
+  text-decoration: none;
 }
-
-/* HEADER */
+    
+  /* =========================================
+   HEADER — STYLE ÉPURÉ ROOFCON
+========================================= */
 
 header {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
   z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
 }
 
 .nav {
@@ -148,18 +180,21 @@ header {
   gap: 35px;
 }
 
+/* LOGO */
+
 .nav-logo {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  text-decoration: none;
 }
 
-.logo {
+.nav-logo img {
+  display: block;
   width: 175px;
   height: auto;
-  display: block;
 }
+
+/* NAVIGATION */
 
 .menu {
   display: flex;
@@ -176,35 +211,38 @@ header {
   color: var(--black);
   text-decoration: none;
   white-space: nowrap;
-  transition: color .2s ease, background-color .2s ease;
+  transition: color .2s ease;
 }
 
-.menu a:not(.cta)::after {
+.menu a::after {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
-  bottom: -6px;
+  bottom: -7px;
+  width: 0;
   height: 1px;
   background: var(--brown);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .25s ease;
+  transition: width .2s ease;
 }
 
-.menu a:not(.cta):hover {
+.menu a:hover {
   color: var(--brown);
 }
 
-.menu a:not(.cta):hover::after {
-  transform: scaleX(1);
+.menu a:hover::after {
+  width: 100%;
 }
+
+/* BOUTON CONTACT */
 
 .menu .cta {
   background: var(--brown);
   color: #fff;
   padding: 11px 18px;
-  transition: background-color .2s ease;
+}
+
+.menu .cta::after {
+  display: none;
 }
 
 .menu .cta:hover {
@@ -212,10 +250,12 @@ header {
   color: #fff;
 }
 
+/* LANGUES */
+
 .lang {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
 }
 
@@ -223,48 +263,72 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
+  min-width: 34px;
   height: 30px;
+  padding: 0 8px;
+
   border: 1px solid var(--line);
   background: #fff;
   color: var(--black);
+
   font-size: 11px;
   font-weight: 700;
-  text-decoration: none;
+
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
+}
+
+.lang a:hover {
+  border-color: var(--brown);
+  color: var(--brown);
 }
 
 .lang a.active {
   background: var(--brown);
-  color: #fff;
   border-color: var(--brown);
+  color: #fff;
 }
+
+/* MENU MOBILE */
 
 .mobile-menu-button {
   display: none;
 }
 
-/* TABLETTE */
+
+/* =========================================
+   TABLETTE
+========================================= */
 
 @media (max-width: 1100px) {
-  .nav {
-    gap: 20px;
-  }
 
-  .logo {
-    width: 165px;
+  .nav {
+    gap: 22px;
   }
 
   .menu {
-    gap: 16px;
+    gap: 18px;
     font-size: 12px;
   }
+
+  .nav-logo img {
+    width: 165px;
+  }
+
 }
 
-/* MOBILE */
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 750px) {
-  .top {
-    display: none;
+
+  header {
+    position: sticky;
+    top: 0;
   }
 
   .nav {
@@ -273,7 +337,7 @@ header {
     gap: 0;
   }
 
-  .logo {
+  .nav-logo img {
     width: 145px;
   }
 
@@ -282,41 +346,43 @@ header {
     margin-right: 10px;
   }
 
-  .lang a {
-    width: 32px;
-    height: 29px;
-    font-size: 10px;
-  }
-
   .mobile-menu-button {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 42px;
     height: 42px;
+
     border: 1px solid var(--line);
     background: #fff;
     color: var(--black);
+
     cursor: pointer;
+
     font-size: 25px;
     line-height: 1;
   }
 
   .menu {
     display: none;
+
     position: absolute;
     top: 74px;
     left: 0;
     right: 0;
-    margin-left: 0;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 0;
+    margin: 0;
+
     background: #fff;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 0;
-    box-shadow: 0 10px 25px rgba(0,0,0,.1);
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.08);
   }
 
   .menu.mobile-open {
@@ -324,173 +390,324 @@ header {
   }
 
   .menu a {
-    display: block;
     width: 100%;
     padding: 15px 24px;
-    font-size: 15px;
+
     border-bottom: 1px solid #eee;
+
+    font-size: 14px;
   }
 
-  .menu a:not(.cta)::after {
+  .menu a::after {
     display: none;
   }
 
-  .menu a:hover {
-    background: var(--cream);
-    color: var(--brown);
+  .menu a:last-child {
+    border-bottom: none;
   }
 
   .menu .cta {
+    margin: 10px 16px;
     width: auto;
-    margin: 8px 16px;
     text-align: center;
   }
+  
 }
     
-    /* AKTUELLE PROJEKTE */
+
+/* =========================================
+   PAGE PROJETS EN COURS
+   DESIGN IDENTIQUE À LA PAGE EMPLOI
+========================================= */
+
+/* SECTION PRINCIPALE */
 
 .current-projects {
-  display: block;
-  position: relative;
-  background: #ffffff;
-  color: #211f20;
-  padding: 75px 0 130px;
+  background: #fff;
+  color: var(--black);
+  padding: 76px 0 100px;
   overflow: hidden;
 }
 
-    /* INTRO — MÊME DESIGN QUE RÉALISATIONS */
+.current-projects > .container {
+  width: min(1360px, 88%);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+/* INTRODUCTION */
 
 .about-intro {
   width: 100%;
   max-width: none;
-  margin: 0 auto 70px;
-  text-align: center;
+  margin: 0 auto 55px;
+  text-align: left;
 }
 
 .about-intro .kicker {
-  display: block;
-color: var(--brown);
-  font-size: 11px;
-  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 16px;
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
-  margin-bottom: 18px;
+}
+
+.about-intro .kicker::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 1px;
+  background: var(--line);
 }
 
 .about-intro h1 {
-  margin: 0 auto 25px;
-color: #211f20;
-  font-size: clamp(38px, 5vw, 66px);
-  line-height: 1.03;
+  max-width: 900px;
+  margin: 0 0 22px;
+  color: #111;
+  font-size: clamp(38px, 4.2vw, 58px);
+  line-height: 1.08;
   letter-spacing: -.035em;
-  font-weight: 700;
+  font-weight: 500;
+  text-align: left;
 }
 
 .about-intro p {
+  max-width: 850px;
+  margin: 0;
+  color: #484848;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* GRILLE DES PROJETS */
+
+.current-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 42px;
+  row-gap: 48px;
+  align-items: stretch;
+}
+
+/* CARTES : IMAGE À GAUCHE, TEXTE À DROITE */
+
+.current-project {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(150px, .9fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 25px;
+
   width: 100%;
-  max-width: none;
-  margin: 0 auto;
-color: #706b67;
-  font-size: 18px;
-  line-height: 1.75;
-}
-   
+  min-width: 0;
+  min-height: 320px;
+  aspect-ratio: auto;
 
-    .current-projects-grid {
-      display:grid;
-      grid-template-columns:repeat(2,1fr);
-      gap:20px;
-    }
+  padding: 0;
+  overflow: hidden;
 
-    .current-project {
-      position:relative;
-      display:block;
-      min-height:520px;
-      overflow:hidden;
-      background:#292725;
-      color:inherit;
-      cursor:pointer;
-      border:0;
-      padding:0;
-      text-align:left;
-      width:100%;
-      transition:transform .45s ease,box-shadow .45s ease;
-    }
+  border: none;
+  border-radius: 0;
+  background: #fff;
+  color: var(--black);
 
-    .current-project:hover {
-      transform:translateY(-6px);
-      box-shadow:0 22px 50px rgba(0,0,0,.30);
-    }
+  text-align: left;
+  cursor: pointer;
 
-    .current-project img {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
-  transition:transform .8s cubic-bezier(.2,.65,.2,1);
+  transition: none;
 }
 
-    .current-project:hover img { transform:scale(1.045); }
+.current-project:hover {
+  transform: none;
+  box-shadow: none;
+}
 
-    .current-project-overlay {
-      position:absolute;
-      inset:0;
-      background:linear-gradient(
-        to top,
-        rgba(12,11,10,.94) 0%,
-        rgba(12,11,10,.62) 28%,
-        rgba(12,11,10,.20) 62%,
-        rgba(12,11,10,.02) 100%
-      );
-      z-index:1;
-    }
+/* IMAGE */
 
-    .current-project-content {
-      position:absolute;
-      left:36px;
-      right:36px;
-      bottom:34px;
-      z-index:2;
-      color:#fff;
-    }
+.current-project img {
+  position: relative;
+  inset: auto;
 
-    .current-project-content h2 {
-      margin:0 0 14px;
-      color:#fff;
-      font-size:clamp(27px,3vw,40px);
-      line-height:1.04;
-      font-weight:700;
-      letter-spacing:-.025em;
-      text-shadow:0 2px 8px rgba(0,0,0,.30);
-    }
+  display: block;
+  width: 100%;
+  height: 320px;
 
-    .current-project-content p {
-      max-width:600px;
-      margin:0;
-      color:rgba(255,255,255,.82);
-      font-size:14px;
-      line-height:1.7;
-    }
+  object-fit: contain;
+  object-position: center;
 
-    .current-project-content::after {
-      content:var(--project-link-text, "PROJEKT ANSEHEN  →");
-      display:inline-block;
-      margin-top:25px;
-      color:rgba(255,255,255,.82);
-      font-size:10px;
-      font-weight:800;
-      letter-spacing:.16em;
-      transition:transform .35s ease,color .35s ease;
-    }
+  background: #fff;
 
-    .current-project:hover .current-project-content::after {
-      transform:translateX(7px);
-      color:#fff;
-    }
+  transition: none;
+}
 
-    /* PROJEKTDETAILS */
+.current-project:hover img {
+  transform: none;
+}
+
+/* SUPPRESSION DU VOILE */
+
+.current-project-overlay {
+  display: none;
+}
+
+/* CONTENU À DROITE */
+
+.current-project-content {
+  position: relative;
+  z-index: 2;
+
+  left: auto;
+  right: auto;
+  bottom: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+  padding: 5px 0;
+
+  color: var(--black);
+  pointer-events: none;
+}
+
+/* TITRE */
+
+.current-project-content h2 {
+  margin: 0 0 22px;
+  color: #111;
+
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.02em;
+
+  text-shadow: none;
+}
+
+/* BOUTON VOIR LE PROJET */
+
+.current-project-content::after {
+  content: "VOIR LE PROJET  →";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 0;
+  padding: 12px 19px;
+
+  background: var(--brown);
+  border: 1px solid var(--brown);
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+
+  transition: background .2s ease;
+}
+
+.current-project:hover .current-project-content::after {
+  transform: none;
+  background: #876347;
+  border-color: #876347;
+  color: #fff;
+}
+
+/* PROJET SANS IMAGE */
+
+.current-project:not(:has(img)) {
+  grid-template-columns: 1fr;
+  min-height: 150px;
+}
+
+/* TABLETTES */
+
+@media (max-width: 1000px) {
+  .current-projects {
+    padding: 65px 0 85px;
+  }
+
+  .current-projects-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .current-project {
+    grid-template-columns: minmax(180px, .8fr) minmax(0, 1fr);
+    gap: 28px;
+    min-height: 250px;
+  }
+
+  .current-project img {
+    height: 250px;
+  }
+}
+
+/* MOBILES */
+
+@media (max-width: 750px) {
+  .current-projects {
+    padding: 48px 0 65px;
+  }
+
+  .current-projects > .container {
+    width: 90%;
+  }
+
+  .about-intro {
+    margin-bottom: 35px;
+  }
+
+  .about-intro .kicker {
+    font-size: 10px;
+    margin-bottom: 14px;
+  }
+
+  .about-intro h1 {
+    font-size: clamp(32px, 8vw, 43px);
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .about-intro p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .current-projects-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .current-project {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+  }
+
+  .current-project img {
+    width: 100%;
+    height: 230px;
+  }
+
+  .current-project-content {
+    padding: 20px 0 0;
+  }
+
+  .current-project-content h2 {
+    font-size: 23px;
+    margin-bottom: 16px;
+  }
+}
+
+
+    /* FENÊTRE DE DÉTAIL */
 
     .project-modal {
       position:fixed;
@@ -516,20 +733,42 @@ color: #706b67;
       box-shadow:0 25px 80px rgba(0,0,0,.4);
     }
 
-    .project-modal-close {
-      position:absolute;
-      top:14px;
-      right:14px;
-      z-index:5;
-      width:44px;
-      height:44px;
-      border:0;
-      background:rgba(0,0,0,.75);
-      color:#fff;
-      font-size:30px;
-      line-height:1;
-      cursor:pointer;
-    }
+    
+.project-modal-close {
+  position: sticky;
+  top: 10px;
+  float: right;
+  margin-bottom: -44px;
+  margin-right: 10px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+
+  background: #211f20;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+
+.project-modal-close:hover {
+  background: #a27b5b;
+}
+
+.project-modal-close:focus-visible {
+  outline: 3px solid #c3a080;
+  outline-offset: 3px;
+}
+
 
     .project-modal-image {
       display:block;
@@ -567,7 +806,11 @@ color: #706b67;
       font-size:14px;
     }
 
-    /* FOOTER */
+   
+/* =========================================
+   FOOTER ROOFCON — HORIZONTAL ET ÉPURÉ
+   Tous les textes actuels sont conservés
+========================================= */
 
 footer {
   background: #211f20;
@@ -577,15 +820,27 @@ footer {
   line-height: 1.65;
 }
 
+footer .container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+/* ORGANISATION HORIZONTALE */
+
 .footer-grid {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1.25fr .7fr;
+  align-items: start;
   gap: 28px;
 }
 
+/* LOGO ET DESCRIPTION */
+
 .footer-logo {
-  width: 125px;
   display: block;
+  width: 125px;
+  max-width: 100%;
+  height: auto;
   background: #fff;
   padding: 5px;
   margin-bottom: 12px;
@@ -593,83 +848,117 @@ footer {
 
 #footer-description {
   max-width: 240px;
+  color: #aaa29c;
   font-size: 11px;
   line-height: 1.7;
-  color: #aaa29c;
 }
+
+/* TITRES */
 
 .footer-title {
-  color: var(--brown2);
+  color: #c3a080;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
-  margin-bottom: 10px;
+  margin: 4px 0 9px;
 }
 
+/* COORDONNÉES ET HORAIRES */
+
 .footer-item {
-  margin-bottom: 7px;
+  margin-bottom: 5px;
+  color: #aaa29c;
   overflow-wrap: anywhere;
 }
 
 .footer-item a {
   color: inherit;
   text-decoration: none;
+  transition: color .2s ease;
 }
 
-.footer-item a:hover,
-.footer-social a:hover,
-.footer-legal a:hover {
-  color: var(--brown2);
+.footer-item a:hover {
+  color: #c3a080;
+}
+
+/* RÉSEAUX SOCIAUX DU FOOTER — TEXTE UNIQUEMENT */
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
 }
 
 .footer-social a {
-  display: block;
-  margin-bottom: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
   color: #aaa29c;
   text-decoration: none;
-  font-size: 11px;
+  transition: color .2s ease;
 }
 
-.footer-social svg {
+.footer-social a svg {
   display: none;
 }
+
+.footer-social a:hover {
+  color: #c3a080;
+}
+
+/* COPYRIGHT ET LIENS LÉGAUX */
 
 .footer-bottom {
   border-top: 1px solid #403a37;
   margin-top: 22px;
   padding-top: 12px;
-  color: #817a75;
+  color: #827a75;
   font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .footer-legal {
-  margin-top: 5px;
+  margin-top: 0;
   display: flex;
-  gap: 7px;
   flex-wrap: wrap;
+  gap: 7px;
 }
 
 .footer-legal a {
-  color: #817a75;
+  color: #827a75;
   text-decoration: none;
+  transition: color .2s ease;
 }
 
-/* FOOTER RESPONSIVE */
+.footer-legal a:hover {
+  color: #c3a080;
+}
+
+/* TABLETTE */
 
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .footer-bottom {
-    display: flex;
+    align-items: flex-start;
     flex-direction: column;
-    gap: 5px;
   }
 }
 
+/* MOBILE */
+
 @media (max-width: 600px) {
+  footer {
+    padding: 24px 0 14px;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px 16px;
@@ -678,641 +967,690 @@ footer {
   .footer-logo {
     width: 110px;
   }
-}
-   /* HEADER MOBILE */
-@media (max-width: 750px) {
-  .top {
-    display: none;
+
+  .footer-bottom {
+    margin-top: 18px;
   }
 
-  .nav {
-    min-height: 76px;
-    position: relative;
-  }
-
-  .logo {
-    width: 145px;
-  }
-
-  .mobile-menu-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--black);
-    cursor: pointer;
-    margin-left: auto;
-    font-size: 26px;
-    line-height: 1;
-  }
-
-  .menu {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 8px 0;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, .10);
-    margin-left: 0;
-  }
-
-  .menu.mobile-open {
-    display: flex;
-  }
-
-  .menu a {
-    display: block;
-    width: 100%;
-    padding: 16px 24px;
-    font-size: 15px;
-    border-bottom: 1px solid #eee;
-  }
-
-  .menu a:last-child {
-    border-bottom: 0;
-  }
-
-  .menu a:hover {
-    background: var(--cream);
-    color: var(--brown);
-  }
-
-  .menu .cta {
-    margin: 8px 16px;
-    width: auto;
-    text-align: center;
-  }
-
-  .lang {
-    margin-left: 0;
-    margin-right: 0;
-    order: 0;
-  }
-
-  .nav > a:first-child {
-    margin-right: 0;
-  }
-
-  .nav > .mobile-menu-button {
-    order: 3;
-    margin-left: auto;
-  }
-
-  .nav > .menu {
-    order: 2;
-    margin-left: 0;
-  }
-
-  .lang a {
-    padding: 3px 6px;
-    font-size: 10px;
-    line-height: 1.2;
+  .footer-legal {
+    line-height: 1.9;
   }
 }
 
-/* AJUSTEMENTS PROJETS SUR PETITS ÉCRANS */
-@media (max-width: 650px) {
-  .current-projects {
-    padding: 75px 0 85px;
-  }
-
-  .current-projects .about-intro {
-    margin-bottom: 45px;
-  }
-
-  .current-projects .about-intro h1 {
-    font-size: 43px;
-    line-height: .98;
-    margin-bottom: 20px;
-  }
-
-  .current-projects .about-intro p {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  .current-projects-grid {
-    gap: 14px;
-  }
-
-  .current-project {
-    min-height: 380px;
-  }
-
-  .current-project-content {
-    left: 23px;
-    right: 23px;
-    bottom: 23px;
-  }
-
-  .current-project-content h2 {
-    font-size: 27px;
-    margin-bottom: 11px;
-  }
-
-  .current-project-content p {
-    font-size: 13px;
-    line-height: 1.6;
-  }
-
-  .current-project-content::after {
-    margin-top: 20px;
-    font-size: 9px;
-    letter-spacing: .14em;
-  }
-
-  .current-project-location {
-    font-size: 9px;
-  }
-
-  .project-modal {
-    padding: 12px;
-  }
-
-  .project-modal-panel {
-    max-height: calc(100vh - 24px);
-  }
-
-  .project-modal-content {
-    padding: 28px 22px 30px;
-  }
-}
-
-@media (max-width: 600px) {
-  #current-projects .about-intro {
-    max-width: none;
-    margin-bottom: 70px;
-    text-align: center;
-  }
-
-  #current-projects .about-intro h1 {
-    font-size: clamp(34px, 4vw, 58px);
-    line-height: 1.05;
-    margin-bottom: 25px;
-    letter-spacing: -.02em;
-    max-width: none;
-  }
-
-  #current-projects .about-intro p {
-  max-width: none;
-  color: #706b67;
-  font-size: 18px;
-  line-height: 1.7;
-  margin: 0;
-}
-}
-
-    
 /* =========================================
-   AKTUELLE PROJEKTE — NEUES KARTENDESIGN
-   ANGEPASST AN DIE FRANZÖSISCHE SEITE
-========================================= */
+   OFFRES D'EMPLOI — DESIGN HARMONISÉ
+   ========================================= */
 
-/* HAUPTBEREICH */
-
-#current-projects.current-projects {
-  background: #fff !important;
-  color: var(--black) !important;
-  padding: 0 0 100px !important;
-  overflow: visible !important;
+/* Section générale */
+#jobs.jobs {
+  background: var(--cream, #f5f2ee);
+  padding: 90px 0 110px;
 }
 
-/* INTRO */
-
-#current-projects .about-intro {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 auto 55px !important;
-  padding: 76px 0 0 !important;
-  text-align: left !important;
+/* En-tête : même esprit que les projets en cours */
+#jobs .head {
+  max-width: 900px;
+  margin: 0 auto 55px;
+  text-align: center;
 }
 
-#current-projects .about-intro .kicker {
-  display: flex !important;
-  align-items: center;
-  gap: 18px;
-  color: var(--brown) !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  letter-spacing: .18em;
-  margin-bottom: 16px !important;
+#jobs .head h2 {
+  max-width: 850px;
+  margin: 0 auto 22px;
+  color: #211f20;
 }
 
-#current-projects .about-intro .kicker::after {
-  content: "";
-  display: block;
-  width: 90px;
-  height: 1px;
-  background: var(--line);
+#jobs .head p {
+  max-width: 780px;
+  margin: 0 auto;
+  color: #706b67;
+  line-height: 1.8;
 }
 
-#current-projects .about-intro h1 {
-  max-width: 900px !important;
-  margin: 0 0 22px !important;
-  color: #111 !important;
-  font-size: clamp(38px, 4.2vw, 58px) !important;
-  line-height: 1.08 !important;
-  letter-spacing: -.035em !important;
-  font-weight: 500 !important;
-  text-align: left !important;
+/* Grille des offres */
+#jobs .jobs-grid {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
 }
 
-#current-projects .about-intro p {
-  max-width: 850px !important;
-  margin: 0 !important;
-  color: #484848 !important;
-  font-size: 17px !important;
-  line-height: 1.8 !important;
-}
-
-/* PROJEKTGRID */
-
-#current-projects .current-projects-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 32px !important;
-  align-items: stretch;
-}
-
-/* PROJEKTKARTE */
-
-#current-projects .current-project {
-  position: relative !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) !important;
-  align-items: center;
-  gap: 20px !important;
-
-  width: 100% !important;
+/* Carte d'offre */
+#jobs .job {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  background: #fff;
+  border: 1px solid #e5dfda;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(33, 31, 32, 0.04);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#jobs .job:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(33, 31, 32, 0.10);
+}
+
+/* Galerie et image */
+#jobs .job-gallery {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  overflow: hidden;
+  background: #f5f2ee;
+}
+
+#jobs .job-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform .35s ease;
+}
+
+#jobs .job:hover .job-gallery-image {
+  transform: scale(1.025);
+}
+
+/* Contenu */
+#jobs .job-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 30px;
+}
+
+#jobs .job h3 {
+  margin: 0 0 18px;
+  color: #211f20;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+#jobs .job p {
+  color: #706b67;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+/* Bouton */
+#jobs .job-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 13px 24px;
+  background: #a27b5b;
+  color: #fff;
+  border: 1px solid #a27b5b;
+  text-decoration: none;
+  transition: background .25s ease, border-color .25s ease;
+}
+
+#jobs .job-button:hover {
+  background: #211f20;
+  border-color: #211f20;
+}
+
+/* Tablette */
+@media (max-width: 900px) {
+  #jobs .jobs-grid {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #jobs.jobs {
+    padding: 60px 0 75px;
+  }
+
+  #jobs .head {
+    width: 90%;
+    margin-bottom: 35px;
+  }
+
+  #jobs .jobs-grid {
+    width: 90%;
+    gap: 22px;
+  }
+
+  #jobs .job-gallery {
+    height: 230px;
+  }
+
+  #jobs .job-content {
+    padding: 23px;
+  }
+
+  #jobs .job h3 {
+    font-size: 20px;
+  }
+}
+
+  /* =====================================
+   CARTES PROJETS — CADRE ET TEXTE CENTRÉ
+===================================== */
+
+/* CARTE */
+
+.current-projects-grid .current-project {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr) !important;
+  align-items: stretch !important;
   min-height: 320px !important;
-
   padding: 14px !important;
-  border: 1px solid #e5dfda !important;
-  border-radius: 5px !important;
+  gap: 24px !important;
+
   background: #fff !important;
-  color: var(--black) !important;
+  border: 1px solid #e5dfda !important;
+  border-radius: 3px !important;
+  box-shadow: 0 5px 20px rgba(33, 31, 32, .04) !important;
 
-  overflow: hidden !important;
-  text-align: left;
-  box-shadow: 0 3px 12px rgba(0,0,0,.035) !important;
-  transform: none !important;
-
-  transition: border-color .25s ease,
-              box-shadow .25s ease !important;
+  transition: transform .25s ease, box-shadow .25s ease !important;
 }
 
-#current-projects .current-project:hover {
-  border-color: var(--brown) !important;
-  box-shadow: 0 8px 22px rgba(0,0,0,.07) !important;
-  transform: none !important;
+/* SURVOL */
+
+.current-projects-grid .current-project:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 14px 35px rgba(33, 31, 32, .10) !important;
 }
 
-/* PROJEKTBILD */
+/* IMAGE */
 
-#current-projects .current-project img {
+.current-projects-grid .current-project img {
   position: relative !important;
   inset: auto !important;
   display: block !important;
 
   width: 100% !important;
   height: 290px !important;
-  min-height: 0 !important;
 
   object-fit: contain !important;
   object-position: center !important;
   background: #f5f2ee !important;
-
-  transition: none !important;
 }
 
-#current-projects .current-project:hover img {
-  transform: none !important;
-}
+/* MASQUER LE VOILE */
 
-/* DUNKLER BILDVERLAUF ENTFERNEN */
-
-#current-projects .current-project-overlay {
+.current-projects-grid .current-project-overlay {
   display: none !important;
 }
 
-/* TEXTBEREICH */
+/* CONTENU CENTRÉ */
 
-#current-projects .current-project-content {
+.current-projects-grid .current-project-content {
   position: relative !important;
   inset: auto !important;
+  z-index: 2;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
 
   min-width: 0;
-  padding: 8px 5px !important;
+  height: 100%;
+  padding: 20px !important;
 
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
+  text-align: center !important;
   color: var(--black) !important;
 }
 
-/* PROJEKTTITEL */
+/* TITRE */
 
-#current-projects .current-project-content h2 {
-  margin: 0 0 10px !important;
-  color: #111 !important;
-  font-size: clamp(17px, 1.3vw, 21px) !important;
+.current-projects-grid .current-project-content h2 {
+  margin: 0 0 14px !important;
+  color: #211f20 !important;
+
+  font-size: 21px !important;
   line-height: 1.3 !important;
   font-weight: 500 !important;
-  letter-spacing: -.02em !important;
-  text-shadow: none !important;
+  letter-spacing: -.02em;
+  text-align: center !important;
 }
 
-/* KLEINER PROJEKT-BUTTON */
+/* DESCRIPTION */
 
-#current-projects .current-project-content::after {
-  content: var(--project-link-text, "PROJEKT ANSEHEN  →") !important;
+.current-projects-grid .current-project-content p {
+  margin: 0 0 15px !important;
+  color: #706b67 !important;
+
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  text-align: center !important;
+}
+
+/* BOUTON */
+
+.current-projects-grid .current-project-content::after {
+  content: "VOIR LE PROJET  →";
 
   display: inline-flex !important;
   align-items: center;
+  justify-content: center;
 
   margin-top: 5px !important;
-  padding: 7px 11px !important;
+  padding: 8px 13px !important;
 
   background: var(--brown) !important;
+  border: 1px solid var(--brown) !important;
   color: #fff !important;
-  border: 1px solid var(--brown);
 
   font-size: 10px !important;
-  font-weight: 600 !important;
-  letter-spacing: .06em !important;
-
-  transition: background .2s ease !important;
-}
-
-#current-projects .current-project:hover .current-project-content::after {
-  background: #876347 !important;
-  color: #fff !important;
-  transform: none !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
 }
 
 /* TABLETTE */
 
 @media (max-width: 1000px) {
-  #current-projects .current-projects-grid {
-    grid-template-columns: 1fr !important;
-    gap: 28px !important;
-  }
-
-  #current-projects .current-project {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) !important;
-    min-height: 290px !important;
-  }
-
-  #current-projects .current-project img {
-    height: 260px !important;
+  .current-projects-grid .current-project {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important;
   }
 }
 
 /* MOBILE */
 
-@media (max-width: 750px) {
-  #current-projects.current-projects {
-    padding: 0 0 65px !important;
-  }
-
-  #current-projects .about-intro {
-    padding: 48px 0 0 !important;
-    margin-bottom: 35px !important;
-    text-align: left !important;
-  }
-
-  #current-projects .about-intro h1 {
-    font-size: clamp(32px, 8vw, 43px) !important;
-    line-height: 1.1 !important;
-    margin-bottom: 18px !important;
-  }
-
-  #current-projects .about-intro p {
-    font-size: 15px !important;
-    line-height: 1.7 !important;
-  }
-
-  #current-projects .current-projects-grid {
+@media (max-width: 650px) {
+  .current-projects-grid .current-project {
     grid-template-columns: 1fr !important;
-    gap: 25px !important;
-  }
-
-  #current-projects .current-project {
-    grid-template-columns: 1fr !important;
-    min-height: 0 !important;
     gap: 0 !important;
-    padding: 12px !important;
-  }
-
-  #current-projects .current-project img {
-    width: 100% !important;
-    height: 240px !important;
     min-height: 0 !important;
   }
 
-  #current-projects .current-project-content {
-    padding: 20px 8px 10px !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
+  .current-projects-grid .current-project img {
+    height: 240px !important;
   }
 
-  #current-projects .current-project-content h2 {
+  .current-projects-grid .current-project-content {
+    padding: 24px 15px !important;
+  }
+
+  .current-projects-grid .current-project-content h2 {
     font-size: 20px !important;
   }
 }
 
-  </style>
+/* =========================================
+   MOBILE : MASQUER LA BANDE NOIRE DU HAUT
+   (téléphone, e-mail, réseaux sociaux)
+========================================= */
+
+@media (max-width: 750px) {
+  .top {
+    display: none;
+  }
+}
+  
+    /* =========================
+       PIED DE PAGE ROOFCON — IDENTIQUE SUR TOUTES LES PAGES
+    ========================= */
+
+    footer.site-footer {
+      background: #211f20;
+      color: #aaa29c;
+      padding: 22px 0 12px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .site-footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .site-footer a:hover {
+      color: #c3a080;
+    }
+
+    .sf-main {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .sf-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 0 0 auto;
+    }
+
+    .sf-logo {
+      display: block;
+      width: 96px;
+      height: auto;
+      padding: 4px;
+      background: #fff;
+    }
+
+    .sf-tagline {
+      max-width: 190px;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .sf-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 34px;
+      margin-left: auto;
+    }
+
+    .sf-block span,
+    .sf-block a {
+      display: block;
+    }
+
+    .sf-name {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sf-social {
+      display: flex;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .sf-social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: 1px solid #403a37;
+      border-radius: 50%;
+    }
+
+    .sf-social a:hover {
+      border-color: #c3a080;
+    }
+
+    .sf-social svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .sf-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #403a37;
+      color: #827a75;
+      font-size: 10px;
+    }
+
+    .sf-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+
+    .sf-legal a {
+      color: #827a75;
+    }
+
+    @media (max-width: 900px) {
+      .sf-main {
+        flex-wrap: wrap;
+        gap: 18px 24px;
+      }
+
+      .sf-info {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .sf-social {
+        margin-left: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      footer.site-footer {
+        padding: 20px 0 12px;
+      }
+
+      .sf-tagline {
+        display: none;
+      }
+
+      .sf-logo {
+        width: 86px;
+      }
+
+      .sf-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 16px;
+        font-size: 11.5px;
+      }
+
+      .sf-bottom {
+        flex-direction: column;
+        margin-top: 14px;
+      }
+    }
+
+    /* Accueil et projets en cours : le pied de page suit la langue affichée */
+    html[lang="de"] .site-footer .sf-lang-fr,
+    html:not([lang="de"]) .site-footer .sf-lang-de {
+      display: none !important;
+    }
+</style>
 </head>
 
-<body>
 
-<!-- BARRE SUPÉRIEURE -->
+<body>
+ <!-- BARRE SUPÉRIEURE -->
 <div class="top">
   <div class="container top-inner">
     <div class="top-contact">
-      <a href="tel:+352621765489">+352 621 765 489</a>
-      <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
+      <span id="top-phone"></span>
+      <span id="top-email"></span>
     </div>
 
-    <a href="https://www.facebook.com/profile.php?id=61594591794889"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="ROOFCON auf Facebook" class="top-social">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M14 8h3V4h-3c-3.3 0-5 1.7-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-.7.3-1 1-1z"/>
-      </svg>
+    <a id="top-facebook"
+       class="top-social"
+       href="https://www.facebook.com/profile.php?id=61594591794889"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Facebook ROOFCON"
+       title="Facebook">
+      Facebook
     </a>
 
-    <a href="https://www.instagram.com/roofcon.lu/"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="ROOFCON auf Instagram" class="top-social">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5"
-              fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="12" cy="12" r="4"
-                fill="none" stroke="currentColor" stroke-width="2"/>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
-      </svg>
+    <a id="top-instagram"
+       class="top-social"
+       href="https://www.instagram.com/roofcon.lu/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Instagram ROOFCON"
+       title="Instagram">
+      Instagram
     </a>
   </div>
 </div>
 
-<!-- HEADER PRINCIPAL -->
-<header>
+  <!-- HEADER -->
+ <header>
   <div class="container nav">
 
-    <a href="/" class="nav-logo" aria-label="ROOFCON — Startseite">
-      <img class="logo" src="/ROOFCON.png" alt="ROOFCON">
+    <!-- LOGO -->
+    <a href="/?lang=de" class="nav-logo" aria-label="ROOFCON — Startseite">
+      <img src="/ROOFCON.png" alt="ROOFCON">
     </a>
 
+    <!-- NAVIGATION -->
     <nav class="menu" id="main-menu" aria-label="Hauptnavigation">
-      <a id="nav-home" data-nav href="/">Startseite</a>
-      <a id="nav-services" data-nav href="/leistungen/">Leistungen</a>
-      <a id="nav-current" data-nav href="/aktuelle-projekte/" aria-current="page">Aktuelle Projekte</a>
-      <a id="nav-references" data-nav href="/referenzen/">Referenzen</a>
-      <a id="nav-jobs" data-nav href="/karriere/">Stellenangebote</a>
-      <a id="nav-contact" data-nav href="/kontakt/" class="cta">Kontakt</a>
+      <a id="nav-home" href="/?lang=de">Startseite</a>
+      <a id="nav-services" href="/leistungen/">Leistungen</a>
+      <a id="nav-current" href="/aktuelle-projekte/" aria-current="page">Aktuelle Projekte</a>
+      <a id="nav-references" href="/referenzen/">Referenzen</a>
+      <a id="nav-jobs" href="/karriere/">Stellenangebote</a>
+      <a id="nav-contact" href="/kontakt/" class="cta">Kontakt</a>
     </nav>
 
-    <div class="lang" aria-label="Sprache auswählen">
-      <a id="lang-fr" data-lang="fr" href="/projets-en-cours/">FR</a>
-      <a id="lang-de" data-lang="de" class="active"
-         href="/aktuelle-projekte/" aria-current="page">DE</a>
-    </div>
+    <!-- LANGUES -->
+    <div class="lang" aria-label="Sprache wählen">
+  <a id="lang-fr" href="/projets-en-cours/">FR</a>
+  <a id="lang-de" class="active" href="/aktuelle-projekte/" aria-current="page">DE</a>
+</div>
 
+    <!-- MENU MOBILE -->
     <button
       type="button"
       class="mobile-menu-button"
       id="mobile-menu-button"
       aria-label="Menü öffnen"
       aria-expanded="false"
-      aria-controls="main-menu"
     >☰</button>
 
   </div>
 </header>
-  
+
   <main>
     <section id="current-projects" class="current-projects">
       <div class="container">
-       
-<div class="about-intro">
-  <span class="kicker" id="current-projects-kicker">
-   Unsere aktuelle projekte
-  </span>
+       <div class="about-intro">
+
+  <div class="kicker" id="current-projects-kicker">
+    Aktuelle Projekte
+  </div>
 
   <h1 id="current-projects-title">
-    Projekte, die derzeit realisiert werden
+    Aktuelle Projekte in der Umsetzung
   </h1>
 
   <p id="current-projects-intro">
-    Entdecken Sie unsere aktuellen Projekte in Luxemburg und der Großregion.
-    Unsere Teams setzen jedes Bauvorhaben mit höchster Präzision,
-    Qualität und handwerklichem Know-how um.
+    Entdecken Sie eine Auswahl der Projekte, die derzeit von den ROOFCON-Teams
+    in Luxemburg und der Großregion umgesetzt werden. Von der Vorbereitung bis
+    zur Ausführung auf der Baustelle begleiten unsere Teams jeden Schritt mit dem
+    gleichen Anspruch an Präzision, Qualität und handwerklichem Know-how.
   </p>
+
 </div>
 
-
-       
-<div class="current-projects-grid" id="current-projects-grid">
-  <!-- Projekte werden automatisch aus content.json geladen. -->
+        <div
+  class="current-projects-grid"
+  id="current-projects-grid">
 </div>
-
       </div>
     </section>
   </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
+  <!-- FENÊTRE DE DÉTAIL : cachée jusqu'au clic -->
+  <div class="project-modal" id="project-modal" role="dialog"
+    aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
+    <div class="project-modal-panel">
+      <button type="button" class="project-modal-close" id="close-project-modal"
+        aria-label="Schließen">×</button>
+      <img
+        class="project-modal-image"
+        src="/images/projets-en-cours/current-project-1791179907640-1791549024832-ccv5ci.jpeg"
+        alt="Projet en cours réalisé par ROOFCON">
+      <div class="project-modal-content">
+        <div class="project-modal-kicker" id="project-modal-kicker">PROJET EN COURS</div>
+        <h2 id="project-modal-title">Nouveau projet</h2>
+        <p class="project-modal-description" id="project-modal-description"></p>
+        <div class="project-modal-address" id="project-modal-address"></div>
+      </div>
+    </div>
+  </div>
 
-      <div>
-        <a href="/" aria-label="ROOFCON - Startseite">
-          <img class="footer-logo" src="/ROOFCON.png" alt="ROOFCON">
+  <footer class="site-footer">
+  <div class="container sf-lang-fr">
+    <div class="sf-main">
+
+      <div class="sf-brand">
+        <a href="/" aria-label="ROOFCON — Accueil">
+          <img class="sf-logo" src="/ROOFCON.png" alt="ROOFCON">
         </a>
-        <div id="footer-description">
-          Zimmerei, Dachdeckerei, Fassadenbau und Holzrahmenbau in Luxemburg.
-        </div>
+        <div class="sf-tagline">Façades ventilées · Toitures plates · Charpentes · Couvertures · Maisons · Annexes</div>
       </div>
 
-      <div>
-        <div class="footer-title" id="footer-contact-title">Kontakt</div>
-
-<div class="footer-item" id="footer-phone">
-  <div style="margin-bottom:5px;">Joël Brück</div>
-  <a href="tel:+352621765489">+352 621 765 489</a>
-</div>
-
-        <div class="footer-item" id="footer-email">
+      <div class="sf-info">
+        <div class="sf-block">
+          <span class="sf-name">Joël Brück</span>
+          <a href="tel:+352621765489">+352 621 765 489</a>
           <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
         </div>
-      </div>
-
-      <div>
-        <div class="footer-title" id="footer-address-title">Adresse</div>
-        <div class="footer-item" id="footer-address">
-          Z.A.E.R. Op Stackem 8, 9952 Drinklange, Luxemburg
-        </div>
-        <div class="footer-item" id="footer-hours">
-          Montag bis Freitag, 07:30 bis 17:30 Uhr
+        <div class="sf-block">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%208%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 8<br>9952 Drinklange, Luxembourg</a>
+          <span>Lundi – vendredi<br>07h30 – 17h30</span>
         </div>
       </div>
 
-      <div>
-        <div class="footer-title" id="footer-social-title">Folgen Sie uns</div>
-        <div class="footer-social">
-
-          <a id="footer-facebook"
-             href="https://www.facebook.com/profile.php?id=61594591794889"
-             target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/>
-            </svg>
-            Facebook
-          </a>
-
-          <a id="footer-instagram"
-             href="https://www.instagram.com/roofcon.lu/"
-             target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-            Instagram
-          </a>
-
-        </div>
+      <div class="sf-social">
+        <a href="https://www.facebook.com/profile.php?id=61594591794889" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg></a>
+        <a href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
       </div>
 
     </div>
 
-    <div class="footer-bottom">
-      <div id="footer-copyright">© ROOFCON — Alle Rechte vorbehalten.</div>
+    <div class="sf-bottom">
+      <span>© 2026 ROOFCON — Tous droits réservés.</span>
+      <div class="sf-legal" aria-label="Informations légales">
+          <a href="/mentions-legales.html">Mentions légales</a>
+          <a href="/politique-confidentialite.html">Politique de confidentialité</a>
+          <a href="/politique-cookies.html">Politique des cookies</a>
+      </div>
+    </div>
+  </div>
+  <div class="container sf-lang-de">
+    <div class="sf-main">
 
-      <div class="footer-legal">
-        <a href="/impressum.html" id="footer-legal-1">Impressum</a>
-        <span>·</span>
-        <a href="/datenschutz.html" id="footer-legal-2">Datenschutzerklärung</a>
-        <span>·</span>
-        <a href="/cookies.html" id="footer-legal-3">Cookie-Richtlinie</a>
+      <div class="sf-brand">
+        <a href="/?lang=de" aria-label="ROOFCON — Startseite">
+          <img class="sf-logo" src="/ROOFCON.png" alt="ROOFCON">
+        </a>
+        <div class="sf-tagline">Hinterlüftete Fassaden · Flachdächer · Holzkonstruktionen · Dachdeckungen · Häuser · Anbauten</div>
+      </div>
+
+      <div class="sf-info">
+        <div class="sf-block">
+          <span class="sf-name">Joël Brück</span>
+          <a href="tel:+352621765489">+352 621 765 489</a>
+          <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
+        </div>
+        <div class="sf-block">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%208%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 8<br>9952 Drinklange, Luxemburg</a>
+          <span>Montag – Freitag<br>07:30 – 17:30</span>
+        </div>
+      </div>
+
+      <div class="sf-social">
+        <a href="https://www.facebook.com/profile.php?id=61594591794889" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg></a>
+        <a href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+
+    </div>
+
+    <div class="sf-bottom">
+      <span>© 2026 ROOFCON — Alle Rechte vorbehalten.</span>
+      <div class="sf-legal" aria-label="Rechtliche Hinweise">
+          <a href="/mentions-legales.html?lang=de">Impressum</a>
+          <a href="/politique-confidentialite.html?lang=de">Datenschutzerklärung</a>
+          <a href="/politique-cookies.html?lang=de">Cookie-Richtlinie</a>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- Anciens identifiants du pied de page, encore utilisés par le script de la page (invisibles) -->
+<div hidden aria-hidden="true"><span id="footer-description"></span><span id="footer-contact-title"></span><span id="footer-address-title"></span><span id="footer-hours"></span><span id="footer-social-title"></span><span id="footer-copyright"></span><span id="footer-legal-1"></span><span id="footer-legal-2"></span><span id="footer-legal-3"></span></div>
 
   <script>
     const translations = {
@@ -1320,7 +1658,7 @@ footer {
         lang:'fr',
         title:'Projets en cours | Chantiers ROOFCON au Luxembourg',
         description:'Découvrez les projets actuellement réalisés par les équipes ROOFCON sur leurs chantiers au Luxembourg.',
-        kicker:'PROJETS EN COURS',
+        kicker:'nos projets en cours',
         heading:'Des projets actuellement en réalisation',
         intro:'Découvrez quelques-uns des projets actuellement réalisés par les équipes ROOFCON au Luxembourg et dans la Grande Région. De la préparation à la mise en œuvre sur chantier, nos équipes assurent chaque étape avec la même exigence de précision, de qualité et de savoir-faire.',
         project:'Nouveau projet',
@@ -1339,12 +1677,12 @@ footer {
       de: {
         lang:'de',
         title:'Aktuelle Projekte | Baustellen von ROOFCON in Luxemburg',
-        description:'Entdecken Sie die aktuellen Bauprojekte der ROOFCON-Teams in Luxemburg und der Großregion.',
-        kicker:'Unsere aktuelle projekte',
+        description:'Entdecken Sie die aktuellen Bauprojekte, die von den Teams von ROOFCON in Luxemburg realisiert werden.',
+        kicker:'AKTUELLE PROJEKTE',
         heading:'Aktuelle Projekte in der Umsetzung',
         intro:'Entdecken Sie eine Auswahl der Projekte, die derzeit von den ROOFCON-Teams in Luxemburg und der Großregion umgesetzt werden. Von der Vorbereitung bis zur Ausführung auf der Baustelle begleiten unsere Teams jeden Schritt mit dem gleichen Anspruch an Präzision, Qualität und handwerkliches Know-how.',
         project:'Neues Projekt',
-        nav:['Startseite','Leistungen','Aktuelle Projekte','Referenzen','Stellenangebote','Kontakt'],
+        nav:['Startseite','Unsere Leistungen','Aktuelle Projekte','Projekte','Stellenangebote','Kontakt'],
         hours:'Montag bis Freitag · 07:30 – 17:30',
         contact:'Kontakt',
         office:'Büro',
@@ -1357,7 +1695,8 @@ footer {
         close:'Schließen'
       }
     };
-  
+    
+
 const navUrls = {
   fr: [
     '/',
@@ -1377,180 +1716,389 @@ const navUrls = {
   ]
 };
 
-    let currentLanguage = 'de';
+function renderTopBar() {
+  const topPhone = document.getElementById('top-phone');
+  const topEmail = document.getElementById('top-email');
+  const topFacebook = document.getElementById('top-facebook');
+  const topInstagram = document.getElementById('top-instagram');
 
+  const phone = '+352 621 765 489';
+  const email = 'info@roof-con.lu';
+
+  const facebook =
+    'https://www.facebook.com/profile.php?id=61594591794889';
+
+  const instagram =
+    'https://www.instagram.com/roofcon.lu/';
+
+  if (topPhone) {
+    topPhone.innerHTML =
+      `<a href="tel:${phone.replace(/\s/g, '')}">${phone}</a>`;
+  }
+
+  if (topEmail) {
+    topEmail.innerHTML =
+      `<a href="mailto:${email}">${email}</a>`;
+  }
+
+  if (topFacebook) {
+    topFacebook.href = facebook;
+    topFacebook.innerHTML = `
+      <svg viewBox="0 0 24 24"
+           width="16"
+           height="16"
+           fill="currentColor"
+           aria-hidden="true">
+        <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5v2.1H7v3.2h2.9V21z"/>
+      </svg>`;
+  }
+
+  if (topInstagram) {
+    topInstagram.href = instagram;
+    topInstagram.innerHTML = `
+      <svg viewBox="0 0 24 24"
+           width="16"
+           height="16"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="1"
+                fill="currentColor"
+                stroke="none"/>
+      </svg>`;
+  }
+}
+
+renderTopBar();
     
-let currentProjects = [];
+    let currentLanguage = 'fr';
 
-function getProjectTitle(project, lang) {
-  return project.title?.[lang] || project.title?.fr || 'Projekt';
+   function openProject(index) {
+
+  const project =
+    currentProjectItems[index];
+
+  if (!project) return;
+
+  const tCurrent =
+    translations[currentLanguage];
+
+  const modal =
+    document.getElementById('project-modal');
+
+
+  const image =
+    Array.isArray(project.images) &&
+    project.images.length
+      ? project.images[0]
+      : '';
+
+
+  const title =
+    t(project.title) || tCurrent.project;
+
+
+  const description =
+    t(project.description) || '';
+
+
+  const address =
+    project.address || '';
+
+
+  const modalImage =
+    document.querySelector('.project-modal-image');
+
+
+  if (modalImage) {
+
+    if (image) {
+
+      modalImage.src = image;
+      modalImage.alt = title;
+      modalImage.style.display = '';
+
+    } else {
+
+      modalImage.removeAttribute('src');
+      modalImage.alt = '';
+      modalImage.style.display = 'none';
+
+    }
+
+  }
+
+
+  document.getElementById(
+    'project-modal-kicker'
+  ).textContent =
+    tCurrent.detailKicker;
+
+
+  document.getElementById(
+    'project-modal-title'
+  ).textContent =
+    title;
+
+
+  document.getElementById(
+    'project-modal-description'
+  ).textContent =
+    description;
+
+
+  document.getElementById(
+    'project-modal-address'
+  ).textContent =
+    address;
+
+
+  modal.classList.add('open');
+
+  modal.setAttribute(
+    'aria-hidden',
+    'false'
+  );
+
+  document.body.classList.add(
+    'detail-open'
+  );
+
+  document.getElementById(
+    'close-project-modal'
+  ).focus();
+
 }
 
-function getProjectDescription(project, lang) {
-  return project.description?.[lang] || project.description?.fr || '';
+    function closeProject() {
+
+  const modal =
+    document.getElementById('project-modal');
+
+  modal.classList.remove('open');
+
+  modal.setAttribute(
+    'aria-hidden',
+    'true'
+  );
+
+  document.body.classList.remove(
+    'detail-open'
+  );
+
 }
 
-function getProjectImage(project) {
-  return Array.isArray(project.images) && project.images.length
-    ? project.images[0]
-    : '/ROOFCON.png';
+
+/* =========================================================
+   PROJETS EN COURS — AFFICHAGE DYNAMIQUE
+========================================================= */
+
+const currentProjectsGrid = document.getElementById('current-projects-grid');
+
+let currentProjectItems = [];
+
+function t(value) {
+  if (typeof value === 'string') {
+    return value;
+  }
+
+  if (value && typeof value === 'object') {
+    return value[currentLanguage] || value.fr || value.de || '';
+  }
+
+  return '';
 }
 
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, function(char) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char];
+  });
+}
 
+async function loadCurrentProjects() {
+  try {
+    const response = await fetch('/content.json', {
+      cache: 'no-store'
+    });
+
+    if (!response.ok) {
+      throw new Error('Impossible de charger content.json');
+    }
+
+    const data = await response.json();
+
+    currentProjectItems =
+      data.currentProjects &&
+      Array.isArray(data.currentProjects.items)
+        ? data.currentProjects.items
+        : [];
+
+    renderCurrentProjects();
+
+  } catch (error) {
+    console.error('Erreur de chargement des projets :', error);
+
+    currentProjectsGrid.innerHTML = `
+      <p style="grid-column:1/-1;color:white;text-align:center;padding:40px 0;">
+        Impossible de charger les projets en cours.
+      </p>
+    `;
+  }
+}
 
 function renderCurrentProjects() {
-  const grid = document.getElementById('current-projects-grid');
-  if (!grid) return;
+  if (!currentProjectsGrid) return;
 
-  const t = translations[currentLanguage];
-
-  if (!currentProjects.length) {
-    grid.innerHTML = `
-      <p style="grid-column:1/-1;color:#706b67;text-align:center;padding:40px 0;">
-        Derzeit sind keine Projekte verfügbar.
+  if (!currentProjectItems.length) {
+    currentProjectsGrid.innerHTML = `
+      <p style="grid-column:1/-1;color:rgba(255,255,255,.7);text-align:center;padding:40px 0;">
+        ${
+          currentLanguage === 'fr'
+            ? 'Aucun projet en cours.'
+            : 'Derzeit keine aktuellen Projekte.'
+        }
       </p>
     `;
     return;
   }
 
-  grid.innerHTML = '';
+  currentProjectsGrid.innerHTML = currentProjectItems
+    .map(function(project, index) {
+      const image =
+        Array.isArray(project.images) && project.images.length
+          ? project.images[0]
+          : '';
 
-  currentProjects.forEach(project => {
-    const card = document.createElement('a');
-    card.className = 'current-project';
+      const title =
+        t(project.title) ||
+        (currentLanguage === 'fr' ? 'Projet en cours' : 'Aktuelles Projekt');
 
-    // Ermitteln der Projektadresse
-    const projectTitle = getProjectTitle(project, currentLanguage);
-    const slug = project.slug || project.id;
+      const description = t(project.description) || '';
 
-    if (
-      projectTitle.includes('Mönchengladbach') ||
-      projectTitle.includes('Moenchengladbach')
-    ) {
-      card.href = '/aktuelle-projekte/bueros-moenchengladbach/';
-    } else {
-      card.href = '/aktuelle-projekte/' + encodeURIComponent(slug) + '/';
-    }
+      return `
+        <button
+          type="button"
+          class="current-project"
+          data-project-index="${index}"
+          aria-label="${esc(
+            currentLanguage === 'fr' ? 'Voir le projet' : 'Projekt ansehen'
+          )}"
+        >
+          ${
+            image
+              ? `<img src="${esc(image)}" alt="${esc(title)}" width="1200" height="800" loading="lazy">`
+              : ''
+          }
 
-    // Projektbild
-    const image = document.createElement('img');
-    image.src = getProjectImage(project);
-    image.alt = projectTitle;
-    image.loading = 'lazy';
-    image.width = 1200;
-    image.height = 800;
+          <div class="current-project-overlay"></div>
 
-    // Dunkler Bildverlauf
-    const overlay = document.createElement('div');
-    overlay.className = 'current-project-overlay';
+         
+<div class="current-project-content">
+  <h2>${esc(title)}</h2>
+  ${description ? `<p>${esc(description)}</p>` : ''}
+</div>
 
-    // Titel ohne Beschreibung
-    const content = document.createElement('div');
-    content.className = 'current-project-content';
+        </button>
+      `;
+    })
+    .join('');
 
-    const title = document.createElement('h2');
-    title.textContent = projectTitle;
+currentProjectsGrid
+  .querySelectorAll('.current-project')
+  .forEach(function(button) {
+    button.addEventListener('click', function() {
+      const project =
+        currentProjectItems[Number(button.dataset.projectIndex)];
 
-    content.appendChild(title);
-    card.append(image, overlay, content);
+      if (!project || !project.slug) return;
 
-    card.style.setProperty(
-      '--project-link-text',
-      '"' + t.projectLink.replace(/"/g, '\\"') + '"'
-    );
+      /* Adresse allemande du projet (même principe que sur l'accueil) */
+      const germanSlugs = {
+        'bureaux-moenchengladbach': 'bueros-moenchengladbach'
+      };
 
-    grid.appendChild(card);
-  });
-}
+      const slug = project.slugDe || germanSlugs[project.slug] || project.slug;
 
-
-async function loadCurrentProjects() {
-  const grid = document.getElementById('current-projects-grid');
-
-  try {
-    const response = await fetch('/content.json');
-
-    if (!response.ok) {
-      throw new Error('content.json konnte nicht geladen werden.');
-    }
-
-    const data = await response.json();
-    const items = data.currentProjects?.items;
-
-    currentProjects = Array.isArray(items) ? items : [];
-
-    renderCurrentProjects();
-
-    if (!currentProjects.length) {
-      grid.textContent = 'Derzeit sind keine Projekte verfügbar.';
-    }
-  } catch (error) {
-    console.error('Fehler beim Laden der Projekte:', error);
-    grid.textContent = 'Die Projekte konnten momentan nicht geladen werden.';
-  }
-}
-
-      
-function setLanguage(lang) {
-  currentLanguage = translations[lang] ? lang : 'de';
-  const t = translations[currentLanguage];
-
-  document.documentElement.lang = t.lang;
-  document.title = t.title;
-  document.querySelector('meta[name="description"]').content = t.description;
-
-  document.getElementById('current-projects-kicker').textContent = t.kicker;
-  document.getElementById('current-projects-title').textContent = t.heading;
-  document.getElementById('current-projects-intro').textContent = t.intro;
-
-  document.getElementById('footer-description').textContent = t.footerDescription;
-  document.getElementById('footer-copyright').textContent = t.copyright;
-  document.getElementById('footer-hours').textContent = t.hours;
-  document.getElementById('footer-contact-title').textContent = t.contact;
-  document.getElementById('footer-address-title').textContent = t.office;
-  document.getElementById('footer-social-title').textContent = t.social;
-
-  ['footer-legal-1', 'footer-legal-2', 'footer-legal-3'].forEach((id, i) => {
-    document.getElementById(id).textContent = t.legal[i];
-  });
-
-  document.querySelectorAll('[data-nav]').forEach((link, i) => {
-    link.textContent = t.nav[i];
-    link.href = navUrls[currentLanguage][i];
-  });
-
-  document.querySelectorAll('[data-lang]').forEach(button => {
-    const active = button.dataset.lang === currentLanguage;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-
-  const mobileMenu = document.getElementById('main-menu');
-  mobileMenu.classList.remove('mobile-open');
-
-  const menuButton = document.getElementById('mobile-menu-button');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Menü öffnen');
-  menuButton.textContent = '☰';
-
-  renderCurrentProjects();
-}
-
-
-    document.querySelectorAll('[data-lang]').forEach(button => {
-      button.addEventListener('click', () => {
-        const targetLang = button.dataset.lang;
-        const targetPath = targetLang === 'de'
-          ? '/aktuelle-projekte/'
-          : '/projets-en-cours/';
-
-        if (window.location.pathname !== targetPath) {
-          window.location.href = targetPath;
-        } else {
-          setLanguage(targetLang);
-        }
-      });
+      window.location.href =
+        '/aktuelle-projekte/' + encodeURIComponent(slug) + '/';
     });
+  });
+}
+    
+    function setLanguage(lang) {
+      currentLanguage = translations[lang] ? lang : 'fr';
+      const t = translations[currentLanguage];
+
+      document.documentElement.lang = t.lang;
+      document.title = t.title;
+      document.querySelector('meta[name="description"]').content = t.description;
+
+      document.getElementById('current-projects-kicker').textContent = t.kicker;
+      document.getElementById('current-projects-title').textContent = t.heading;
+      document.getElementById('current-projects-intro').textContent = t.intro;
+      document.getElementById('project-modal-kicker').textContent = t.detailKicker;
+      document.getElementById('project-modal-title').textContent = t.project;
+      document.getElementById('close-project-modal').setAttribute('aria-label', t.close);
+
+      document.getElementById('footer-description').textContent = t.footerDescription;
+      document.getElementById('footer-copyright').textContent = t.copyright;
+      document.getElementById('footer-hours').textContent = t.hours;
+      document.getElementById('footer-contact-title').textContent = t.contact;
+      document.getElementById('footer-address-title').textContent = t.office;
+      document.getElementById('footer-social-title').textContent = t.social;
+
+      ['footer-legal-1','footer-legal-2','footer-legal-3'].forEach((id,i) => {
+        document.getElementById(id).textContent = t.legal[i];
+      });
+
+      document.querySelectorAll('[data-nav]').forEach((link,i) => {
+        link.textContent = t.nav[i];
+        link.href = navUrls[currentLanguage][i];
+      });
+
+      document.querySelectorAll('[data-lang]').forEach(button => {
+        const active = button.dataset.lang === currentLanguage;
+        button.classList.toggle('active',active);
+        button.setAttribute('aria-pressed',String(active));
+      });
+
+currentProjectsGrid.style.setProperty(
+  '--project-link-text',
+  '"' + t.projectLink.replace(/"/g, '\\"') + '"'
+);
+
+      const mobileMenu = document.getElementById('main-menu');
+      mobileMenu.classList.remove('mobile-open');
+      document.getElementById('mobile-menu-button').setAttribute('aria-expanded','false');
+      document.getElementById('mobile-menu-button').textContent = '☰';
+    }
+
+loadCurrentProjects();
+    
+document.querySelectorAll('[data-lang]').forEach(button => {
+  button.addEventListener('click', () => {
+    const targetLang = button.dataset.lang;
+
+    const targetPath = targetLang === 'de'
+      ? '/aktuelle-projekte/'
+      : '/projets-en-cours/';
+
+    if (window.location.pathname !== targetPath) {
+      window.location.href = targetPath;
+    } else {
+      setLanguage(targetLang);
+    }
+  });
+});
 
     const menuButton = document.getElementById('mobile-menu-button');
     const mainMenu = document.getElementById('main-menu');
@@ -1562,8 +2110,28 @@ function setLanguage(lang) {
       menuButton.textContent = open ? '×' : '☰';
     });
 
-setLanguage('de');
-loadCurrentProjects();
+const initialLanguage = new URLSearchParams(window.location.search).get('lang')
+  || (window.location.pathname.startsWith('/aktuelle-projekte') ? 'de' : 'fr');
+
+setLanguage(initialLanguage);
+    
+const closeProjectButton = document.getElementById('close-project-modal');
+const projectModal = document.getElementById('project-modal');
+
+closeProjectButton.addEventListener('click', closeProject);
+
+projectModal.addEventListener('click', function(event) {
+  if (event.target === projectModal) {
+    closeProject();
+  }
+});
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape' && projectModal.classList.contains('open')) {
+    closeProject();
+  }
+});
+
   </script>
 </body>
 </html>
