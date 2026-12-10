@@ -850,6 +850,183 @@ footer .container {
         transition-duration: .01ms !important;
       }
     }
+
+    /* =========================
+       MOBILE — PAGE PLUS COMPACTE
+       (n'agit que sur les petits écrans)
+    ========================= */
+
+    .read-more-button,
+    .swipe-hint {
+      display: none;
+    }
+
+    /* En-tête : logo à gauche, langues et menu à droite */
+    @media (max-width: 750px) {
+      .nav > a,
+      .lang {
+        order: 0;
+      }
+
+      .lang {
+        margin-left: auto;
+        margin-right: 10px;
+      }
+
+      .mobile-menu-button {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      /* Photo en bandeau, au-dessus du texte */
+      .who-section {
+        padding: 28px 0 52px;
+      }
+
+      .who-layout {
+        gap: 28px;
+      }
+
+      .who-media {
+        order: -1;
+        max-width: none;
+        margin: 0 10px 10px 0;
+      }
+
+      .who-media::before {
+        inset: 10px -10px -10px 10px;
+      }
+
+      .who-media img {
+        aspect-ratio: 16 / 9;
+      }
+
+      .who-content {
+        margin-top: 26px;
+      }
+
+      .who-content .objective {
+        margin-top: 22px;
+        font-size: 16px;
+      }
+
+      .who-button {
+        width: 100%;
+      }
+
+      /* Textes longs : « Lire la suite » */
+      .is-collapsible {
+        position: relative;
+        max-height: 13em;
+        overflow: hidden;
+        transition: max-height .35s ease;
+      }
+
+      .is-collapsible::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4.5em;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+        pointer-events: none;
+      }
+
+      .is-collapsible.is-open {
+        max-height: 200em;
+      }
+
+      .is-collapsible.is-open::after {
+        display: none;
+      }
+
+      .read-more-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 4px 0 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--brown);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .read-more-button::after {
+        content: "↓";
+        transition: transform .2s ease;
+      }
+
+      .read-more-button[aria-expanded="true"]::after {
+        transform: rotate(180deg);
+      }
+
+      /* Méthode : étapes qui défilent sur le côté */
+      .process-section {
+        padding: 52px 0;
+      }
+
+      .process-title {
+        margin-bottom: 28px;
+        font-size: 28px;
+      }
+
+      .process-steps {
+        display: flex;
+        gap: 12px;
+        margin: 0 -4vw;
+        padding: 0 4vw 6px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 4vw;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .process-steps::-webkit-scrollbar {
+        display: none;
+      }
+
+      .process-steps li {
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+        padding: 26px 22px;
+        border-top: 3px solid var(--brown);
+      }
+
+      .process-steps li:hover {
+        transform: none;
+      }
+
+      .swipe-hint {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 14px 0 0;
+        color: var(--gray);
+        font-size: 12px;
+      }
+
+      .swipe-hint::after {
+        content: "→";
+        color: var(--brown);
+      }
+
+      /* Bande contact */
+      .cta-band {
+        padding: 52px 0;
+      }
+
+      .cta-band .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 
@@ -1535,6 +1712,53 @@ if (footerEmail) {
     );
 
   }
+
+
+  /* =========================
+     MOBILE — « LIRE LA SUITE » ET INDICATION DE DÉFILEMENT
+  ========================= */
+
+  (function () {
+    const isGerman = document.documentElement.lang === "de";
+    const moreText = isGerman ? "Weiterlesen" : "Lire la suite";
+    const lessText = isGerman ? "Weniger anzeigen" : "Réduire";
+    const swipeText = isGerman ? "Zum Weiterblättern wischen" : "Faites glisser pour voir la suite";
+
+    /* Les 4 paragraphes du texte de présentation */
+    const first = document.getElementById("who-text-1");
+    if (first) {
+      const wrapper = document.createElement("div");
+      first.parentNode.insertBefore(wrapper, first);
+      ["who-text-1", "who-text-2", "who-text-3", "who-text-4"].forEach(function (id) {
+        const p = document.getElementById(id);
+        if (p) wrapper.appendChild(p);
+      });
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "read-more-button";
+      button.textContent = moreText;
+      button.setAttribute("aria-expanded", "false");
+
+      wrapper.classList.add("is-collapsible");
+      wrapper.parentNode.insertBefore(button, wrapper.nextSibling);
+
+      button.addEventListener("click", function () {
+        const open = wrapper.classList.toggle("is-open");
+        button.setAttribute("aria-expanded", String(open));
+        button.textContent = open ? lessText : moreText;
+      });
+    }
+
+    /* Étapes de la méthode qui défilent sur le côté */
+    const steps = document.getElementById("process-steps");
+    if (steps) {
+      const hint = document.createElement("p");
+      hint.className = "swipe-hint";
+      hint.textContent = swipeText;
+      steps.parentNode.insertBefore(hint, steps.nextSibling);
+    }
+  })();
 
 
   /* =========================
