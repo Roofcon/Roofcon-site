@@ -1031,6 +1031,72 @@ footer{
     transition-duration:.01ms !important;
   }
 }
+
+/* =========================================================
+   MOBILE — CARTES QUI DÉFILENT SUR LE CÔTÉ
+   (n'agit que sur les écrans de moins de 650 px)
+========================================================= */
+
+.swipe-hint{ display:none; }
+
+@media (max-width:650px){
+
+  .home-services-grid,
+  .home-references-grid,
+  .home-current-grid{
+    display:flex;
+    gap:12px;
+    margin:0 -4vw;
+    padding:0 4vw 6px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-padding:0 4vw;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+
+  .home-services-grid::-webkit-scrollbar,
+  .home-references-grid::-webkit-scrollbar,
+  .home-current-grid::-webkit-scrollbar{ display:none; }
+
+  .home-service-card,
+  .home-service-card:nth-child(4),
+  .home-service-card:nth-child(5){
+    flex:0 0 80%;
+    min-height:0;
+    scroll-snap-align:start;
+    box-shadow:none;
+  }
+
+  .home-service-card:hover{ transform:none; }
+
+  .home-reference-card,
+  .home-reference-card:nth-child(4),
+  .home-reference-card:nth-child(5){
+    flex:0 0 80%;
+    min-height:300px;
+    scroll-snap-align:start;
+  }
+
+  .home-current-card{
+    flex:0 0 85%;
+    scroll-snap-align:start;
+  }
+
+  .swipe-hint{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-top:14px;
+    color:var(--gray);
+    font-size:12px;
+  }
+
+  .swipe-hint::after{
+    content:"→";
+    color:var(--brown);
+  }
+}
 </style>
 </head>
 
@@ -2703,6 +2769,35 @@ function render(){
     instagram.style.display =
       'flex';
   }
+
+  updateSwipeHints();
+
+}
+
+/* MOBILE — INDICATION « FAITES GLISSER » */
+
+function updateSwipeHints(){
+
+  const grids = document.querySelectorAll(
+    '.home-services-grid, .home-references-grid, .home-current-grid'
+  );
+
+  grids.forEach(function(grid){
+
+    let hint = grid.nextElementSibling;
+
+    if(!hint || !hint.classList.contains('swipe-hint')){
+      hint = document.createElement('p');
+      hint.className = 'swipe-hint';
+      grid.parentNode.insertBefore(hint, grid.nextSibling);
+    }
+
+    hint.textContent =
+      LANG === 'de'
+        ? 'Zum Weiterblättern wischen'
+        : 'Faites glisser pour voir la suite';
+
+  });
 
 }
 
