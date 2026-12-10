@@ -1340,7 +1340,7 @@
         font-size: 15px;
       }
 
-      /* MÉTHODE : étapes plus compactes */
+      /* MÉTHODE : étapes qui défilent sur le côté */
       .method-layout {
         gap: 28px;
       }
@@ -1349,24 +1349,47 @@
         margin-bottom: 22px;
       }
 
-      .method-item {
-        grid-template-columns: 38px 1fr;
+      .method-list {
+        display: flex;
         gap: 12px;
-        padding: 18px 0;
+        margin: 0 -4vw;
+        padding: 0 4vw 6px;
+        border-top: 0;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 4vw;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .method-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .method-item {
+        display: block;
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+        padding: 26px 22px;
+        background: var(--cream);
+        border-top: 3px solid var(--brown);
+        border-bottom: 0;
       }
 
       .method-item .number {
-        font-size: 22px;
+        display: block;
+        margin-bottom: 16px;
+        font-size: 30px;
       }
 
       .method-item h3 {
-        margin-bottom: 4px;
-        font-size: 17px;
+        margin-bottom: 8px;
+        font-size: 18px;
       }
 
       .method-item p {
         font-size: 14px;
-        line-height: 1.6;
+        line-height: 1.65;
       }
 
       /* BANDE CONTACT */
@@ -2061,7 +2084,7 @@
     });
 
     /* Cartes qui défilent sur le côté */
-    document.querySelectorAll(".feature-grid, .others-grid").forEach(function (grid) {
+    document.querySelectorAll(".feature-grid, .method-list, .others-grid").forEach(function (grid) {
       const hint = document.createElement("p");
       hint.className = "swipe-hint";
       hint.textContent = swipeText;
