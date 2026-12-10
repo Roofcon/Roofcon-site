@@ -119,8 +119,8 @@
           RCS Luxembourg : B312305<br>
           Téléphone : +352 621 765 489<br>
           E-mail :
-          <a href="mailto:info@roof-con.com">
-            info@roof-con.com
+          <a href="mailto:info@roof-con.lu">
+            info@roof-con.lu
           </a>
         </p>
 
@@ -230,8 +230,8 @@
           Handelsregister Luxemburg: B312305<br>
           Telefon: +352 621 765 489<br>
           E-Mail:
-          <a href="mailto:info@roof-con.com">
-            info@roof-con.com
+          <a href="mailto:info@roof-con.lu">
+            info@roof-con.lu
           </a>
         </p>
 
@@ -347,7 +347,17 @@
 
  <script>
 
-  const langue = localStorage.getItem('roofconLang');
+  const langueAdresse = new URLSearchParams(window.location.search).get('lang');
+  const langue = (langueAdresse === 'de' || langueAdresse === 'fr')
+    ? langueAdresse
+    : localStorage.getItem('roofconLang');
+
+  /* En allemand, les liens vers les autres pages légales restent en allemand */
+  if (langue === 'de') {
+    document.querySelectorAll('a[href$=".html"]').forEach(function (lien) {
+      lien.href = lien.getAttribute('href') + '?lang=de';
+    });
+  }
 
   const francais = document.getElementById('content-fr');
   const allemand = document.getElementById('content-de');
