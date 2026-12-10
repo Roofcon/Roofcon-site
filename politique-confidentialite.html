@@ -132,8 +132,8 @@ content="width=device-width, initial-scale=1.0"
       RCS Luxembourg : B312305<br>
       Téléphone : +352 621 765 489<br>
       E-mail :
-      <a href="mailto:info@roof-con.com">
-        info@roof-con.com
+      <a href="mailto:info@roof-con.lu">
+        info@roof-con.lu
       </a>
     </p>
 
@@ -282,8 +282,8 @@ content="width=device-width, initial-scale=1.0"
     Z.A.E.R. Op Stackem 8<br>
     L-9952 Drinklange<br>
     Luxembourg<br>
-    <a href="mailto:info@roof-con.com">
-      info@roof-con.com
+    <a href="mailto:info@roof-con.lu">
+      info@roof-con.lu
     </a>
   </p>
 
@@ -356,8 +356,8 @@ content="width=device-width, initial-scale=1.0"
       RCS Luxemburg: B312305<br>
       Telefon: +352 621 765 489<br>
       E-Mail:
-      <a href="mailto:info@roof-con.com">
-        info@roof-con.com
+      <a href="mailto:info@roof-con.lu">
+        info@roof-con.lu
       </a>
     </p>
 
@@ -504,8 +504,8 @@ content="width=device-width, initial-scale=1.0"
     Z.A.E.R. Op Stackem 8<br>
     L-9952 Drinklange<br>
     Luxemburg<br>
-    <a href="mailto:info@roof-con.com">
-      info@roof-con.com
+    <a href="mailto:info@roof-con.lu">
+      info@roof-con.lu
     </a>
   </p>
 
@@ -547,7 +547,17 @@ content="width=device-width, initial-scale=1.0"
 
 <script>
 
-  const langue = localStorage.getItem('roofconLang');
+  const langueAdresse = new URLSearchParams(window.location.search).get('lang');
+  const langue = (langueAdresse === 'de' || langueAdresse === 'fr')
+    ? langueAdresse
+    : localStorage.getItem('roofconLang');
+
+  /* En allemand, les liens vers les autres pages légales restent en allemand */
+  if (langue === 'de') {
+    document.querySelectorAll('a[href$=".html"]').forEach(function (lien) {
+      lien.href = lien.getAttribute('href') + '?lang=de';
+    });
+  }
 
   const francais = document.getElementById('content-fr');
   const allemand = document.getElementById('content-de');
