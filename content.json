@@ -68,7 +68,7 @@
     },
     "intro": {
       "fr": "Synonyme d'une longue expérience, d'un savoir-faire technique et d'un savoir-faire artisanal de haute qualité.",
-      "de": "Steht langjährige Erfahrung, technisches Know-how und hochwertiges Handwerk. "
+      "de": "Steht für langjährige Erfahrung, technisches Know-how und hochwertiges Handwerk. "
     },
     "text1": {
       "fr": "Derrière ROOFCON se trouvent Joël Brück et Gregor Schütz. Après de nombreuses années d’expérience dans différents domaines de la construction en bois, de la charpente, de la couverture et des façades, nous avons réuni nos compétences afin de mener à bien des projets de manière globale.",
@@ -90,7 +90,7 @@
       "fr": "Nous concevons, calculons, dessinons, fabriquons et construisons. Avec un interlocuteur unique et une exigence commune en matière de qualité.",
       "de": "Wir planen, berechnen, zeichnen, fertigen und bauen - mit einem Ansprechpartner und einem gemeinsamen Qualitätsanspruch."
     },
-        "hallcon": {
+    "hallcon": {
       "fr": "Découvrir nos réalisations →",
       "de": "Unsere Referenzen entdecken →"
     }
@@ -450,8 +450,8 @@
           "de": "Holzrahmenbau & Kleinbauten"
         },
         "text": {
-          "fr": "Construction de maisons, extensions, annexes  et petites constructions en ossature bois, conçues selon les besoins de chaque projet. ROOFCON prend en charge la réalisation des structures bois avec une approche précise et adaptée aux contraintes du bâtiment, de la préparation des éléments jusqu'à leur mise en œuvre sur chantier.",
-          "de": "Bau von Häusern, Erweiterungen, Anbauten  und Kleinbauten in Holzrahmenbauweise, die entsprechend den Anforderungen jedes Projekts geplant werden. ROOFCON realisiert die Holzkonstruktionen präzise und abgestimmt auf die jeweiligen baulichen Anforderungen – von der Vorbereitung der Elemente bis zur Montage auf der Baustelle."
+          "fr": "Construction de maisons, extensions, annexes et petites constructions en ossature bois, conçues selon les besoins de chaque projet. ROOFCON prend en charge la réalisation des structures bois avec une approche précise et adaptée aux contraintes du bâtiment, de la préparation des éléments jusqu'à leur mise en œuvre sur chantier.",
+          "de": "Bau von Häusern, Erweiterungen, Anbauten und Kleinbauten in Holzrahmenbauweise, die entsprechend den Anforderungen jedes Projekts geplant werden. ROOFCON realisiert die Holzkonstruktionen präzise und abgestimmt auf die jeweiligen baulichen Anforderungen – von der Vorbereitung der Elemente bis zur Montage auf der Baustelle."
         },
         "infoWhat": {
           "title": {
@@ -525,8 +525,8 @@
       "de": "Unsere Projekte"
     },
     "title": {
-      "fr": "Nos réalisations en façades, toitures plates, charpentes, couvertures et ossature bois et petites constructions ",
-      "de": "Unsere Projekte in den Hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dachdeckungen, Holzrahmenbau und Kleinbauten "
+      "fr": "Nos réalisations en façades, toitures plates, charpentes, couvertures et ossature bois et petites constructions",
+      "de": "Unsere Projekte: hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dachdeckungen, Holzrahmenbau und Kleinbauten"
     },
     "intro": {
       "fr": "Découvrez une sélection de réalisations réalisées par ROOFCON au Luxembourg et dans la Grande Région. Nos projets couvrent différents domaines de la construction et de l'enveloppe du bâtiment, notamment les façades ventilées, les toitures plates, les charpentes, les couvertures ainsi que les maisons et annexes en ossature bois. Chaque réalisation reflète notre approche technique, notre précision dans l'exécution et notre attention portée à la qualité des finitions.",
@@ -546,8 +546,8 @@
             "id": "project-1794387077637",
             "slug": "roetgen",
             "title": {
-              "fr": "Façade ventilée à  Roetgen",
-              "de": "Hinterlüftete Fassade mit  Roetgen"
+              "fr": "Façade ventilée à Roetgen",
+              "de": "Hinterlüftete Fassade in Roetgen"
             },
             "description": {
               "fr": "Façade ventilée en bardage bois à lames verticales, associée à des allèges en Trespa anthracite et à de grandes baies vitrées. ",
@@ -562,7 +562,7 @@
             ],
             "latitude": 50.6471603,
             "longitude": 6.1967728,
-            "address": "Roetgen allemagne"
+            "address": "Roetgen"
           }
         ]
       },
