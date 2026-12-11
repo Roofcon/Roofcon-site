@@ -1160,7 +1160,7 @@ header {
                 <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
               </p>
               <p><strong id="label-address">Adresse</strong><br>
-                <span id="contact-address">Z.A.E.R. Op Stackem 8, 9952 Drinklange, Luxembourg</span>
+                <span id="contact-address">Z.A.E.R. Op Stackem 5, 9952 Drinklange, Luxembourg</span>
               </p>
               <p><strong id="label-hours">Horaires</strong><br>
                 <span id="contact-hours"></span>
@@ -1208,7 +1208,7 @@ header {
           <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
         </div>
         <div class="sf-block">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%208%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 8<br>9952 Drinklange, Luxembourg</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%205%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 5<br>9952 Drinklange, Luxembourg</a>
           <span>Lundi – vendredi<br>07h30 – 17h30</span>
         </div>
       </div>
@@ -1501,7 +1501,7 @@ document.getElementById('lang-de').classList.toggle('active', PAGE_LANG === 'de'
         .then(data => {
           const site = data.site || {};
           document.getElementById('contact-address').textContent =
-            site.address || 'Z.A.E.R. Op Stackem 8, 9952 Drinklange, Luxembourg';
+            site.address || 'Z.A.E.R. Op Stackem 5, 9952 Drinklange, Luxembourg';
           document.getElementById('contact-hours').textContent =
             typeof site.hours === 'string'
               ? site.hours
