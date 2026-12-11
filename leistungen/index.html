@@ -1473,6 +1473,164 @@ body .about .pole h2 {
         display: none;
       }
     }
+
+/* =========================================================
+   NOUVELLE MISE EN PAGE — services en lignes alternées
+========================================================= */
+
+body .about .about-intro{ margin-bottom:70px; }
+body .about .about-intro p{ max-width:680px; }
+
+.sv-rows{ display:flex; flex-direction:column; gap:96px; padding-bottom:110px; }
+
+.sv-row{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:72px;
+  align-items:center;
+}
+
+.sv-row:nth-child(even) .sv-media{ order:2; }
+
+.sv-media{
+  display:block;
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--cream);
+  border-radius:3px;
+}
+
+.sv-media img{
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+  transition:transform .7s ease;
+}
+
+.sv-row:hover .sv-media img{ transform:scale(1.035); }
+
+.sv-num{
+  display:flex; align-items:center; gap:14px;
+  margin-bottom:18px;
+  color:var(--brown);
+  font-size:11px; font-weight:700; letter-spacing:2px;
+}
+
+.sv-num::after{ content:""; width:46px; height:1px; background:var(--brown2); }
+
+.sv-body h2{
+  margin:0 0 18px;
+  color:var(--black);
+  font-size:clamp(28px,2.8vw,40px);
+  font-weight:500; line-height:1.15; letter-spacing:-1px;
+}
+
+.sv-text{
+  margin:0 0 30px;
+  color:#5f5955;
+  font-size:16px; line-height:1.8;
+}
+
+.sv-more{ display:none; }
+
+.sv-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; }
+
+.sv-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 24px;
+  font-size:12px; font-weight:700; letter-spacing:.06em;
+  border:1px solid var(--brown);
+  transition:background .25s ease,color .25s ease,border-color .25s ease,gap .25s ease;
+}
+
+.sv-btn::after{ content:"→"; font-size:15px; }
+
+.sv-btn-primary{ background:var(--brown); color:#fff; }
+.sv-btn-primary:hover{ background:var(--black); border-color:var(--black); color:#fff; gap:14px; }
+
+.sv-link{
+  color:#8a6245;
+  font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase;
+  padding-bottom:6px; border-bottom:1px solid #d8c9ba;
+}
+
+.sv-link:hover{ color:var(--black); border-color:var(--black); }
+
+/* Méthode */
+.sv-process{ padding:96px 0; background:var(--cream); }
+.sv-process-head{ margin-bottom:48px; }
+.sv-process-head h2{
+  max-width:720px; margin:0;
+  color:var(--black);
+  font-size:clamp(28px,3vw,40px); font-weight:500; line-height:1.15; letter-spacing:-1px;
+}
+.sv-steps{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:26px;
+}
+.sv-step{ padding-top:20px; border-top:2px solid var(--brown); }
+.sv-step-num{ display:block; margin-bottom:12px; color:var(--brown); font-size:11px; font-weight:700; letter-spacing:2px; }
+.sv-step h3{ margin:0 0 8px; color:var(--black); font-size:20px; font-weight:500; }
+.sv-step p{ margin:0; color:var(--gray); font-size:14px; line-height:1.65; }
+
+/* Appel final */
+.sv-cta{ padding:90px 0; background:#fff; }
+.sv-cta-inner{ display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.sv-cta h2{
+  margin:0; color:var(--black);
+  font-size:clamp(32px,4vw,54px); font-weight:500; line-height:1.08; letter-spacing:-1.5px;
+}
+.sv-cta-actions{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.sv-cta-phone{ color:var(--gray); font-size:14px; }
+.sv-cta-phone:hover{ color:var(--black); }
+
+@media (max-width:1000px){
+  .sv-row{ grid-template-columns:1fr; gap:28px; }
+  .sv-row:nth-child(even) .sv-media{ order:0; }
+  .sv-rows{ gap:64px; }
+  .sv-steps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width:650px){
+  body .about .about-intro{ margin-bottom:40px; }
+  .sv-rows{ gap:48px; padding-bottom:64px; }
+  .sv-row{ gap:20px; }
+  .sv-media{ aspect-ratio:16/10; }
+  .sv-body h2{ font-size:26px; margin-bottom:12px; }
+  .sv-text{ font-size:15px; line-height:1.7; margin-bottom:8px;
+    display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .sv-row.is-open .sv-text{ display:block; -webkit-line-clamp:unset; }
+  .sv-more{
+    display:inline-block; margin:0 0 22px; padding:0; border:0; background:none;
+    color:#8a6245; font:inherit; font-size:13px; font-weight:700; cursor:pointer;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  .sv-btn{ padding:14px 20px; }
+  .sv-process{ padding:60px 0; }
+  .sv-process-head{ margin-bottom:28px; }
+  .sv-steps{
+    display:flex; gap:12px; margin:0 -4vw; padding:0 4vw 6px;
+    overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
+  }
+  .sv-steps::-webkit-scrollbar{ display:none; }
+  .sv-step{ flex:0 0 68%; scroll-snap-align:start; }
+  .sv-cta{ padding:60px 0; }
+  .sv-cta-inner{ flex-direction:column; align-items:flex-start; gap:24px; }
+}
+
+.sv-process .kicker,
+.sv-cta .kicker{
+  display:flex; align-items:center; gap:18px;
+  margin-bottom:20px;
+  color:#a27b5b;
+  font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+}
+.sv-process .kicker::after,
+.sv-cta .kicker::after{ content:""; width:80px; height:1px; background:#d8c9ba; }
+.sv-btn,.sv-link,.sv-cta-phone,.sv-media{ text-decoration:none; }
+@media (max-width:650px){
+  .sv-steps{ margin:0; padding:0 0 6px; scroll-padding:0; }
+}
 </style>
 </head>
 
@@ -1561,7 +1719,30 @@ body .about .pole h2 {
           <h1 id="about-title"></h1>
           <p id="about-intro"></p>
         </div>
-        <div class="poles" id="poles-grid"></div>
+        <div class="sv-rows" id="sv-rows"></div>
+      </div>
+    </section>
+
+    <section class="sv-process" id="sv-process">
+      <div class="container">
+        <div class="sv-process-head">
+          <div class="kicker" id="sv-process-kicker"></div>
+          <h2 id="sv-process-title"></h2>
+        </div>
+        <ol class="sv-steps" id="sv-steps"></ol>
+      </div>
+    </section>
+
+    <section class="sv-cta">
+      <div class="container sv-cta-inner">
+        <div>
+          <div class="kicker" id="sv-cta-kicker"></div>
+          <h2 id="sv-cta-title"></h2>
+        </div>
+        <div class="sv-cta-actions">
+          <a class="sv-btn sv-btn-primary" id="sv-cta-btn" href="/contact/"></a>
+          <a class="sv-cta-phone" id="sv-cta-phone" href="#"></a>
+        </div>
       </div>
     </section>
   </main>
@@ -1644,6 +1825,7 @@ body .about .pole h2 {
 
     function renderServices() {
       const about = CONTENT.about;
+      const fr = LANG === "fr";
 
       document.getElementById("about-kicker").textContent =
         localized(about.kicker);
@@ -1651,72 +1833,110 @@ body .about .pole h2 {
       document.getElementById("about-title").textContent =
         localized(about.title);
 
+      /* Intro raccourcie : seulement la première phrase */
+      const intro = localized(about.intro) || "";
       document.getElementById("about-intro").textContent =
-        localized(about.intro);
+        ((intro.match(/^.*?[.!?](\s|$)/) || [intro])[0]).trim();
 
       const detailLinks = {
-        facades: {
-          fr: "/facades-ventilees/",
-          de: "/de/hinterlueftete-fassaden/",
-          textFr: "En savoir plus sur les façades ventilées",
-          textDe: "Mehr über hinterlüftete Fassaden"
-        },
-        toitures: {
-          fr: "/toitures-plates/",
-          de: "/de/flachdaecher/",
-          textFr: "En savoir plus sur les toitures plates",
-          textDe: "Mehr über Flachdächer"
-        },
-        charpentes: {
-          fr: "/charpentes/",
-          de: "/de/dachstuhlbau/",
-          textFr: "En savoir plus sur les charpentes",
-          textDe: "Mehr über den Dachstuhlbau"
-        },
-        couvertures: {
-          fr: "/couvertures/",
-          de: "/de/dachdeckungen/",
-          textFr: "En savoir plus sur les couvertures",
-          textDe: "Mehr über Dachdeckungen"
-        },
-        maisons: {
-          fr: "/maisons-annexes-ossature-bois/",
-          de: "/de/holzhaeuser-anbauten/",
-          textFr: "En savoir plus sur les maisons en ossature bois",
-          textDe: "Mehr über Holzhäuser in Holzrahmenbauweise"
-        }
+        facades:     { fr: "/facades-ventilees/",             de: "/de/hinterlueftete-fassaden/" },
+        toitures:    { fr: "/toitures-plates/",               de: "/de/flachdaecher/" },
+        charpentes:  { fr: "/charpentes/",                    de: "/de/dachstuhlbau/" },
+        couvertures: { fr: "/couvertures/",                   de: "/de/dachdeckungen/" },
+        maisons:     { fr: "/maisons-annexes-ossature-bois/", de: "/de/holzhaeuser-anbauten/" }
       };
 
-      document.getElementById("poles-grid").innerHTML =
+      const refCats = (CONTENT.references && CONTENT.references.items) || [];
+
+      document.getElementById("sv-rows").innerHTML =
         about.poles.map(pole => {
           const title = localized(pole.title);
           const text = localized(pole.text);
           const link = detailLinks[pole.id];
-          const detailHref = link ? link[LANG] : "#";
-          const moreText = link
-            ? (LANG === "fr" ? link.textFr : link.textDe)
+          const href = link ? link[LANG] : (fr ? "/services/" : "/leistungen/");
+
+          /* Lien vers les réalisations seulement s'il y a au moins un projet */
+          const cat = refCats.find(c => c.id === pole.id);
+          const count = cat && Array.isArray(cat.projects) ? cat.projects.length : 0;
+          const refLink = count
+            ? `<a class="sv-link" href="${fr ? "/realisations/" : "/referenzen/"}${escapeHTML((cat.slug && cat.slug[LANG]) || cat.id)}/">${
+                fr ? (count > 1 ? `Voir nos ${count} réalisations` : "Voir notre réalisation")
+                   : (count > 1 ? `Unsere ${count} Referenzen ansehen` : "Unsere Referenz ansehen")
+              }</a>`
             : "";
 
           const image = pole.image
-            ? `<img class="pole-image" src="${escapeHTML(assetURL(pole.image))}" alt="${escapeHTML(title)}" loading="lazy">`
+            ? `<img src="${escapeHTML(assetURL(pole.image))}" alt="${escapeHTML(title)}" loading="lazy">`
             : "";
 
           return `
-            <article class="pole reveal">
-              ${image}
-              <div class="pole-number">${escapeHTML(pole.number)}</div>
-              <h2>${escapeHTML(title)}</h2>
-              <p>${escapeHTML(text)}</p>
-              <div class="pole-actions">
-                <a class="pole-more" href="${escapeHTML(detailHref)}">${escapeHTML(moreText)}</a>
-                <a class="pole-discover"
-   href="${LANG === "fr" ? "/realisations/" : "/referenzen/"}?categorie=${encodeURIComponent(pole.id)}">
-  ${LANG === "fr" ? "Découvrir" : "Entdecken"}
-</a>
+            <article class="sv-row reveal">
+              <a class="sv-media" href="${escapeHTML(href)}" aria-label="${escapeHTML(title)}">${image}</a>
+              <div class="sv-body">
+                <div class="sv-num">${escapeHTML(pole.number || "")}</div>
+                <h2>${escapeHTML(title)}</h2>
+                <p class="sv-text">${escapeHTML(text)}</p>
+                <button type="button" class="sv-more">${fr ? "Lire la suite" : "Weiterlesen"}</button>
+                <div class="sv-actions">
+                  <a class="sv-btn sv-btn-primary" href="${escapeHTML(href)}">${fr ? "Découvrir le service" : "Leistung entdecken"}</a>
+                  ${refLink}
+                </div>
               </div>
             </article>
           `;
         }).join("");
+
+      /* « Lire la suite » sur mobile : seulement si le texte est coupé */
+      document.querySelectorAll("#sv-rows .sv-row").forEach(row => {
+        const textEl = row.querySelector(".sv-text");
+        const btn = row.querySelector(".sv-more");
+        btn.addEventListener("click", () => {
+          const open = row.classList.toggle("is-open");
+          btn.textContent = open
+            ? (fr ? "Réduire" : "Weniger anzeigen")
+            : (fr ? "Lire la suite" : "Weiterlesen");
+        });
+        requestAnimationFrame(() => {
+          if (getComputedStyle(btn).display !== "none" &&
+              textEl.scrollHeight <= textEl.clientHeight + 2 &&
+              !row.classList.contains("is-open")) {
+            btn.style.display = "none";
+          }
+        });
+      });
+
+      /* Méthode */
+      const proc = CONTENT.process;
+      const procSection = document.getElementById("sv-process");
+      if (proc && Array.isArray(proc.steps) && proc.steps.length) {
+        procSection.style.display = "";
+        document.getElementById("sv-process-kicker").textContent = localized(proc.kicker);
+        document.getElementById("sv-process-title").textContent = localized(proc.title);
+        document.getElementById("sv-steps").innerHTML = proc.steps.map((step, i) => `
+          <li class="sv-step">
+            <span class="sv-step-num">0${i + 1}</span>
+            <h3>${escapeHTML(localized(step.name))}</h3>
+            <p>${escapeHTML(localized(step.text))}</p>
+          </li>
+        `).join("");
+      } else {
+        procSection.style.display = "none";
+      }
+
+      /* Appel final */
+      document.getElementById("sv-cta-kicker").textContent = fr ? "Un projet ?" : "Ein Projekt?";
+      document.getElementById("sv-cta-title").textContent = fr ? "Parlons de votre projet." : "Sprechen wir über Ihr Projekt.";
+      const ctaBtn = document.getElementById("sv-cta-btn");
+      ctaBtn.textContent = fr ? "Demander un devis" : "Angebot anfragen";
+      ctaBtn.href = fr ? "/contact/" : "/kontakt/";
+      const phone = (CONTENT.site && CONTENT.site.phone) || "";
+      const phoneEl = document.getElementById("sv-cta-phone");
+      if (phone) {
+        phoneEl.textContent = (fr ? "ou appelez-nous : " : "oder rufen Sie uns an: ") + phone;
+        phoneEl.href = "tel:" + phone.replace(/\s/g, "");
+      } else {
+        phoneEl.style.display = "none";
+      }
 
       setupReveal();
     }
