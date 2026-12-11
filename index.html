@@ -778,6 +778,210 @@ section.active-page{ display:block; }
 }
 
 /* =========================================================
+   HERO — bouton secondaire
+========================================================= */
+
+.hero-content .hero-secondary{
+  background:transparent;
+  border-color:rgba(255,255,255,.55);
+  color:#fff;
+}
+
+.hero-content .hero-secondary:hover{
+  background:#fff;
+  border-color:#fff;
+  color:var(--black);
+}
+
+/* =========================================================
+   POURQUOI ROOFCON — bande sombre
+========================================================= */
+
+.trust-band{
+  padding:64px 0;
+  background:var(--black);
+  color:#fff;
+}
+
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:48px;
+}
+
+.trust-item{
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.18);
+}
+
+.trust-num{
+  display:block;
+  margin-bottom:14px;
+  color:var(--brown2);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.trust-item h3{
+  margin-bottom:10px;
+  color:#fff;
+  font-size:21px;
+  font-weight:500;
+  line-height:1.3;
+  letter-spacing:-.3px;
+}
+
+.trust-item p{
+  color:rgba(255,255,255,.66);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.trust-item a{
+  color:var(--brown2);
+  border-bottom:1px solid rgba(195,160,128,.5);
+}
+
+/* =========================================================
+   NOS PROJETS — réalisations + projets en cours
+========================================================= */
+
+.hp-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:26px;
+}
+
+.home-projects-grid{
+  display:grid;
+  grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));
+  gap:22px;
+}
+
+.hp-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  background:#fff;
+  border:1px solid var(--beige-line);
+  border-radius:3px;
+  overflow:hidden;
+  color:var(--ink);
+  transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
+}
+
+.hp-card:hover{
+  border-color:var(--brown);
+  box-shadow:0 14px 30px rgba(33,31,32,.12);
+  transform:translateY(-4px);
+}
+
+.hp-media{
+  position:relative;
+  aspect-ratio:4/3;
+  background:var(--beige);
+  overflow:hidden;
+}
+
+.hp-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .6s ease;
+}
+
+.hp-card:hover .hp-media img{ transform:scale(1.04); }
+
+.hp-badge{
+  position:absolute;
+  top:16px;
+  left:16px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:7px 11px;
+  background:#fff;
+  color:var(--ink);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  border-radius:2px;
+}
+
+.hp-badge::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--brown);
+}
+
+.hp-badge.is-current::before{
+  background:#d9822b;
+  box-shadow:0 0 0 3px rgba(217,130,43,.22);
+}
+
+.hp-body{
+  padding:22px 24px 26px;
+}
+
+.hp-cat{
+  margin-bottom:8px;
+  color:var(--brown);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+}
+
+.hp-body h3{
+  margin-bottom:8px;
+  font-size:clamp(20px,1.8vw,25px);
+  font-weight:500;
+  line-height:1.25;
+  letter-spacing:-.4px;
+}
+
+.hp-place{
+  color:var(--gray);
+  font-size:13px;
+}
+
+@media (max-width:1000px){
+  .trust-grid{ grid-template-columns:1fr; gap:26px; }
+  .home-projects-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width:650px){
+  .trust-band{ padding:40px 0; }
+  .trust-grid{ gap:18px; }
+  .trust-item{ padding-top:16px; }
+  .trust-num{ margin-bottom:8px; }
+  .trust-item h3{ font-size:18px; margin-bottom:6px; }
+  .trust-item p{ font-size:13px; line-height:1.6; }
+  .hp-links{ gap:16px; flex-direction:column; align-items:flex-start; }
+
+  .home-projects-grid{
+    display:flex;
+    gap:12px;
+    margin:0 -4vw;
+    padding:0 4vw 6px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    scroll-padding:0 4vw;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .home-projects-grid::-webkit-scrollbar{ display:none; }
+  .hp-card{ flex:0 0 82%; scroll-snap-align:start; }
+  .hp-card:only-child{ flex-basis:100%; }
+  .hp-card:hover{ transform:none; }
+}
+
+/* =========================================================
    CARTE DES CHANTIERS
 ========================================================= */
 
@@ -1545,7 +1749,8 @@ footer{
     </p>
 
     <div class="buttons">
-      <a class="btn primary" href="/qui-sommes-nous/" id="hero-about"></a>
+      <a class="btn primary" href="/contact/" id="hero-quote"></a>
+      <a class="btn hero-secondary" href="/qui-sommes-nous/" id="hero-about"></a>
     </div>
 
   </div>
@@ -1571,36 +1776,27 @@ footer{
     </div>
   </div>
 
-  <!-- RÉALISATIONS -->
-  <div class="band band-cream">
-    <div class="wide home-references-preview">
-
-      <div class="home-preview-head">
-        <div>
-          <div class="kicker"><span id="home-references-kicker"></span></div>
-          <h2 id="home-references-title"></h2>
-        </div>
-        <a href="/realisations/" class="home-preview-link" id="home-references-link"></a>
-      </div>
-
-      <div class="home-references-grid" id="home-references-grid"></div>
-
-    </div>
+  <!-- POURQUOI ROOFCON -->
+  <div class="trust-band">
+    <div class="wide trust-grid" id="trust-grid"></div>
   </div>
 
-  <!-- PROJETS EN COURS -->
-  <div class="band home-current-preview" id="home-current-preview">
+  <!-- NOS PROJETS (réalisations + projets en cours) -->
+  <div class="band band-cream" id="home-projects-section">
     <div class="wide">
 
       <div class="home-preview-head">
         <div>
-          <div class="kicker"><span id="home-current-kicker"></span></div>
-          <h2 id="home-current-title"></h2>
+          <div class="kicker"><span id="home-projects-kicker"></span></div>
+          <h2 id="home-projects-title"></h2>
         </div>
-        <a href="/projets-en-cours/" class="home-preview-link" id="home-current-link"></a>
+        <div class="hp-links">
+          <a href="/realisations/" class="home-preview-link" id="home-projects-link-done"></a>
+          <a href="/projets-en-cours/" class="home-preview-link" id="home-projects-link-current"></a>
+        </div>
       </div>
 
-      <div class="home-current-grid" id="home-current-grid"></div>
+      <div class="home-projects-grid" id="home-projects-grid"></div>
 
     </div>
   </div>
@@ -2524,9 +2720,21 @@ function render(){
     const heroParts =
       heroText.split(',');
 
-    heroTextElement.innerHTML =
-      `<span class="hero-text-line1">${esc(heroParts[0] || '')}${heroParts.length > 1 ? ',' : ''}</span>` +
-      `<span class="hero-text-line2">${esc(heroParts.slice(1).join(',').trim())}</span>`;
+    /* On n'affiche que la première phrase : plus court et plus lisible */
+    const firstSentence =
+      (heroText.match(/^.*?[.!?](\s|$)/) || [heroText])[0].trim();
+
+    heroTextElement.textContent = firstSentence;
+  }
+
+  const heroQuote =
+    document.getElementById('hero-quote');
+
+  if(heroQuote){
+    heroQuote.textContent =
+      LANG === 'de' ? 'Angebot anfragen' : 'Demander un devis';
+    heroQuote.href =
+      LANG === 'de' ? '/kontakt/' : '/contact/';
   }
 
   const heroAbout =
@@ -2691,206 +2899,154 @@ function render(){
     });
   }
 
-  /* ACCUEIL — APERÇU DES RÉALISATIONS */
+  /* ACCUEIL — POURQUOI ROOFCON */
 
-  const homeReferencesKicker =
-    document.getElementById('home-references-kicker');
+  const trustGrid = document.getElementById('trust-grid');
 
-  const homeReferencesTitle =
-    document.getElementById('home-references-title');
+  if(trustGrid){
+    const aboutUrl = LANG === 'de' ? '/wer-wir-sind/' : '/qui-sommes-nous/';
+    const trust = LANG === 'de'
+      ? [
+          ['Ein Ansprechpartner', 'Joël Brück und Gregor Schütz begleiten Ihr Projekt persönlich – vom Erstgespräch bis zur Fertigstellung. <a href="' + aboutUrl + '">Wer wir sind</a>'],
+          ['Planung im eigenen Team', 'Beratung, Kalkulation, statische Berechnung und technische Zeichnungen entstehen bei uns im Haus.'],
+          ['Luxemburg und Großregion', 'Wir realisieren Projekte in Luxemburg und der gesamten Großregion.']
+        ]
+      : [
+          ['Un interlocuteur unique', 'Joël Brück et Gregor Schütz suivent votre projet personnellement, du premier rendez-vous à la fin du chantier. <a href="' + aboutUrl + '">Qui sommes-nous</a>'],
+          ['Étude et plans en interne', 'Conseil, estimation, calculs statiques et plans techniques sont réalisés par notre propre équipe.'],
+          ['Luxembourg et Grande Région', 'Nous réalisons vos projets au Luxembourg et dans toute la Grande Région.']
+        ];
 
-  const homeReferencesLink =
-    document.getElementById('home-references-link');
-
-  const homeReferencesGrid =
-    document.getElementById('home-references-grid');
-
-  if(homeReferencesKicker){
-    homeReferencesKicker.textContent =
-      LANG === 'fr'
-        ? 'NOS RÉALISATIONS'
-        : 'UNSERE PROJEKTE';
+    trustGrid.innerHTML = trust.map(function(item, i){
+      return `
+        <div class="trust-item">
+          <span class="trust-num">0${i + 1}</span>
+          <h3>${esc(item[0])}</h3>
+          <p>${item[1]}</p>
+        </div>
+      `;
+    }).join('');
   }
 
-  if(homeReferencesTitle){
-    homeReferencesTitle.textContent =
-      LANG === 'fr'
-        ? 'Des réalisations qui parlent de notre savoir-faire.'
-        : 'Projekte, die unser Know-how zeigen.';
+  /* ACCUEIL — NOS PROJETS (en cours + terminés) */
+
+  const homeProjectsSection = document.getElementById('home-projects-section');
+  const homeProjectsGrid = document.getElementById('home-projects-grid');
+
+  const hpKicker = document.getElementById('home-projects-kicker');
+  const hpTitle = document.getElementById('home-projects-title');
+  const hpLinkDone = document.getElementById('home-projects-link-done');
+  const hpLinkCurrent = document.getElementById('home-projects-link-current');
+
+  if(hpKicker){
+    hpKicker.textContent = LANG === 'fr' ? 'NOS PROJETS' : 'UNSERE PROJEKTE';
   }
 
-  if(homeReferencesLink){
-
-    homeReferencesLink.textContent =
+  if(hpTitle){
+    hpTitle.textContent =
       LANG === 'fr'
-        ? 'Voir nos réalisations'
-        : 'Unsere Referenzen ansehen';
-
-    homeReferencesLink.href =
-      LANG === 'fr'
-        ? '/realisations/'
-        : '/referenzen/';
-
-    homeReferencesLink.removeAttribute('data-page');
+        ? 'Nos derniers chantiers.'
+        : 'Unsere neuesten Baustellen.';
   }
 
-  if(homeReferencesGrid){
-
-    homeReferencesGrid.innerHTML =
-      (c.references.items || [])
-        .slice(0,5)
-        .map(function(category){
-
-          const categoryImage =
-            category.image || '';
-
-          const imageStyle =
-            categoryImage
-              ? `background-image: url('${esc(categoryImage)}');`
-              : '';
-
-          return `
-            <article
-              class="home-reference-card"
-              style="${imageStyle}"
-            >
-
-              <div class="home-reference-number">
-                ${esc(
-                  category.number ||
-                  String(
-                    (c.references.items || []).indexOf(category) + 1
-                  ).padStart(2,'0')
-                )}
-              </div>
-
-              <div class="home-reference-card-content">
-
-                <h3>
-                  ${esc(t(category.title))}
-                </h3>
-
-                ${
-                  category.description
-                    ? `
-                      <p>
-                        ${esc(t(category.description))}
-                      </p>
-                    `
-                    : ''
-                }
-
-              </div>
-
-            </article>
-          `;
-
-        })
-        .join('');
+  if(hpLinkDone){
+    hpLinkDone.textContent = LANG === 'fr' ? 'Toutes nos réalisations' : 'Alle Referenzen';
+    hpLinkDone.href = LANG === 'fr' ? '/realisations/' : '/referenzen/';
   }
 
-  /* ACCUEIL — APERÇU DES PROJETS EN COURS */
-
-  const homeCurrentPreview =
-    document.getElementById('home-current-preview');
-
-  const homeCurrentKicker =
-    document.getElementById('home-current-kicker');
-
-  const homeCurrentTitle =
-    document.getElementById('home-current-title');
-
-  const homeCurrentLink =
-    document.getElementById('home-current-link');
-
-  const homeCurrentGrid =
-    document.getElementById('home-current-grid');
-
-  const homeCurrentItems =
-    c.currentProjects &&
-    Array.isArray(c.currentProjects.items)
+  const currentItems =
+    c.currentProjects && Array.isArray(c.currentProjects.items)
       ? c.currentProjects.items
       : [];
 
-  if(homeCurrentKicker){
-    homeCurrentKicker.textContent =
-      LANG === 'fr'
-        ? 'PROJETS EN COURS'
-        : 'AKTUELLE PROJEKTE';
+  if(hpLinkCurrent){
+    hpLinkCurrent.textContent = LANG === 'fr' ? 'Projets en cours' : 'Aktuelle Projekte';
+    hpLinkCurrent.href = LANG === 'fr' ? '/projets-en-cours/' : '/aktuelle-projekte/';
+    hpLinkCurrent.style.display = currentItems.length ? '' : 'none';
   }
 
-  if(homeCurrentTitle){
-    homeCurrentTitle.textContent =
-      LANG === 'fr'
-        ? 'Ce que nos équipes réalisent actuellement.'
-        : 'Was unsere Teams derzeit realisieren.';
-  }
+  if(homeProjectsGrid){
 
-  if(homeCurrentLink){
+    function imgPath(path){
+      if(!path) return '';
+      if(/^(https?:)?\/\//i.test(path) || path.startsWith('/')) return path;
+      return '/' + path.replace(/^\.?\//, '');
+    }
 
-    homeCurrentLink.textContent =
-      LANG === 'fr'
-        ? 'Voir tous les projets en cours'
-        : 'Alle aktuellen Projekte ansehen';
+    const germanSlugs = {
+      'bureaux-moenchengladbach': 'bueros-moenchengladbach'
+    };
 
-    homeCurrentLink.href =
-      LANG === 'fr'
-        ? '/projets-en-cours/'
-        : '/aktuelle-projekte/';
+    const cards = [];
 
-    homeCurrentLink.removeAttribute('data-page');
-  }
+    /* Projets en cours (les plus récents d'abord) */
+    currentItems.slice().reverse().forEach(function(project){
+      const slug = LANG === 'de'
+        ? (project.slugDe || germanSlugs[project.slug] || project.slug)
+        : project.slug;
+      const base = LANG === 'de' ? '/aktuelle-projekte/' : '/projets-en-cours/';
+      cards.push({
+        current: true,
+        href: slug ? base + slug + '/' : base,
+        image: Array.isArray(project.images) && project.images.length ? project.images[0] : '',
+        cat: '',
+        title: t(project.title),
+        place: (project.address || '').split(/\s+\d{4,5}\s+/).pop() || project.address || ''
+      });
+    });
 
-  if(homeCurrentPreview){
+    /* Réalisations terminées (les plus récentes d'abord) */
+    const done = [];
+    (c.references.items || []).forEach(function(cat){
+      (cat.projects || []).forEach(function(project){
+        done.push({ cat: cat, project: project });
+      });
+    });
+    done.sort(function(a, b){
+      const na = parseInt(String(a.project.id).replace(/\D/g, ''), 10) || 0;
+      const nb = parseInt(String(b.project.id).replace(/\D/g, ''), 10) || 0;
+      return nb - na;
+    });
+    done.forEach(function(entry){
+      const cat = entry.cat, project = entry.project;
+      const catSlug = (cat.slug && cat.slug[LANG]) || cat.id;
+      const base = LANG === 'de' ? '/referenzen/' : '/realisations/';
+      cards.push({
+        current: false,
+        href: base + catSlug + '/' + (project.slug || project.id) + '/',
+        image: project.image || (Array.isArray(project.images) ? project.images[0] : ''),
+        cat: t(cat.title),
+        title: t(project.title),
+        place: project.address || ''
+      });
+    });
 
-    homeCurrentPreview.style.display =
-      homeCurrentItems.length
-        ? ''
-        : 'none';
-  }
+    const shown = cards.slice(0, 3);
 
-  if(homeCurrentGrid){
+    if(homeProjectsSection){
+      homeProjectsSection.style.display = shown.length ? '' : 'none';
+    }
 
-    homeCurrentGrid.innerHTML =
-      homeCurrentItems
-        .slice(0,2)
-        .map(function(project){
+    homeProjectsGrid.style.setProperty('--cols', Math.max(shown.length, 2));
 
-          const image =
-            Array.isArray(project.images) &&
-            project.images.length
-              ? project.images[0]
-              : '';
-
-          return `
-            <article class="home-current-card">
-
-              ${
-                image
-                  ? `
-                    <img
-                      class="home-current-card-image"
-                      src="${esc(image)}"
-                      alt="${esc(t(project.title))}"
-                      loading="lazy"
-                    >
-                  `
-                  : ''
-              }
-
-              <div class="home-current-card-overlay"></div>
-
-              <div class="home-current-card-content">
-                <h3>
-                  ${esc(t(project.title))}
-                </h3>
-              </div>
-
-            </article>
-          `;
-
-        })
-        .join('');
+    homeProjectsGrid.innerHTML = shown.map(function(card){
+      const badge = card.current
+        ? (LANG === 'fr' ? 'En cours' : 'In Arbeit')
+        : (LANG === 'fr' ? 'Terminé' : 'Fertiggestellt');
+      return `
+        <a class="hp-card" href="${esc(card.href)}">
+          <div class="hp-media">
+            ${card.image ? `<img src="${esc(imgPath(card.image))}" alt="${esc(card.title)}" loading="lazy">` : ''}
+            <span class="hp-badge${card.current ? ' is-current' : ''}">${badge}</span>
+          </div>
+          <div class="hp-body">
+            ${card.cat ? `<div class="hp-cat">${esc(card.cat)}</div>` : ''}
+            <h3>${esc(card.title)}</h3>
+            ${card.place ? `<div class="hp-place">${esc(card.place)}</div>` : ''}
+          </div>
+        </a>
+      `;
+    }).join('');
   }
 
   /* ACCUEIL — CONTACT */
@@ -3210,7 +3366,7 @@ function render(){
 function updateSwipeHints(){
 
   const grids = document.querySelectorAll(
-    '.home-services-grid, .home-references-grid, .home-current-grid'
+    '.home-projects-grid'
   );
 
   grids.forEach(function(grid){
