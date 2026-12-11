@@ -521,6 +521,136 @@ section.active-page{ display:block; }
 }
 
 /* =========================================================
+   SERVICES — LISTE ÉDITORIALE (version A)
+========================================================= */
+
+.hs-layout{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:80px;
+  align-items:start;
+}
+
+.hs-side{
+  position:sticky;
+  top:120px;
+}
+
+.hs-title{
+  margin-bottom:18px;
+  color:var(--ink);
+  font-size:clamp(30px,3.2vw,44px);
+  font-weight:500;
+  line-height:1.1;
+  letter-spacing:-1.5px;
+}
+
+.hs-intro{
+  max-width:420px;
+  margin-bottom:26px;
+  color:var(--gray);
+  font-size:15px;
+  line-height:1.7;
+}
+
+.hs-preview{
+  margin-top:36px;
+  aspect-ratio:3/2;
+  overflow:hidden;
+  border-radius:3px;
+  background:var(--beige);
+}
+
+.hs-preview img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:opacity .25s ease;
+}
+
+.hs-preview img.is-fading{ opacity:0; }
+
+.hs-list{
+  border-bottom:1px solid var(--beige-line);
+}
+
+.hs-row{
+  display:grid;
+  grid-template-columns:56px minmax(0,1fr) 32px;
+  align-items:center;
+  gap:16px;
+  padding:30px 0;
+  border-top:1px solid var(--beige-line);
+  color:var(--ink);
+  text-decoration:none;
+}
+
+.hs-num{
+  color:var(--brown);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  transition:transform .3s ease;
+}
+
+.hs-name{
+  font-size:clamp(22px,2.2vw,30px);
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:-.5px;
+  transition:color .3s ease,transform .3s ease;
+}
+
+.hs-arrow{
+  justify-self:end;
+  color:var(--brown);
+  font-size:20px;
+  line-height:1;
+  transition:transform .3s ease;
+}
+
+.hs-row:hover .hs-num,
+.hs-row:hover .hs-name,
+.hs-row.is-active .hs-num,
+.hs-row.is-active .hs-name{
+  transform:translateX(12px);
+}
+
+.hs-row:hover .hs-name,
+.hs-row.is-active .hs-name{
+  color:var(--brown-dark);
+}
+
+.hs-row:hover .hs-arrow{
+  transform:translateX(6px);
+}
+
+@media (max-width:1000px){
+  .hs-layout{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+  .hs-side{ position:static; }
+  .hs-preview{ display:none; }
+  .hs-row.is-active .hs-num,
+  .hs-row.is-active .hs-name{ transform:none; }
+  .hs-row.is-active .hs-name{ color:var(--ink); }
+}
+
+@media (max-width:650px){
+  .hs-title{ font-size:30px; letter-spacing:-1px; }
+  .hs-intro{ font-size:14px; margin-bottom:20px; }
+  .hs-row{
+    grid-template-columns:40px minmax(0,1fr) 24px;
+    gap:10px;
+    padding:18px 0;
+  }
+  .hs-name{ font-size:19px; letter-spacing:-.2px; }
+  .hs-arrow{ font-size:17px; }
+}
+
+/* =========================================================
    RÉALISATIONS — photos pleine carte
 ========================================================= */
 
@@ -1424,15 +1554,19 @@ footer{
   <div class="band">
     <div class="wide home-services-preview">
 
-      <div class="home-preview-head">
-        <div>
-          <div class="kicker"><span id="home-services-kicker"></span></div>
-          <h2 id="home-services-title"></h2>
-        </div>
-        <a href="/services/" class="home-preview-link" id="home-services-link"></a>
-      </div>
+      <div class="hs-layout">
 
-      <div class="home-services-grid" id="home-services-grid"></div>
+        <div class="hs-side">
+          <div class="kicker"><span id="home-services-kicker"></span></div>
+          <h2 class="hs-title" id="home-services-title"></h2>
+          <p class="hs-intro" id="home-services-intro"></p>
+          <a href="/services/" class="home-preview-link" id="home-services-link"></a>
+          <div class="hs-preview"><img id="home-services-preview" src="" alt="" loading="lazy"></div>
+        </div>
+
+        <div class="hs-list" id="home-services-grid"></div>
+
+      </div>
 
     </div>
   </div>
@@ -2469,6 +2603,16 @@ function render(){
         : 'Lösungen für jedes Projekt.';
   }
 
+  const homeServicesIntro =
+    document.getElementById('home-services-intro');
+
+  if(homeServicesIntro){
+    homeServicesIntro.textContent =
+      LANG === 'fr'
+        ? 'Une seule équipe, de l’étude au chantier : nous réunissons toutes les compétences de l’enveloppe du bâtiment.'
+        : 'Ein Team von der Planung bis zur Baustelle – wir vereinen alle Kompetenzen rund um die Gebäudehülle.';
+  }
+
   if(homeServicesLink){
 
     homeServicesLink.textContent =
@@ -2486,41 +2630,65 @@ function render(){
 
   if(homeServicesGrid){
 
+    const SERVICE_URLS = {
+      facades:     { fr:'/facades-ventilees/',             de:'/de/hinterlueftete-fassaden/' },
+      toitures:    { fr:'/toitures-plates/',               de:'/de/flachdaecher/' },
+      charpentes:  { fr:'/charpentes/',                    de:'/de/dachstuhlbau/' },
+      couvertures: { fr:'/couvertures/',                   de:'/de/dachdeckungen/' },
+      maisons:     { fr:'/maisons-annexes-ossature-bois/', de:'/de/holzhaeuser-anbauten/' }
+    };
+
+    const poles = c.about.poles || [];
+
     homeServicesGrid.innerHTML =
-      (c.about.poles || []).map(function(pole){
+      poles.map(function(pole, i){
+
+        const urls = SERVICE_URLS[pole.id];
+        const href = urls
+          ? urls[LANG]
+          : (LANG === 'fr' ? '/services/' : '/leistungen/');
 
         return `
-          <article class="home-service-card">
-
-            ${
-              pole.image
-                ? `
-                  <img
-                    class="home-service-image"
-                    src="${esc(pole.image)}"
-                    alt="${esc(t(pole.title))}"
-                    loading="lazy"
-                  >
-                `
-                : ''
-            }
-
-            <div class="home-service-number">
-              ${esc(pole.number || '')}
-            </div>
-
-            <h3>
-              ${esc(t(pole.title))}
-            </h3>
-
-            <p>
-              ${esc(t(pole.text))}
-            </p>
-
-          </article>
+          <a class="hs-row${i === 0 ? ' is-active' : ''}"
+             href="${esc(href)}"
+             data-image="${esc(pole.image || '')}"
+             data-title="${esc(t(pole.title))}">
+            <span class="hs-num">${esc(pole.number || '')}</span>
+            <span class="hs-name">${esc(t(pole.title))}</span>
+            <span class="hs-arrow" aria-hidden="true">→</span>
+          </a>
         `;
 
       }).join('');
+
+    const previewImg = document.getElementById('home-services-preview');
+
+    function showPreview(row){
+      if(!previewImg || !row) return;
+      const src = row.getAttribute('data-image');
+      if(!src) return;
+      homeServicesGrid.querySelectorAll('.hs-row').forEach(function(r){
+        r.classList.toggle('is-active', r === row);
+      });
+      if(previewImg.getAttribute('src') === src) return;
+      previewImg.classList.add('is-fading');
+      setTimeout(function(){
+        previewImg.src = src;
+        previewImg.alt = row.getAttribute('data-title') || '';
+        previewImg.classList.remove('is-fading');
+      }, 150);
+    }
+
+    const firstRow = homeServicesGrid.querySelector('.hs-row');
+    if(previewImg && firstRow && firstRow.getAttribute('data-image')){
+      previewImg.src = firstRow.getAttribute('data-image');
+      previewImg.alt = firstRow.getAttribute('data-title') || '';
+    }
+
+    homeServicesGrid.querySelectorAll('.hs-row').forEach(function(row){
+      row.addEventListener('mouseenter', function(){ showPreview(row); });
+      row.addEventListener('focus', function(){ showPreview(row); });
+    });
   }
 
   /* ACCUEIL — APERÇU DES RÉALISATIONS */
