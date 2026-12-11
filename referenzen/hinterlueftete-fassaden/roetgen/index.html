@@ -1746,6 +1746,274 @@ body .project-detail-content h2 {
         display: none;
       }
     }
+
+/* ==========================================
+   RÉALISATIONS — NOUVELLE PRÉSENTATION
+   Cartes plus légères, texte sous les photos
+========================================== */
+
+/* Titre principal moins imposant */
+body .refs .about-intro {
+  margin-bottom: 48px !important;
+}
+
+body .refs .about-intro h1 {
+  max-width: 900px !important;
+  font-size: clamp(30px, 3.2vw, 44px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -1px !important;
+}
+
+body .refs .about-intro p {
+  max-width: 860px !important;
+  font-size: 16px !important;
+}
+
+/* Catégories : 5 cartes sur une ligne */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 90px;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #211f20;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cat-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #ece6df;
+}
+
+.cat-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.cat-card:hover .cat-media img,
+.cat-card:focus-visible .cat-media img {
+  transform: scale(1.04);
+}
+
+.cat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 2px 0;
+  border-bottom: 1px solid #e5dfda;
+  padding-bottom: 14px;
+}
+
+.cat-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: color .2s ease;
+}
+
+.cat-card:hover .cat-title {
+  color: #a27b5b;
+}
+
+.cat-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #8a827c;
+  font-size: 12px;
+}
+
+.cat-meta::after {
+  content: "→";
+  color: #a27b5b;
+}
+
+.cat-meta.is-soon {
+  font-style: italic;
+}
+
+/* Derniers projets */
+.recent-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.recent-head h2 {
+  margin: 0;
+  color: #171616;
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 500;
+  letter-spacing: -.8px;
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 26px;
+}
+
+.proj-card {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.proj-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #ece6df;
+}
+
+.proj-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.proj-card:hover .proj-media img {
+  transform: scale(1.04);
+}
+
+.proj-body {
+  padding-top: 16px;
+}
+
+.proj-cat {
+  margin: 0 0 6px;
+  color: #a27b5b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.proj-body h3 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.proj-body h3 a {
+  color: #211f20;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.proj-card:hover h3 a {
+  color: #a27b5b;
+}
+
+.proj-place {
+  margin: 0;
+  color: #8a827c;
+  font-size: 13px;
+}
+
+/* Catégorie sans projet */
+.cat-empty {
+  grid-column: 1 / -1;
+  max-width: 720px;
+  padding: 40px;
+  background: #f5f2ee;
+  border-top: 3px solid #a27b5b;
+}
+
+.cat-empty h3 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.cat-empty p {
+  margin: 0 0 24px;
+  color: #706b67;
+}
+
+.cat-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cat-empty-actions a {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  border: 1px solid #a27b5b;
+  color: #a27b5b;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease;
+}
+
+.cat-empty-actions a.primary,
+.cat-empty-actions a:hover {
+  background: #a27b5b;
+  color: #fff;
+}
+
+/* Tablette */
+@media (max-width: 1000px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile : les catégories défilent sur le côté */
+@media (max-width: 750px) {
+  .cat-grid {
+    display: flex;
+    gap: 12px;
+    margin: 0 -18px 60px;
+    padding: 0 18px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 18px;
+    scrollbar-width: none;
+  }
+
+  .cat-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-card {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+  }
+
+  .proj-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cat-empty {
+    padding: 28px 22px;
+  }
+}
 </style>
 </head>
 
@@ -1839,8 +2107,14 @@ body .project-detail-content h2 {
           <p id="refs-intro">Entdecken Sie unsere Projekte in Luxemburg und der Großregion.</p>
         </div>
 
-        <div class="reference-categories" id="reference-categories"></div>
-        <div class="refs-grid" id="refs-grid"></div>
+        <div class="cat-grid" id="category-cards"></div>
+
+        <section class="recent" id="recent-projects" hidden>
+          <div class="recent-head">
+            <h2 id="recent-title"></h2>
+          </div>
+          <div class="proj-grid" id="recent-grid"></div>
+        </section>
       </div>
     </section>
 
@@ -1857,7 +2131,7 @@ body .project-detail-content h2 {
           <p id="category-detail-intro"></p>
         </div>
 
-        <div class="refs-grid" id="category-detail-projects"></div>
+        <div class="proj-grid" id="category-detail-projects"></div>
       </div>
     </section>
 
@@ -2114,23 +2388,27 @@ body .project-detail-content h2 {
     }
 
     function renderReferenceCategories() {
-      const container = document.getElementById("reference-categories");
+      const container = document.getElementById("category-cards");
 
       container.innerHTML = allCategories().map(category => {
         const title = localized(category.title);
         const image = category.image ? assetURL(category.image) : "";
+        const count = (category.projects || []).length;
+
+        const meta = count
+          ? (LANG === "fr"
+              ? count + (count > 1 ? " projets" : " projet")
+              : count + (count > 1 ? " Projekte" : " Projekt"))
+          : (LANG === "fr" ? "Bientôt" : "Demnächst");
 
         return `
-          <button
-            type="button"
-            class="reference-category"
-            data-category-id="${escapeHTML(category.id)}"
-            style="${image ? `background-image:url('${escapeHTML(image).replace(/'/g, "%27")}')` : ""}"
-            aria-label="${escapeHTML(title)}"
-          >
-            <span class="reference-category-content">
-              <span class="reference-category-icon">${categoryIcons[category.id] || ""}</span>
-              <span class="reference-category-title">${escapeHTML(title)}</span>
+          <button type="button" class="cat-card" data-category-id="${escapeHTML(category.id)}">
+            <span class="cat-media">
+              ${image ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">` : ""}
+            </span>
+            <span class="cat-body">
+              <span class="cat-title">${escapeHTML(title)}</span>
+              <span class="cat-meta${count ? "" : " is-soon"}">${escapeHTML(meta)}</span>
             </span>
           </button>
         `;
@@ -2142,25 +2420,25 @@ body .project-detail-content h2 {
     }
 
     function projectCardHTML(project, category) {
-      const title = localized(project.title);
-      const description = localized(project.description);
-      const image = project.image ? assetURL(project.image) : "";
+      const title = localized(project.title).replace(/\s+/g, " ").trim();
+      const image = projectImages(project)[0] || "";
+      const place = String(project.address || "").trim();
 
       return `
         <article
-          class="ref reference-card"
+          class="proj-card"
           role="button"
           tabindex="0"
           data-project-id="${escapeHTML(project.id)}"
           aria-label="${escapeHTML(title)}"
         >
-          ${image
-            ? `<img class="ref-image" src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy">`
-            : `<div class="project-detail-placeholder">ROOFCON</div>`}
-          <div class="ref-overlay"></div>
-          <div class="ref-content">
-            <p class="ref-category">${escapeHTML(localized(category.title))}</p>
-          <h3><a class="ref-link" href="${escapeHTML(projectURL(category, project))}">${escapeHTML(title)}</a></h3>
+          <div class="proj-media">
+            ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy">` : ""}
+          </div>
+          <div class="proj-body">
+            <p class="proj-cat">${escapeHTML(localized(category.title))}</p>
+            <h3><a class="ref-link" href="${escapeHTML(projectURL(category, project))}">${escapeHTML(title)}</a></h3>
+            ${place ? `<p class="proj-place">${escapeHTML(place)}</p>` : ""}
           </div>
         </article>
       `;
@@ -2180,11 +2458,33 @@ body .project-detail-content h2 {
       });
     }
 
-        function renderReferences() {
-      // Les projets ne s'affichent plus sous les catégories :
-      // on les voit en ouvrant la catégorie correspondante.
-      const container = document.getElementById("refs-grid");
-      if (container) container.innerHTML = "";
+    function renderReferences() {
+      const section = document.getElementById("recent-projects");
+      const container = document.getElementById("recent-grid");
+      if (!section || !container) return;
+
+      const all = [];
+      allCategories().forEach(category => {
+        (category.projects || []).forEach(project => all.push({ project, category }));
+      });
+
+      /* Les projets les plus récents en premier */
+      all.reverse();
+
+      if (!all.length) {
+        section.hidden = true;
+        return;
+      }
+
+      document.getElementById("recent-title").textContent =
+        LANG === "fr" ? "Nos derniers projets" : "Unsere neuesten Projekte";
+
+      container.innerHTML = all.slice(0, 6)
+        .map(item => projectCardHTML(item.project, item.category))
+        .join("");
+
+      attachProjectCardEvents(container);
+      section.hidden = false;
     }
 
     function openReferenceCategory(categoryId, push = true) {
@@ -2204,9 +2504,28 @@ body .project-detail-content h2 {
       const projects = category.projects || [];
 
       if (!projects.length) {
+        const servicePages = {
+          facades: { fr: "/facades-ventilees/", de: "/de/hinterlueftete-fassaden/" },
+          toitures: { fr: "/toitures-plates/", de: "/de/flachdaecher/" },
+          charpentes: { fr: "/charpentes/", de: "/de/dachstuhlbau/" },
+          couvertures: { fr: "/couvertures/", de: "/de/dachdeckungen/" },
+          maisons: { fr: "/maisons-annexes-ossature-bois/", de: "/de/holzhaeuser-anbauten/" }
+        };
+
+        const servicePage = (servicePages[category.id] || {})[LANG];
+
         container.innerHTML = `
-          <div class="refs-empty">
-            Unsere Referenzen werden bald verfügbar sein.
+          <div class="cat-empty">
+            <h3>${LANG === "fr"
+              ? "Nos premières réalisations arrivent bientôt"
+              : "Unsere ersten Referenzen folgen in Kürze"}</h3>
+            <p>${LANG === "fr"
+              ? "Les projets de cette catégorie seront publiés prochainement. En attendant, découvrez notre savoir-faire ou parlons de votre projet."
+              : "Die Projekte dieser Kategorie werden in Kürze veröffentlicht. Entdecken Sie in der Zwischenzeit unser Know-how oder sprechen Sie mit uns über Ihr Projekt."}</p>
+            <div class="cat-empty-actions">
+              ${servicePage ? `<a href="${servicePage}">${LANG === "fr" ? "Découvrir ce service" : "Diese Leistung entdecken"}</a>` : ""}
+              <a class="primary" href="${LANG === "fr" ? "/contact/" : "/kontakt/"}">${LANG === "fr" ? "Nous contacter" : "Kontakt aufnehmen"}</a>
+            </div>
           </div>`;
       } else {
         container.innerHTML = projects.map(project =>
