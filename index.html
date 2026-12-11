@@ -406,6 +406,9 @@ section.active-page{ display:block; }
 
 .band-cream{ background:var(--cream); }
 
+.band-services{ padding-bottom:72px; }
+@media (max-width:650px){ .band-services{ padding-bottom:48px; } }
+
 .home-preview-head{
   display:flex;
   justify-content:space-between;
@@ -798,9 +801,9 @@ section.active-page{ display:block; }
 ========================================================= */
 
 .trust-band{
-  padding:64px 0;
-  background:var(--black);
-  color:#fff;
+  padding:0 0 96px;
+  background:#fff;
+  color:var(--ink);
 }
 
 .trust-grid{
@@ -811,13 +814,13 @@ section.active-page{ display:block; }
 
 .trust-item{
   padding-top:22px;
-  border-top:1px solid rgba(255,255,255,.18);
+  border-top:2px solid var(--brown);
 }
 
 .trust-num{
   display:block;
   margin-bottom:14px;
-  color:var(--brown2);
+  color:var(--brown);
   font-size:11px;
   font-weight:700;
   letter-spacing:2px;
@@ -825,7 +828,7 @@ section.active-page{ display:block; }
 
 .trust-item h3{
   margin-bottom:10px;
-  color:#fff;
+  color:var(--ink);
   font-size:21px;
   font-weight:500;
   line-height:1.3;
@@ -833,14 +836,14 @@ section.active-page{ display:block; }
 }
 
 .trust-item p{
-  color:rgba(255,255,255,.66);
+  color:var(--gray);
   font-size:14px;
   line-height:1.7;
 }
 
 .trust-item a{
-  color:var(--brown2);
-  border-bottom:1px solid rgba(195,160,128,.5);
+  color:var(--brown-dark);
+  border-bottom:1px solid var(--beige-line);
 }
 
 /* =========================================================
@@ -956,7 +959,7 @@ section.active-page{ display:block; }
 }
 
 @media (max-width:650px){
-  .trust-band{ padding:40px 0; }
+  .trust-band{ padding:0 0 64px; }
   .trust-grid{ gap:18px; }
   .trust-item{ padding-top:16px; }
   .trust-num{ margin-bottom:8px; }
@@ -1756,7 +1759,7 @@ footer{
   </div>
 
   <!-- SERVICES -->
-  <div class="band">
+  <div class="band band-services">
     <div class="wide home-services-preview">
 
       <div class="hs-layout">
