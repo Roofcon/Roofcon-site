@@ -1588,7 +1588,7 @@ ${imageHtml}
                 <div class="card-body">
                   <h2>${title}</h2>
                   <p>${description}</p>
-                  <a class="btn" href="mailto:info@roof-con.lu?subject=${encodeURIComponent(t.apply + ' - ' + title)}">${t.apply}</a>
+                  <a class="btn" href="mailto:info@roof-con.lu?subject=${encodeURIComponent(jobMailSubject(title, t.apply === 'Postuler'))}">${t.apply}</a>
                 </div>
               </article>
             `;
@@ -1849,6 +1849,29 @@ document.addEventListener('keydown', function(event) {
     closeJobImage();
   }
 });
+
+  /* Objet de l'e-mail de candidature :
+     « Candidature - Poste couvreurs/charpentiers »
+     « Bewerbung - Stelle Dachdecker/Zimmerer » */
+  function jobMailSubject(title, isFr) {
+    let clean = String(title || '')
+      .replace(/<[^>]*>/g, '')
+      .replace(/&amp;/g, '&')
+      .replace(/\(\s*[hfmwxd]\s*\/\s*[hfmwxd]\s*(\/\s*[hfmwxd]\s*)?\)/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (clean && clean === clean.toUpperCase()) {
+      clean = isFr
+        ? clean.toLowerCase()
+        : clean.toLowerCase().replace(/(^|[\s\/\-])([a-zäöüß])/g,
+            (m, sep, ch) => sep + ch.toUpperCase());
+    }
+
+    return isFr
+      ? 'Candidature - Poste ' + clean
+      : 'Bewerbung - Stelle ' + clean;
+  }
 </script>
 </body>
 </html>
