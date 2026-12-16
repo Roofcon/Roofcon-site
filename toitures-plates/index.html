@@ -1610,6 +1610,7 @@
     ========================= */
 
     .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .type-grid.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .type-icon {
       display: block;
@@ -1713,7 +1714,7 @@
     }
 
     @media (max-width: 1000px) {
-      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid, .type-grid.type-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
     }
 
@@ -1746,6 +1747,30 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Oui, à condition d'être bien conçue et bien mise en œuvre. Les pentes, les évacuations d'eau, les relevés et les raccords sont les points les plus sensibles : c'est là que nous portons une attention particulière."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quelle étanchéité utilisez-vous ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En général, nous réalisons l'étanchéité avec une membrane EPDM, une membrane en caoutchouc synthétique. Le système exact est toujours choisi selon le bâtiment et les exigences du projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Réalisez-vous des toitures végétalisées ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Nous réalisons des toitures plates végétalisées, avec une étanchéité et une composition adaptées à ce type de toiture."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous poser des panneaux photovoltaïques sur une toiture plate ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Nous posons des panneaux photovoltaïques sur toiture plate, en coordination avec l'étanchéité pour que la toiture reste parfaitement protégée."
       }
     },
     {
@@ -2029,11 +2054,11 @@
         </h2>
 
         <p>
-          Pour les constructions neuves comme pour la rénovation, ROOFCON réalise des toitures plates complètes, du support jusqu'aux finitions, avec une attention particulière portée à l'étanchéité.
+          Pour les constructions neuves comme pour la rénovation, ROOFCON réalise des toitures plates complètes, du support jusqu'aux finitions, avec une attention particulière portée à l'étanchéité. Nous réalisons aussi des toitures végétalisées et la pose de panneaux photovoltaïques.
         </p>
       </div>
 
-      <div class="feature-grid type-grid">
+      <div class="feature-grid type-grid type-grid-3">
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36"/><path d="M8 14v4h32v-4"/><path d="M10 18v22h28V18"/><path d="M16 24h6v6h-6zM26 24h6v6h-6z"/></svg></span>
@@ -2051,9 +2076,9 @@
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v5H6z"/><path d="M6 19h36v8H6z"/><path d="M6 27h36v4H6z"/><path d="M6 31h36v6H6z"/><path d="M12 22c2-2 4 2 6 0s4 2 6 0 4 2 6 0 4 2 6 0"/></svg></span>
-          <span class="feature-tag">ISOLATION ET ÉTANCHÉITÉ</span>
-          <h3>Isolation et étanchéité</h3>
-          <p>Mise en œuvre de l'isolation et du système d'étanchéité, choisis selon le bâtiment et ses prescriptions techniques.</p>
+          <span class="feature-tag">ÉTANCHÉITÉ</span>
+          <h3>Isolation et étanchéité EPDM</h3>
+          <p>Mise en œuvre de l'isolation et de l'étanchéité, réalisée en général avec une membrane EPDM, selon le bâtiment et ses prescriptions techniques.</p>
         </article>
 
         <article class="feature-card type-card">
@@ -2061,6 +2086,20 @@
           <span class="feature-tag">DÉTAILS</span>
           <h3>Relevés, évacuations et raccords</h3>
           <p>Traitement des relevés, des évacuations d'eau, des pénétrations et des points singuliers de la toiture.</p>
+        </article>
+
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36"/><path d="M8 24v16h32V24"/><path d="M12 24c0-4 2-6 4-7M18 24c0-5 3-8 6-9M26 24c0-4 3-7 6-8M34 24c0-3 2-5 4-6"/></svg></span>
+          <span class="feature-tag">VÉGÉTALISATION</span>
+          <h3>Toitures végétalisées</h3>
+          <p>Des toitures plates végétalisées, réalisées sur une étanchéité adaptée à ce type de toiture.</p>
+        </article>
+
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="38" cy="10" r="4"/><path d="M38 2v2M38 16v2M30 10h2M44 10h2"/><path d="M6 36l6-14h22l-6 14z"/><path d="M9 29h22M17 22l-3 14M26 22l-3 14"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">PHOTOVOLTAÏQUE</span>
+          <h3>Panneaux photovoltaïques</h3>
+          <p>Pose de panneaux photovoltaïques sur toiture plate, coordonnée avec l'étanchéité et les raccords de la toiture.</p>
         </article>
 
       </div>
@@ -2210,6 +2249,21 @@
         <details class="faq-item">
           <summary>Une toiture plate est-elle vraiment étanche ?</summary>
           <p>Oui, à condition d'être bien conçue et bien mise en œuvre. Les pentes, les évacuations d'eau, les relevés et les raccords sont les points les plus sensibles : c'est là que nous portons une attention particulière.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quelle étanchéité utilisez-vous ?</summary>
+          <p>En général, nous réalisons l'étanchéité avec une membrane EPDM, une membrane en caoutchouc synthétique. Le système exact est toujours choisi selon le bâtiment et les exigences du projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Réalisez-vous des toitures végétalisées ?</summary>
+          <p>Oui. Nous réalisons des toitures plates végétalisées, avec une étanchéité et une composition adaptées à ce type de toiture.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Pouvez-vous poser des panneaux photovoltaïques sur une toiture plate ?</summary>
+          <p>Oui. Nous posons des panneaux photovoltaïques sur toiture plate, en coordination avec l'étanchéité pour que la toiture reste parfaitement protégée.</p>
         </details>
 
         <details class="faq-item">
