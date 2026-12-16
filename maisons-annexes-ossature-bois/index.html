@@ -1602,7 +1602,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de temps durent les travaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une construction en ossature bois est-elle solide ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'ossature bois est un système constructif éprouvé. Chez ROOFCON, les calculs statiques et les plans techniques sont réalisés par notre propre équipe, pour une structure dimensionnée selon votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Faut-il une autorisation pour une annexe ou une extension ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Les règles dépendent de votre commune et de la taille du projet. Renseignez-vous auprès du service technique de votre commune avant de démarrer : il vous indiquera les démarches nécessaires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Réalisez-vous aussi les petits projets ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. En plus des maisons, nous réalisons des extensions, des annexes et des petites constructions en bois. Contactez-nous pour en parler."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1857,83 +2019,102 @@
   </section>
 
 
-  <!-- POINTS ESSENTIELS -->
+  <!-- CE QUE NOUS RÉALISONS + AVANTAGES -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Les points essentiels</p>
+        <p class="section-label">Ce que nous réalisons</p>
 
         <h2>
-          <span>Une construction bois</span><br>
-          <span>pensée dans les détails</span>
+          <span>Des constructions bois</span><br>
+          <span>pour chaque besoin</span>
         </h2>
 
         <p>
-          De la préparation du projet à la coordination du chantier,
-          chaque étape contribue à la qualité et à la cohérence
-          de la construction.
+          De la maison complète à la petite construction, ROOFCON réalise des structures en ossature bois adaptées à l'usage prévu et aux contraintes du bâtiment.
         </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">ÉTUDE</span>
-          <h3>Comprendre le projet</h3>
-          <p>
-            Prendre en compte les besoins, les dimensions, les plans
-            et les contraintes propres à la maison ou à l'annexe.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 8l18 14"/><path d="M11 18v22h26V18"/><path d="M20 40V28h8v12"/></svg></span>
+          <span class="feature-tag">MAISONS</span>
+          <h3>Maisons en ossature bois</h3>
+          <p>Des maisons conçues selon vos besoins, de la préparation des éléments jusqu'au montage de la structure sur chantier.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">CONCEPTION</span>
-          <h3>Préparer la structure</h3>
-          <p>
-            Organiser les éléments de l'ossature et anticiper les
-            ouvertures ainsi que les raccords nécessaires au projet.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 18 11l14 11"/><path d="M8 19v21h20V19"/><path d="M28 26h16v14H28" stroke-dasharray="3 3"/><path d="M28 26l8-6 8 6"/></svg></span>
+          <span class="feature-tag">EXTENSIONS</span>
+          <h3>Extensions</h3>
+          <p>Agrandir une maison existante avec une structure bois légère, raccordée avec soin au bâtiment existant.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">MATÉRIAUX</span>
-          <h3>Choisir des solutions adaptées</h3>
-          <p>
-            Adapter les matériaux et les composants aux caractéristiques
-            du bâtiment et aux exigences prévues pour la construction.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 16 14l12 10"/><path d="M8 21v19h16V21"/><path d="M32 30h12v10H32z"/><path d="M31 30h14"/></svg></span>
+          <span class="feature-tag">ANNEXES</span>
+          <h3>Annexes</h3>
+          <p>Des annexes accolées ou indépendantes, pensées pour l'usage que vous en ferez.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ASSEMBLAGE</span>
-          <h3>Une structure cohérente</h3>
-          <p>
-            Veiller à la précision des assemblages et au positionnement
-            des éléments selon les plans du projet.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">INTÉGRATION</span>
-          <h3>Soigner les raccords</h3>
-          <p>
-            Prévoir la liaison avec les fondations, la toiture,
-            les façades et, pour une extension, le bâtiment existant.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">COORDINATION</span>
-          <h3>Anticiper les interventions</h3>
-          <p>
-            Coordonner la structure avec les autres étapes du chantier
-            afin de faciliter la progression des travaux.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26 24 14l16 12"/><path d="M12 23v17h24V23"/><path d="M20 40v-9h8v9"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">PETITES CONSTRUCTIONS</span>
+          <h3>Petites constructions</h3>
+          <p>Des constructions bois de plus petite taille, réalisées sur mesure selon l'usage et l'emplacement prévus.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Pourquoi l’ossature bois ?</p>
+          <h2>
+            <span>Les avantages</span><br>
+            <span>de l’ossature bois</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une construction légère et précise</h3>
+              <p>Les éléments sont préparés avec précision, pour une structure légère et bien ajustée.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une grande liberté dans la conception</h3>
+              <p>Le bois s’adapte à de nombreuses formes, dimensions et configurations.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une solution adaptée aux maisons comme aux extensions</h3>
+              <p>Le même système convient à une maison complète comme à un agrandissement.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une construction rapide à mettre en œuvre</h3>
+              <p>La préparation des éléments en amont permet un montage efficace sur chantier.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -2009,6 +2190,44 @@
             </p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Questions fréquentes</p>
+        <h2>
+          <span>Vos questions</span><br>
+          <span>sur l’ossature bois</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Combien de temps durent les travaux ?</summary>
+          <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Une construction en ossature bois est-elle solide ?</summary>
+          <p>Oui. L'ossature bois est un système constructif éprouvé. Chez ROOFCON, les calculs statiques et les plans techniques sont réalisés par notre propre équipe, pour une structure dimensionnée selon votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Faut-il une autorisation pour une annexe ou une extension ?</summary>
+          <p>Les règles dépendent de votre commune et de la taille du projet. Renseignez-vous auprès du service technique de votre commune avant de démarrer : il vous indiquera les démarches nécessaires.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Réalisez-vous aussi les petits projets ?</summary>
+          <p>Oui. En plus des maisons, nous réalisons des extensions, des annexes et des petites constructions en bois. Contactez-nous pour en parler.</p>
+        </details>
 
       </div>
     </div>
