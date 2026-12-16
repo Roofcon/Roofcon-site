@@ -1608,7 +1608,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de temps durent les travaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment savoir si ma couverture doit être rénovée ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Des éléments déplacés ou abîmés, des traces d'humidité ou des infiltrations sont des signes qui doivent vous alerter. Dans ce cas, faites vérifier votre toiture : nous pouvons regarder avec vous ce qu'il convient de faire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Intervenez-vous en construction neuve et en rénovation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. ROOFCON réalise des couvertures pour les constructions neuves comme pour la rénovation de toitures existantes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous aussi réaliser la charpente ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. ROOFCON réalise également les charpentes et structures en bois. Vous avez ainsi un seul interlocuteur pour l'ensemble de votre toiture."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1837,63 +1999,102 @@
   </section>
 
 
-  <!-- POINTS ESSENTIELS -->
+  <!-- CE QUE NOUS RÉALISONS + AVANTAGES -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Les points essentiels</p>
+        <p class="section-label">Ce que nous réalisons</p>
 
         <h2>
-          <span>Une toiture protégée,</span><br>
-          <span>soignée jusque dans les détails</span>
+          <span>Des travaux de couverture</span><br>
+          <span>en neuf comme en rénovation</span>
         </h2>
 
-        <p>De la préparation du support aux finitions, chaque étape
-          participe à la qualité de la couverture et à la cohérence
-          de l'ensemble de la toiture.</p>
+        <p>
+          De la pose d'une nouvelle couverture à la rénovation d'un toit existant, ROOFCON réalise des travaux adaptés à la forme de la toiture, au support et aux caractéristiques du bâtiment.
+        </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">PRÉPARATION</span>
-          <h3>Un projet bien préparé</h3>
-          <p>Prendre en compte les plans, la configuration de la toiture et les contraintes du chantier avant le début des travaux.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 24 10l20 16"/><path d="M10 21v19h28V21"/><path d="M14 17.5l10-8 10 8"/></svg></span>
+          <span class="feature-tag">NEUF</span>
+          <h3>Couvertures neuves</h3>
+          <p>Mise en œuvre de la couverture pour les constructions neuves, adaptée à la forme du toit et au support.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">SUPPORT</span>
-          <h3>Un support adapté</h3>
-          <p>Préparer les éléments nécessaires à la mise en œuvre et vérifier la compatibilité du support avec le système de couverture prévu.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 24 12l18 14"/><path d="M11 22v18h26V22"/><path d="M30 30a6 6 0 1 1-2-4.5"/><path d="M28 22v4h4"/></svg></span>
+          <span class="feature-tag">RÉNOVATION</span>
+          <h3>Rénovation de couvertures</h3>
+          <p>Rénovation de couvertures existantes pour redonner au toit sa protection contre les intempéries.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">MATÉRIAUX</span>
-          <h3>Une mise en œuvre soignée</h3>
-          <p>Poser les matériaux de couverture en tenant compte des caractéristiques du projet et des exigences techniques applicables.</p>
-        </article>
-
-        <article class="feature-card">
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 14l20 16"/><path d="M30 19v-9h5v13"/><path d="M4 36h40"/><path d="M14 30v6M24 22v14M34 30v6"/></svg></span>
           <span class="feature-tag">RACCORDS</span>
-          <h3>Des raccords précis</h3>
-          <p>Accorder une attention particulière aux jonctions, aux pénétrations et aux points singuliers de la toiture.</p>
+          <h3>Raccords et points singuliers</h3>
+          <p>Rives, faîtages, pénétrations et jonctions avec les autres éléments du bâtiment, traités avec précision.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">FINITIONS</span>
-          <h3>Des finitions soignées</h3>
-          <p>Traiter avec soin les rives, les faîtages et les raccordements pour obtenir un résultat propre et cohérent avec le bâtiment.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">COORDINATION</span>
-          <h3>Une toiture cohérente</h3>
-          <p>Coordonner les travaux de couverture avec les autres éléments du toit et les interventions prévues sur le chantier.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 40 12v12c0 10-7 16-16 19C15 40 8 34 8 24V12z"/><path d="M17 24l5 5 9-10"/></svg></span>
+          <span class="feature-tag">CONTRÔLE</span>
+          <h3>Contrôle des détails</h3>
+          <p>Vérification des éléments qui assurent la protection du bâtiment, en coordination avec les autres travaux du toit.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Pourquoi soigner sa couverture ?</p>
+          <h2>
+            <span>Les avantages</span><br>
+            <span>d’une couverture bien réalisée</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une protection essentielle contre les intempéries</h3>
+              <p>La couverture est la première barrière qui protège le bâtiment de la pluie, du vent et de la neige.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Des matériaux adaptés à chaque projet</h3>
+              <p>Le choix des matériaux tient compte de la forme du toit, du support et de l’aspect recherché.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une attention particulière portée aux finitions</h3>
+              <p>Les rives, faîtages et raccords sont traités avec soin pour un résultat propre et durable.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Des solutions pour le neuf et la rénovation</h3>
+              <p>Nous intervenons aussi bien sur les constructions neuves que sur les toitures existantes.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -1952,6 +2153,44 @@
             <p>Vérifier les éléments réalisés, les raccordements et les finitions, en coordination avec les autres travaux prévus sur la toiture.</p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Questions fréquentes</p>
+        <h2>
+          <span>Vos questions</span><br>
+          <span>sur la couverture</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Combien de temps durent les travaux ?</summary>
+          <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Comment savoir si ma couverture doit être rénovée ?</summary>
+          <p>Des éléments déplacés ou abîmés, des traces d'humidité ou des infiltrations sont des signes qui doivent vous alerter. Dans ce cas, faites vérifier votre toiture : nous pouvons regarder avec vous ce qu'il convient de faire.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Intervenez-vous en construction neuve et en rénovation ?</summary>
+          <p>Oui. ROOFCON réalise des couvertures pour les constructions neuves comme pour la rénovation de toitures existantes.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Pouvez-vous aussi réaliser la charpente ?</summary>
+          <p>Oui. ROOFCON réalise également les charpentes et structures en bois. Vous avez ainsi un seul interlocuteur pour l'ensemble de votre toiture.</p>
+        </details>
 
       </div>
     </div>
