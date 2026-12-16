@@ -1608,7 +1608,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lange dauern die Arbeiten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woran erkenne ich, dass meine Dachdeckung saniert werden muss?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verschobene oder beschädigte Elemente, Feuchtigkeitsspuren oder eindringendes Wasser sind Warnzeichen. Lassen Sie Ihr Dach in diesem Fall prüfen – wir schauen uns gerne gemeinsam mit Ihnen an, was zu tun ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Arbeiten Sie im Neubau und in der Sanierung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. ROOFCON führt Dachdeckungen sowohl für Neubauten als auch für die Sanierung bestehender Dächer aus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können Sie auch den Dachstuhl ausführen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. ROOFCON realisiert auch Dachstühle und Holzkonstruktionen. So haben Sie einen einzigen Ansprechpartner für Ihr gesamtes Dach."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1835,61 +1997,102 @@
   </section>
 
 
-  <!-- DIE WICHTIGSTEN ASPEKTE -->
+  <!-- WAS WIR REALISIEREN + VORTEILE -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Die wichtigsten Aspekte</p>
+        <p class="section-label">Was wir realisieren</p>
 
         <h2>
-          <span>Ein geschütztes Dach,</span><br>
-          <span>sorgfältig bis ins Detail</span>
+          <span>Dachdeckerarbeiten</span><br>
+          <span>im Neubau und in der Sanierung</span>
         </h2>
 
-        <p>Von der Vorbereitung des Untergrunds bis zu den Abschlussarbeiten trägt jeder Schritt zur Qualität der Dachdeckung und zur Stimmigkeit des gesamten Daches bei.</p>
+        <p>
+          Von der Verlegung einer neuen Dachdeckung bis zur Sanierung eines bestehenden Daches realisiert ROOFCON Arbeiten, die auf die Dachform, den Untergrund und die Eigenschaften des Gebäudes abgestimmt sind.
+        </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">VORBEREITUNG</span>
-          <h3>Ein gut vorbereitetes Projekt</h3>
-          <p>Pläne, Dachkonfiguration und Baustellenbedingungen vor Beginn der Arbeiten berücksichtigen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 24 10l20 16"/><path d="M10 21v19h28V21"/><path d="M14 17.5l10-8 10 8"/></svg></span>
+          <span class="feature-tag">NEUBAU</span>
+          <h3>Neue Dachdeckungen</h3>
+          <p>Ausführung der Dachdeckung für Neubauten, abgestimmt auf die Dachform und den Untergrund.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">UNTERGRUND</span>
-          <h3>Ein geeigneter Untergrund</h3>
-          <p>Die für die Ausführung notwendigen Elemente vorbereiten und die Verträglichkeit des Untergrunds mit dem vorgesehenen Deckungssystem prüfen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 26 24 12l18 14"/><path d="M11 22v18h26V22"/><path d="M30 30a6 6 0 1 1-2-4.5"/><path d="M28 22v4h4"/></svg></span>
+          <span class="feature-tag">SANIERUNG</span>
+          <h3>Sanierung von Dachdeckungen</h3>
+          <p>Sanierung bestehender Dachdeckungen, damit Ihr Dach wieder zuverlässig vor Witterungseinflüssen schützt.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">MATERIALIEN</span>
-          <h3>Eine sorgfältige Ausführung</h3>
-          <p>Die Deckungsmaterialien unter Berücksichtigung der Projekteigenschaften und der geltenden technischen Anforderungen verlegen.</p>
-        </article>
-
-        <article class="feature-card">
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 14l20 16"/><path d="M30 19v-9h5v13"/><path d="M4 36h40"/><path d="M14 30v6M24 22v14M34 30v6"/></svg></span>
           <span class="feature-tag">ANSCHLÜSSE</span>
-          <h3>Präzise Anschlüsse</h3>
-          <p>Besonderes Augenmerk auf Übergänge, Durchdringungen und Detailpunkte des Daches legen.</p>
+          <h3>Anschlüsse und Details</h3>
+          <p>Ortgänge, Firste, Durchdringungen und Anschlüsse an andere Bauteile – präzise ausgeführt.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ABSCHLUSS</span>
-          <h3>Saubere Abschlüsse</h3>
-          <p>Ortgänge, Firste und Anschlüsse sorgfältig ausführen, um ein sauberes und zum Gebäude passendes Ergebnis zu erzielen.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">KOORDINATION</span>
-          <h3>Ein stimmiges Dach</h3>
-          <p>Die Dachdeckerarbeiten mit den übrigen Dachelementen und den geplanten Arbeiten auf der Baustelle abstimmen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 40 12v12c0 10-7 16-16 19C15 40 8 34 8 24V12z"/><path d="M17 24l5 5 9-10"/></svg></span>
+          <span class="feature-tag">KONTROLLE</span>
+          <h3>Kontrolle der Details</h3>
+          <p>Prüfung der für den Gebäudeschutz wichtigen Elemente, abgestimmt auf die übrigen Arbeiten am Dach.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Warum eine sorgfältige Dachdeckung?</p>
+          <h2>
+            <span>Die Vorteile</span><br>
+            <span>einer fachgerechten Dachdeckung</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Wesentlicher Schutz vor Witterungseinflüssen</h3>
+              <p>Die Dachdeckung ist die erste Schutzschicht des Gebäudes gegen Regen, Wind und Schnee.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Geeignete Materialien für jedes Projekt</h3>
+              <p>Die Materialwahl berücksichtigt Dachform, Untergrund und die gewünschte Optik.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Besondere Aufmerksamkeit für die Ausführung</h3>
+              <p>Ortgänge, Firste und Anschlüsse werden sorgfältig ausgeführt – für ein sauberes und langlebiges Ergebnis.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Lösungen für Neubau und Sanierung</h3>
+              <p>Wir arbeiten sowohl an Neubauten als auch an bestehenden Dächern.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -1945,6 +2148,44 @@
             <p>Ausgeführte Elemente, Anschlüsse und Abschlüsse prüfen – in Abstimmung mit den übrigen Arbeiten am Dach.</p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HÄUFIGE FRAGEN -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Häufige Fragen</p>
+        <h2>
+          <span>Ihre Fragen</span><br>
+          <span>zur Dachdeckung</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Wie lange dauern die Arbeiten?</summary>
+          <p>Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Woran erkenne ich, dass meine Dachdeckung saniert werden muss?</summary>
+          <p>Verschobene oder beschädigte Elemente, Feuchtigkeitsspuren oder eindringendes Wasser sind Warnzeichen. Lassen Sie Ihr Dach in diesem Fall prüfen – wir schauen uns gerne gemeinsam mit Ihnen an, was zu tun ist.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Arbeiten Sie im Neubau und in der Sanierung?</summary>
+          <p>Ja. ROOFCON führt Dachdeckungen sowohl für Neubauten als auch für die Sanierung bestehender Dächer aus.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Können Sie auch den Dachstuhl ausführen?</summary>
+          <p>Ja. ROOFCON realisiert auch Dachstühle und Holzkonstruktionen. So haben Sie einen einzigen Ansprechpartner für Ihr gesamtes Dach.</p>
+        </details>
 
       </div>
     </div>
