@@ -2014,6 +2014,97 @@ body .refs .about-intro p {
     padding: 28px 22px;
   }
 }
+
+/* =========================================================
+   RÉALISATIONS — nouvelle présentation
+========================================================= */
+body .refs .container,
+body .reference-category-detail .container,
+body .reference-detail .container,
+.rf-wrap { width:min(1180px,92%) !important; max-width:1180px !important; margin:0 auto !important; }
+
+body .refs .about-intro { margin:0 0 34px !important; }
+body .refs .about-intro h1,
+body .reference-category-detail .head h1 { font-weight:700 !important; font-size:clamp(38px,4.6vw,62px) !important; line-height:1.06 !important; letter-spacing:-.035em !important; }
+body .refs .about-intro p { max-width:760px !important; }
+.recent-head { display:none !important; }
+.recent { margin-top:0 !important; padding-top:0 !important; border:0 !important; }
+
+.rf-filters { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 36px; }
+.rf-filter { display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border:1px solid #e5dfda; border-radius:40px; background:#fff; color:#171616; font-size:13px; font-weight:700; text-decoration:none; transition:border-color .2s ease, background .2s ease, color .2s ease; }
+.rf-filter span { color:#a27b5b; font-size:11px; font-weight:700; }
+.rf-filter:hover { border-color:#a27b5b; }
+.rf-filter.is-active { background:#211f20; border-color:#211f20; color:#fff; }
+.rf-filter.is-active span { color:#c3a080; }
+.rf-filter.is-empty { color:#9a928c; }
+.rf-filter.is-empty span { color:#b9b0a8; font-weight:400; font-style:italic; }
+
+.proj-grid { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:24px !important; }
+.rf-card { display:flex !important; flex-direction:column; background:#fff; border:1px solid #e5dfda !important; border-radius:3px; overflow:hidden; cursor:pointer; transition:border-color .3s ease, box-shadow .3s ease; }
+.rf-card:hover { border-color:#a27b5b !important; box-shadow:0 14px 30px rgba(33,31,32,.10); }
+.rf-media { position:relative; aspect-ratio:4/3; background:#f5f2ee; overflow:hidden; }
+.rf-media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+.rf-card:hover .rf-media img { transform:scale(1.04); }
+.rf-badge { position:absolute; top:16px; left:16px; display:inline-flex; align-items:center; gap:8px; padding:8px 12px; background:#fff; color:#171616; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; border-radius:2px; }
+.rf-badge::before { content:""; width:7px; height:7px; border-radius:50%; background:#5b8a46; }
+.rf-body { display:flex; flex-direction:column; align-items:flex-start; padding:22px 24px 26px !important; }
+.rf-cat { margin:0 0 8px !important; color:#a27b5b !important; font-size:10px !important; font-weight:700 !important; letter-spacing:1.6px !important; text-transform:uppercase; }
+.rf-body h3 { margin:0 0 6px !important; font-size:clamp(20px,1.8vw,24px) !important; font-weight:700 !important; line-height:1.25 !important; letter-spacing:-.3px; }
+.rf-body h3 a { color:#171616; text-decoration:none; }
+.rf-place { margin:0 0 16px !important; color:#706b67 !important; font-size:13px !important; }
+.rf-desc { display:none; margin:0 0 22px; color:#706b67; font-size:15px; line-height:1.7; }
+.rf-card-btn { display:none !important; }
+
+.rf-featured { grid-template-columns:1fr !important; gap:28px !important; }
+.rf-featured .rf-card { display:grid !important; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); }
+.rf-featured .rf-media { aspect-ratio:auto; min-height:440px; }
+.rf-featured .rf-body { justify-content:center; padding:48px !important; }
+.rf-featured .rf-body h3 { font-size:clamp(28px,2.6vw,38px) !important; margin-bottom:10px !important; }
+.rf-featured .rf-place { font-size:15px !important; margin-bottom:18px !important; }
+.rf-featured .rf-desc { display:block; }
+.rf-featured .rf-card-btn { display:inline-flex !important; }
+
+.rf-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; background:#a27b5b; border:1px solid #a27b5b; color:#fff !important; font-size:12px; font-weight:700; letter-spacing:.06em; text-decoration:none; transition:background .25s ease, gap .25s ease; }
+.rf-btn::after { content:"→"; font-size:15px; }
+.rf-btn:hover { background:#211f20; border-color:#211f20; gap:14px; }
+
+.rf-band { padding:76px 0; }
+.rf-current { background:#f5f2ee; margin-top:70px; }
+.rf-cta { background:#fff; }
+.rf-band-inner { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.rf-kicker { display:flex; align-items:center; gap:18px; margin-bottom:16px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.rf-kicker::after { content:""; width:80px; height:1px; background:#d8c9ba; }
+.rf-band h2 { margin:0; color:#171616; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
+.rf-cta h2 { font-size:clamp(30px,3.8vw,50px); line-height:1.08; }
+.rf-band p { margin:10px 0 0; color:#706b67; font-size:16px; line-height:1.7; }
+.rf-current[hidden] { display:none; }
+.rf-current[hidden] + .rf-cta { margin-top:90px; border-top:1px solid #e5dfda; }
+
+@media (max-width:1000px) {
+  .proj-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .rf-featured { grid-template-columns:1fr !important; }
+  .rf-featured .rf-card { grid-template-columns:1fr; }
+  .rf-featured .rf-media { min-height:0; aspect-ratio:16/10; }
+  .rf-featured .rf-body { padding:30px 28px 32px !important; }
+}
+@media (max-width:650px) {
+  body .refs .container, body .reference-category-detail .container, body .reference-detail .container, .rf-wrap { width:90% !important; }
+  body .refs .about-intro h1, body .reference-category-detail .head h1 { font-size:36px !important; }
+  .rf-filters { flex-wrap:nowrap; overflow-x:auto; margin:0 -5vw 26px; padding:0 5vw 4px; scrollbar-width:none; }
+  .rf-filters::-webkit-scrollbar { display:none; }
+  .rf-filter { flex:0 0 auto; padding:10px 14px; font-size:12px; }
+  .proj-grid { grid-template-columns:1fr !important; }
+  .rf-featured .rf-body { padding:24px 22px 28px !important; }
+  .rf-featured .rf-body h3 { font-size:25px !important; }
+  .rf-band { padding:54px 0; }
+  .rf-current { margin-top:56px; }
+  .rf-band-inner { flex-direction:column; align-items:flex-start; gap:24px; }
+}
+
+body .reference-detail .head h1 { font-weight:700 !important; font-size:clamp(34px,4.2vw,56px) !important; line-height:1.08 !important; letter-spacing:-.035em !important; }
+.project-detail-content .project-detail-category,
+.project-detail-content h2 { display:none !important; }
+.project-detail-content p { margin-top:0 !important; font-size:17px !important; }
 </style>
 </head>
 
@@ -2107,7 +2198,7 @@ body .refs .about-intro p {
           <p id="refs-intro">Entdecken Sie unsere Projekte in Luxemburg und der Großregion.</p>
         </div>
 
-        <div class="cat-grid" id="category-cards"></div>
+        <nav class="rf-filters" id="category-cards" aria-label="Catégories"></nav>
 
         <section class="recent" id="recent-projects" hidden>
           <div class="recent-head">
@@ -2131,6 +2222,8 @@ body .refs .about-intro p {
           <p id="category-detail-intro"></p>
         </div>
 
+        <nav class="rf-filters" id="category-filters" aria-label="Catégories"></nav>
+
         <div class="proj-grid" id="category-detail-projects"></div>
       </div>
     </section>
@@ -2149,6 +2242,27 @@ body .refs .about-intro p {
         </div>
 
         <div class="detail-projects" id="detail-projects"></div>
+      </div>
+    </section>
+
+    <section class="rf-band rf-current" id="rf-current">
+      <div class="rf-wrap rf-band-inner">
+        <div>
+          <div class="rf-kicker" id="rf-current-kicker"></div>
+          <h2 id="rf-current-title"></h2>
+          <p id="rf-current-text"></p>
+        </div>
+        <a class="rf-btn" id="rf-current-btn" href="/projets-en-cours/"></a>
+      </div>
+    </section>
+
+    <section class="rf-band rf-cta">
+      <div class="rf-wrap rf-band-inner">
+        <div>
+          <div class="rf-kicker" id="rf-cta-kicker"></div>
+          <h2 id="rf-cta-title"></h2>
+        </div>
+        <a class="rf-btn" id="rf-cta-btn" href="/contact/"></a>
       </div>
     </section>
   </main>
@@ -2374,6 +2488,7 @@ body .refs .about-intro p {
 
         function showView(view, url, push = true) {
       currentView = view;
+      updateRefLayout();
 
       document.getElementById("references").classList.toggle("hidden", view !== "references");
       document.getElementById("reference-category-detail").classList.toggle("visible", view === "category");
@@ -2388,57 +2503,101 @@ body .refs .about-intro p {
     }
 
     function renderReferenceCategories() {
-      const container = document.getElementById("category-cards");
+      const cats = allCategories();
+      const total = cats.reduce((n, c) => n + (c.projects || []).length, 0);
+      const activeId = currentView === "category" ? currentCategory : null;
+      const allLabel = LANG === "fr" ? "Tous les projets" : "Alle Projekte";
 
-      container.innerHTML = allCategories().map(category => {
-        const title = localized(category.title);
-        const image = category.image ? assetURL(category.image) : "";
-        const count = (category.projects || []).length;
+      const html =
+        `<a class="rf-filter${activeId ? "" : " is-active"}" href="${escapeHTML(basePath())}" data-filter="">
+           ${escapeHTML(allLabel)} <span>${total}</span>
+         </a>` +
+        cats.map(cat => {
+          const count = (cat.projects || []).length;
+          return `<a class="rf-filter${count ? "" : " is-empty"}${activeId === cat.id ? " is-active" : ""}"
+                     href="${escapeHTML(categoryURL(cat))}" data-filter="${escapeHTML(cat.id)}">
+                    ${escapeHTML(localized(cat.title))} <span>${count || (LANG === "fr" ? "bientôt" : "bald")}</span>
+                  </a>`;
+        }).join("");
 
-        const meta = count
-          ? (LANG === "fr"
-              ? count + (count > 1 ? " projets" : " projet")
-              : count + (count > 1 ? " Projekte" : " Projekt"))
-          : (LANG === "fr" ? "Bientôt" : "Demnächst");
-
-        return `
-          <button type="button" class="cat-card" data-category-id="${escapeHTML(category.id)}">
-            <span class="cat-media">
-              ${image ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">` : ""}
-            </span>
-            <span class="cat-body">
-              <span class="cat-title">${escapeHTML(title)}</span>
-              <span class="cat-meta${count ? "" : " is-soon"}">${escapeHTML(meta)}</span>
-            </span>
-          </button>
-        `;
-      }).join("");
-
-      container.querySelectorAll("[data-category-id]").forEach(button => {
-        button.addEventListener("click", () => openReferenceCategory(button.dataset.categoryId));
+      ["category-cards", "category-filters"].forEach(id => {
+        const nav = document.getElementById(id);
+        if (!nav) return;
+        nav.setAttribute("aria-label", LANG === "fr" ? "Catégories" : "Kategorien");
+        nav.innerHTML = html;
+        nav.querySelectorAll("[data-filter]").forEach(link => {
+          link.addEventListener("click", event => {
+            event.preventDefault();
+            const id = link.dataset.filter;
+            if (id) openReferenceCategory(id);
+            else showView("references", basePath());
+          });
+        });
       });
+    }
+
+    /* Mise en page : grande présentation pour 1 ou 2 projets, grille ensuite */
+    function updateRefLayout() {
+      ["recent-grid", "category-detail-projects"].forEach(id => {
+        const grid = document.getElementById(id);
+        if (!grid) return;
+        const cards = grid.querySelectorAll(".proj-card").length;
+        grid.classList.toggle("rf-featured", cards > 0 && cards <= 2);
+      });
+
+      const fr = LANG === "fr";
+      const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+
+      set("refs-kicker", fr ? "Nos projets" : "Unsere Projekte");
+      set("refs-title", fr ? "Nos réalisations" : "Unsere Referenzen");
+      set("refs-intro", fr
+        ? "Façades ventilées, toitures plates, charpentes, couvertures, ossature bois et petites constructions : découvrez une sélection de projets réalisés par ROOFCON au Luxembourg et dans la Grande Région."
+        : "Hinterlüftete Fassaden, Flachdächer, Dachstühle, Dachdeckungen, Holzrahmenbau und Kleinbauten: Entdecken Sie eine Auswahl der Projekte, die ROOFCON in Luxemburg und der Großregion realisiert hat.");
+
+      const recentTitle = document.getElementById("recent-title");
+      if (recentTitle) recentTitle.textContent = "";
+
+      set("rf-current-kicker", fr ? "Sur le terrain" : "Auf der Baustelle");
+      set("rf-current-title", fr ? "Découvrez aussi nos chantiers en cours" : "Entdecken Sie auch unsere aktuellen Baustellen");
+      set("rf-current-text", fr ? "Les projets actuellement en réalisation par les équipes ROOFCON." : "Die Projekte, die die ROOFCON-Teams derzeit umsetzen.");
+      set("rf-current-btn", fr ? "Voir les projets en cours" : "Aktuelle Projekte ansehen");
+      set("rf-cta-kicker", fr ? "Un projet ?" : "Ein Projekt?");
+      set("rf-cta-title", fr ? "Parlons de votre projet." : "Sprechen wir über Ihr Projekt.");
+      set("rf-cta-btn", fr ? "Demander un devis" : "Angebot anfragen");
+      const cur = document.getElementById("rf-current-btn");
+      if (cur) cur.href = fr ? "/projets-en-cours/" : "/aktuelle-projekte/";
+      const cta = document.getElementById("rf-cta-btn");
+      if (cta) cta.href = fr ? "/contact/" : "/kontakt/";
+
+      const current = document.getElementById("rf-current");
+      if (current) {
+        const n = CONTENT?.currentProjects?.items?.length || 0;
+        current.hidden = !n || currentView === "project";
+      }
+
+      renderReferenceCategories();
     }
 
     function projectCardHTML(project, category) {
       const title = localized(project.title).replace(/\s+/g, " ").trim();
       const image = projectImages(project)[0] || "";
       const place = String(project.address || "").trim();
+      const description = String(localized(project.description) || "").trim();
+      const url = projectURL(category, project);
 
       return `
-        <article
-          class="proj-card"
-          role="button"
-          tabindex="0"
-          data-project-id="${escapeHTML(project.id)}"
-          aria-label="${escapeHTML(title)}"
-        >
-          <div class="proj-media">
+        <article class="proj-card rf-card" role="button" tabindex="0"
+                 data-project-id="${escapeHTML(project.id)}" aria-label="${escapeHTML(title)}">
+          <div class="proj-media rf-media">
             ${image ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(title)}" loading="lazy">` : ""}
+            <span class="rf-badge">${LANG === "fr" ? "Terminé" : "Fertiggestellt"}</span>
           </div>
-          <div class="proj-body">
-            <p class="proj-cat">${escapeHTML(localized(category.title))}</p>
-            <h3><a class="ref-link" href="${escapeHTML(projectURL(category, project))}">${escapeHTML(title)}</a></h3>
-            ${place ? `<p class="proj-place">${escapeHTML(place)}</p>` : ""}
+          <div class="proj-body rf-body">
+            <p class="proj-cat rf-cat">${escapeHTML(localized(category.title))}</p>
+            <h3><a class="ref-link" href="${escapeHTML(url)}">${escapeHTML(title)}</a></h3>
+            ${place ? `<p class="proj-place rf-place">${escapeHTML(place)}</p>` : ""}
+            ${description ? `<p class="rf-desc">${escapeHTML(description)}</p>` : ""}
+            <a class="rf-btn rf-card-btn" href="${escapeHTML(url)}">${LANG === "fr" ? "Voir le projet" : "Projekt ansehen"}</a>
           </div>
         </article>
       `;
