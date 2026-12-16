@@ -1610,6 +1610,7 @@
     ========================= */
 
     .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .type-grid.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .type-icon {
       display: block;
@@ -1713,7 +1714,7 @@
     }
 
     @media (max-width: 1000px) {
-      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid, .type-grid.type-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
     }
 
@@ -1746,6 +1747,30 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Ja, wenn es richtig geplant und ausgeführt wird. Gefälle, Entwässerung, Aufkantungen und Anschlüsse sind die empfindlichsten Stellen – genau dort legen wir besonderen Wert auf die Ausführung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Abdichtung verwenden Sie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In der Regel führen wir die Abdichtung mit einer EPDM-Bahn aus, einer Bahn aus synthetischem Kautschuk. Das genaue System wird immer nach Gebäude und Anforderungen des Projekts gewählt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Realisieren Sie Gründächer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir realisieren begrünte Flachdächer mit einer Abdichtung und einem Aufbau, die für diese Dachart geeignet sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können Sie Photovoltaikanlagen auf einem Flachdach montieren?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir montieren Photovoltaikanlagen auf Flachdächern – abgestimmt auf die Abdichtung, damit das Dach zuverlässig geschützt bleibt."
       }
     },
     {
@@ -2029,11 +2054,11 @@
         </h2>
 
         <p>
-          Für Neubauten wie für Sanierungen realisiert ROOFCON komplette Flachdächer – vom Untergrund bis zu den Abschlussarbeiten, mit besonderem Augenmerk auf die Abdichtung.
+          Für Neubauten wie für Sanierungen realisiert ROOFCON komplette Flachdächer – vom Untergrund bis zu den Abschlussarbeiten, mit besonderem Augenmerk auf die Abdichtung. Außerdem realisieren wir Gründächer und montieren Photovoltaikanlagen.
         </p>
       </div>
 
-      <div class="feature-grid type-grid">
+      <div class="feature-grid type-grid type-grid-3">
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36"/><path d="M8 14v4h32v-4"/><path d="M10 18v22h28V18"/><path d="M16 24h6v6h-6zM26 24h6v6h-6z"/></svg></span>
@@ -2051,9 +2076,9 @@
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v5H6z"/><path d="M6 19h36v8H6z"/><path d="M6 27h36v4H6z"/><path d="M6 31h36v6H6z"/><path d="M12 22c2-2 4 2 6 0s4 2 6 0 4 2 6 0 4 2 6 0"/></svg></span>
-          <span class="feature-tag">DÄMMUNG UND ABDICHTUNG</span>
-          <h3>Dämmung und Abdichtung</h3>
-          <p>Ausführung der Dämmung und des Abdichtungssystems, gewählt nach Gebäude und technischen Vorgaben.</p>
+          <span class="feature-tag">ABDICHTUNG</span>
+          <h3>Dämmung und EPDM-Abdichtung</h3>
+          <p>Ausführung der Dämmung und der Abdichtung – in der Regel mit einer EPDM-Bahn, abgestimmt auf das Gebäude und die technischen Vorgaben.</p>
         </article>
 
         <article class="feature-card type-card">
@@ -2061,6 +2086,20 @@
           <span class="feature-tag">DETAILS</span>
           <h3>Anschlüsse und Entwässerung</h3>
           <p>Ausführung von Aufkantungen, Entwässerung, Durchdringungen und Detailbereichen des Daches.</p>
+        </article>
+
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36"/><path d="M8 24v16h32V24"/><path d="M12 24c0-4 2-6 4-7M18 24c0-5 3-8 6-9M26 24c0-4 3-7 6-8M34 24c0-3 2-5 4-6"/></svg></span>
+          <span class="feature-tag">BEGRÜNUNG</span>
+          <h3>Gründächer</h3>
+          <p>Begrünte Flachdächer, ausgeführt auf einer für diese Dachart geeigneten Abdichtung.</p>
+        </article>
+
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="38" cy="10" r="4"/><path d="M38 2v2M38 16v2M30 10h2M44 10h2"/><path d="M6 36l6-14h22l-6 14z"/><path d="M9 29h22M17 22l-3 14M26 22l-3 14"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">PHOTOVOLTAIK</span>
+          <h3>Photovoltaikanlagen</h3>
+          <p>Montage von Photovoltaikanlagen auf dem Flachdach – abgestimmt auf die Abdichtung und die Anschlüsse des Daches.</p>
         </article>
 
       </div>
@@ -2193,6 +2232,21 @@
         <details class="faq-item">
           <summary>Ist ein Flachdach wirklich dicht?</summary>
           <p>Ja, wenn es richtig geplant und ausgeführt wird. Gefälle, Entwässerung, Aufkantungen und Anschlüsse sind die empfindlichsten Stellen – genau dort legen wir besonderen Wert auf die Ausführung.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Welche Abdichtung verwenden Sie?</summary>
+          <p>In der Regel führen wir die Abdichtung mit einer EPDM-Bahn aus, einer Bahn aus synthetischem Kautschuk. Das genaue System wird immer nach Gebäude und Anforderungen des Projekts gewählt.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Realisieren Sie Gründächer?</summary>
+          <p>Ja. Wir realisieren begrünte Flachdächer mit einer Abdichtung und einem Aufbau, die für diese Dachart geeignet sind.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Können Sie Photovoltaikanlagen auf einem Flachdach montieren?</summary>
+          <p>Ja. Wir montieren Photovoltaikanlagen auf Flachdächern – abgestimmt auf die Abdichtung, damit das Dach zuverlässig geschützt bleibt.</p>
         </details>
 
         <details class="faq-item">
