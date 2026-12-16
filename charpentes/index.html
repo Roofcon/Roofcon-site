@@ -1620,7 +1620,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de temps durent les travaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qui réalise les calculs et les plans de la charpente ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Notre propre équipe. Chez ROOFCON, les calculs statiques et les plans techniques sont réalisés en interne, puis la charpente est fabriquée et montée par nos équipes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Intervenez-vous sur des charpentes existantes ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Nous intervenons aussi dans le cadre de projets de rénovation et de transformation de bâtiments. Chaque situation est étudiée selon l'état et la configuration du bâtiment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous aussi réaliser la couverture ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. ROOFCON réalise également les travaux de couverture. Vous avez ainsi un seul interlocuteur pour l'ensemble de votre toiture."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1871,84 +2033,102 @@
   </section>
 
 
-  <!-- POINTS ESSENTIELS -->
+  <!-- CE QUE NOUS RÉALISONS + AVANTAGES -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Les points essentiels</p>
+        <p class="section-label">Ce que nous réalisons</p>
 
         <h2>
-          <span>Une structure solide</span><br>
-          <span>soignée jusque dans les détails</span>
+          <span>Des charpentes en bois</span><br>
+          <span>de l’étude au montage</span>
         </h2>
 
         <p>
-          Chaque élément participe à la cohérence de la charpente et à la
-          préparation des étapes suivantes du chantier.
+          Pour la construction neuve, la rénovation ou la transformation de bâtiments, ROOFCON conçoit, calcule, fabrique et monte des charpentes adaptées à chaque projet.
         </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">STRUCTURE</span>
-          <h3>Une structure adaptée</h3>
-          <p>
-            La configuration de la charpente est définie selon le bâtiment,
-            les plans et les exigences propres au projet.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 36 24 12l20 24z"/><path d="M24 12v24"/><path d="M14 24l10 12M34 24 24 36"/></svg></span>
+          <span class="feature-tag">NEUF</span>
+          <h3>Charpentes neuves</h3>
+          <p>Conception et réalisation de charpentes pour maisons, bâtiments professionnels et projets sur mesure.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">PRÉPARATION</span>
-          <h3>Un chantier organisé</h3>
-          <p>
-            La préparation permet d'anticiper les contraintes du chantier,
-            de prévoir les étapes du montage et de coordonner les
-            interventions nécessaires.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34 22 14l18 20"/><path d="M9 28h26"/><path d="M38 8l4 4-12 12-5 1 1-5z"/></svg></span>
+          <span class="feature-tag">RÉNOVATION</span>
+          <h3>Rénovation et transformation</h3>
+          <p>Interventions sur les charpentes dans le cadre de projets de rénovation et de transformation de bâtiments.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ASSEMBLAGES</span>
-          <h3>Des assemblages précis</h3>
-          <p>
-            Le positionnement et l'assemblage des différents éléments
-            demandent de la rigueur afin de respecter les plans et la
-            configuration prévue.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h24l8 8v24H8z"/><path d="M32 8v8h8"/><path d="M14 32l10-12 10 12z"/><path d="M24 20v12"/></svg></span>
+          <span class="feature-tag">ÉTUDE</span>
+          <h3>Calculs et plans</h3>
+          <p>Calculs statiques et plans techniques réalisés par notre propre équipe, avant toute fabrication.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ALIGNEMENTS</span>
-          <h3>Des éléments bien positionnés</h3>
-          <p>
-            Le contrôle des alignements, des niveaux et des ajustements
-            contribue à la cohérence de l'ensemble de la structure.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">ADAPTATION</span>
-          <h3>Une réponse au bâtiment</h3>
-          <p>
-            La mise en œuvre tient compte de la forme de la toiture,
-            des dimensions et des particularités propres à chaque chantier.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">COORDINATION</span>
-          <h3>Une continuité avec la toiture</h3>
-          <p>
-            La charpente doit être préparée en tenant compte des étapes
-            suivantes, notamment les travaux de couverture prévus au projet.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16h36v6H6z"/><path d="M10 22v18M38 22v18"/><path d="M18 22v6h12v-6"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">MONTAGE</span>
+          <h3>Fabrication et montage</h3>
+          <p>Préparation et fabrication des éléments en bois, puis assemblage et mise en place sur chantier.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Pourquoi une charpente bois ?</p>
+          <h2>
+            <span>Les avantages</span><br>
+            <span>d’une charpente en bois</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une structure adaptée au projet</h3>
+              <p>La charpente est conçue selon le bâtiment, les plans et les exigences propres à chaque projet.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Un matériau naturellement adapté à la construction</h3>
+              <p>Le bois est un matériau de construction éprouvé, léger et facile à travailler.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une grande liberté de conception</h3>
+              <p>Le bois permet de réaliser des structures pour de nombreuses formes de toitures et de bâtiments.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une construction précise et durable</h3>
+              <p>Des éléments préparés avec précision et des assemblages soignés, pour une structure qui dure.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -2024,6 +2204,44 @@
             </p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Questions fréquentes</p>
+        <h2>
+          <span>Vos questions</span><br>
+          <span>sur la charpente</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Combien de temps durent les travaux ?</summary>
+          <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Qui réalise les calculs et les plans de la charpente ?</summary>
+          <p>Notre propre équipe. Chez ROOFCON, les calculs statiques et les plans techniques sont réalisés en interne, puis la charpente est fabriquée et montée par nos équipes.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Intervenez-vous sur des charpentes existantes ?</summary>
+          <p>Oui. Nous intervenons aussi dans le cadre de projets de rénovation et de transformation de bâtiments. Chaque situation est étudiée selon l'état et la configuration du bâtiment.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Pouvez-vous aussi réaliser la couverture ?</summary>
+          <p>Oui. ROOFCON réalise également les travaux de couverture. Vous avez ainsi un seul interlocuteur pour l'ensemble de votre toiture.</p>
+        </details>
 
       </div>
     </div>
