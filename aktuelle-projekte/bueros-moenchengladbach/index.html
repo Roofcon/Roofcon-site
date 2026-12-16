@@ -1017,6 +1017,74 @@ footer .container {
         display: none;
       }
     }
+
+/* =========================================================
+   PAGE DÉTAIL — nouvelle présentation
+========================================================= */
+.bm { background:#fff; color:#171616; }
+.bm-wrap { width:min(1180px,92%); margin:0 auto; }
+.bm-head { padding:56px 0 36px; }
+.bm-crumbs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:34px; color:#9a928c; font-size:12px; }
+.bm-crumbs a { color:#706b67; }
+.bm-crumbs a:hover { color:#a27b5b; }
+.bm-crumbs [aria-current] { color:#a27b5b; }
+.bm-kicker { display:flex; align-items:center; gap:18px; margin:0 0 18px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.bm-kicker::after { content:""; width:80px; height:1px; background:#d8c9ba; }
+.bm h1 { margin:0 0 18px; max-width:900px; font-size:clamp(38px,4.6vw,62px); font-weight:700; line-height:1.06; letter-spacing:-.035em; }
+.bm-lead { margin:0; max-width:680px; color:#706b67; font-size:18px; line-height:1.7; }
+.bm-hero { padding:0 0 80px; }
+.bm-image { position:relative; margin:0; aspect-ratio:16/9; overflow:hidden; background:#f5f2ee; border-radius:3px; }
+.bm-image img { width:100%; height:100%; object-fit:cover; display:block; }
+.bm-badge { position:absolute; top:22px; left:22px; display:inline-flex; align-items:center; gap:8px; padding:9px 14px; background:#fff; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; border-radius:2px; }
+.bm-badge::before, .bm-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#d9822b; box-shadow:0 0 0 3px rgba(217,130,43,.22); }
+.bm-details { padding:0 0 90px; }
+.bm-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:80px; align-items:start; }
+.bm-details h2 { margin:0 0 30px; font-size:clamp(28px,3vw,40px); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
+.bm-list { list-style:none; margin:0; padding:0; border-top:1px solid #e5dfda; }
+.bm-list li { display:flex; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid #e5dfda; font-size:17px; line-height:1.5; }
+.bm-list li span { flex:0 0 28px; width:28px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#a27b5b; color:#fff; font-size:13px; font-weight:700; }
+.bm-facts { padding:32px 32px 14px; background:#f5f2ee; border-top:3px solid #a27b5b; }
+.bm-facts h3 { margin:0 0 18px; font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#a27b5b; }
+.bm-facts dl { margin:0; }
+.bm-facts div { padding:14px 0; border-top:1px solid #e5dfda; }
+.bm-facts dt { margin-bottom:5px; color:#9a928c; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+.bm-facts dd { margin:0; font-size:16px; }
+.bm-facts dd a { border-bottom:1px solid #d8c9ba; }
+.bm-facts dd a:hover { color:#a27b5b; }
+.bm-status { display:inline-flex; align-items:center; gap:8px; }
+.bm-follow { padding:70px 0; background:#f5f2ee; }
+.bm-follow-inner, .bm-cta-inner { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.bm-follow h2 { margin:0 0 10px; font-size:clamp(26px,2.6vw,34px); font-weight:700; letter-spacing:-.03em; }
+.bm-follow p { margin:0; color:#706b67; font-size:16px; line-height:1.7; }
+.bm-follow-actions { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+.bm-back { color:#8a6245; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; padding-bottom:6px; border-bottom:1px solid #d8c9ba; }
+.bm-back:hover { color:#211f20; border-color:#211f20; }
+.bm-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; background:#a27b5b; border:1px solid #a27b5b; color:#fff; font-size:12px; font-weight:700; letter-spacing:.06em; transition:background .25s ease, gap .25s ease; }
+.bm-btn::after { content:"→"; font-size:15px; }
+.bm-btn:hover { background:#211f20; border-color:#211f20; color:#fff; gap:14px; }
+.bm-cta { padding:80px 0; background:#fff; }
+.bm-cta h2 { margin:0; font-size:clamp(30px,3.8vw,50px); font-weight:700; line-height:1.08; letter-spacing:-.035em; }
+@media (max-width:900px) {
+  .bm-grid { grid-template-columns:1fr; gap:40px; }
+}
+@media (max-width:650px) {
+  .bm-wrap { width:90%; }
+  .bm-head { padding:36px 0 26px; }
+  .bm-crumbs { margin-bottom:24px; }
+  .bm-lead { font-size:16px; }
+  .bm-hero { padding-bottom:50px; }
+  .bm-image { aspect-ratio:4/3; }
+  .bm-badge { top:14px; left:14px; }
+  .bm-details { padding-bottom:56px; }
+  .bm-list li { font-size:15px; padding:16px 0; }
+  .bm-facts { padding:24px 22px 8px; }
+  .bm-follow, .bm-cta { padding:52px 0; }
+  .bm-follow-inner, .bm-cta-inner { flex-direction:column; align-items:flex-start; gap:24px; }
+}
+
+main.bm { padding:0 !important; margin:0 !important; max-width:none !important; }
+.bm a { text-decoration:none; color:inherit; }
+.bm .bm-btn { color:#fff; }
 </style>
 
   <script type="application/ld+json">
@@ -1137,47 +1205,75 @@ footer .container {
 </header>
 
 <!-- PROJEKT -->
-<main>
-  <article class="project-container">
+<main class="bm">
 
-    <p class="project-eyebrow">Laufendes Projekt · Deutschland</p>
-
-    <h1>Bürogebäude in Mönchengladbach</h1>
-
-    <figure class="project-image">
-      <img
-        src="/images/projets-en-cours/current-project-1791179907640-1793016949484-5m6a8l.png"
-        alt="Büroprojekt in Mönchengladbach mit Außenfassade und Gründach"
-        width="1200"
-        height="800"
-        fetchpriority="high">
-    </figure>
-
-    <section class="project-details" aria-label="Projektdetails">
-      <div>
-        <h2>Projektbeschreibung</h2>
-        <p class="project-description">Bürogebäude in Holzrahmenbauweise
-Außenfassade aus Dura Patina 21/65 in Kombination mit Putz
-Gründach
-Außenfenster und -türen aus Aluminium</p>
+    <section class="bm-head">
+      <div class="bm-wrap">
+        <nav class="bm-crumbs" aria-label="Brotkrumen">
+          <a href="/?lang=de">Startseite</a><span>›</span>
+          <a href="/aktuelle-projekte/">Aktuelle Projekte</a><span>›</span>
+          <span aria-current="page">Bürogebäude in Mönchengladbach</span>
+        </nav>
+        <p class="bm-kicker">Laufendes Projekt · Deutschland</p>
+        <h1>Bürogebäude in Mönchengladbach</h1>
+        <p class="bm-lead">Ein Bürogebäude in Holzrahmenbauweise in Mönchengladbach, bei dem ROOFCON die Fassade ausführt.</p>
       </div>
-
-      <aside class="project-location">
-        <div class="project-location-label">Standort</div>
-         <p>
-  Mönchengladbach<br>
-  Deutschland
-</p>
-      </aside>
     </section>
 
-    <section class="project-cta">
-      <h2>Sie planen ein Bauprojekt?</h2>
-      <a href="/kontakt/">Kontaktieren Sie ROOFCON</a>
+    <section class="bm-hero">
+      <div class="bm-wrap">
+        <figure class="bm-image">
+          <img src="/images/projets-en-cours/current-project-1791179907640-1793016949484-5m6a8l.png" alt="Büroprojekt in Mönchengladbach mit Außenfassade und Gründach" width="1200" height="800" fetchpriority="high">
+          <span class="bm-badge">In Arbeit</span>
+        </figure>
+      </div>
     </section>
 
-  </article>
-</main>
+    <section class="bm-details">
+      <div class="bm-wrap bm-grid">
+        <div>
+          <p class="bm-kicker">Das Projekt</p>
+          <h2>Was dieses Gebäude ausmacht</h2>
+          <ul class="bm-list">
+            <li><span aria-hidden="true">✓</span>Bürogebäude in Holzrahmenbauweise</li>
+            <li><span aria-hidden="true">✓</span>Außenfassade aus Dura Patina 21/65 in Kombination mit Putz</li>
+            <li><span aria-hidden="true">✓</span>Gründach</li>
+            <li><span aria-hidden="true">✓</span>Außenfenster und -türen aus Aluminium</li>
+          </ul>
+        </div>
+        <aside class="bm-facts">
+          <h3>Auf einen Blick</h3>
+          <dl>
+            <div><dt>Ort</dt><dd>Mönchengladbach, Deutschland</dd></div>
+            <div><dt>Gebäudetyp</dt><dd>Bürogebäude</dd></div>
+            <div><dt>Leistung von ROOFCON</dt><dd><a href="/de/hinterlueftete-fassaden/">Fassade</a></dd></div>
+            <div><dt>Status</dt><dd><span class="bm-status">In Arbeit</span></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bm-follow">
+      <div class="bm-wrap bm-follow-inner">
+        <div>
+          <h2>Verfolgen Sie den Baufortschritt</h2>
+          <p>Wir teilen regelmäßig Fotos unserer Baustellen auf Instagram.</p>
+        </div>
+        <div class="bm-follow-actions">
+          <a class="bm-btn" href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer">Zu Instagram</a>
+          <a class="bm-back" href="/aktuelle-projekte/">← Alle aktuellen Projekte</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bm-cta">
+      <div class="bm-wrap bm-cta-inner">
+        <h2>Sie planen ein Bauprojekt?</h2>
+        <a class="bm-btn" href="/kontakt/">Angebot anfragen</a>
+      </div>
+    </section>
+
+  </main>
 
 <!-- FOOTER -->
 <footer class="site-footer">
