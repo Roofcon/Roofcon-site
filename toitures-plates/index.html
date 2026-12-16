@@ -1604,7 +1604,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de temps durent les travaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une toiture plate est-elle vraiment étanche ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, à condition d'être bien conçue et bien mise en œuvre. Les pentes, les évacuations d'eau, les relevés et les raccords sont les points les plus sensibles : c'est là que nous portons une attention particulière."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Pouvez-vous rénover une toiture plate existante ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. ROOFCON intervient aussi bien en construction neuve qu'en rénovation. Nous étudions l'état de la toiture existante avant de vous proposer une solution adaptée."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment entretenir une toiture plate ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il est conseillé de vérifier régulièrement que les évacuations d'eau ne sont pas bouchées, par exemple par des feuilles, et de faire contrôler la toiture après de fortes intempéries."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1853,82 +2015,102 @@
   </section>
 
 
-  <!-- POINTS ESSENTIELS -->
+  <!-- CE QUE NOUS RÉALISONS + AVANTAGES -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Les points essentiels</p>
+        <p class="section-label">Ce que nous réalisons</p>
 
         <h2>
-          <span>Une toiture plate</span><br>
-          <span>soignée dans chaque détail</span>
+          <span>Des toitures plates</span><br>
+          <span>en neuf comme en rénovation</span>
         </h2>
 
         <p>
-          La préparation, l'étanchéité et les finitions contribuent
-          à la qualité de l'ensemble.
+          Pour les constructions neuves comme pour la rénovation, ROOFCON réalise des toitures plates complètes, du support jusqu'aux finitions, avec une attention particulière portée à l'étanchéité.
         </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">SUPPORT</span>
-          <h3>Une base préparée</h3>
-          <p>
-            Le support doit être adapté au système prévu et préparé
-            conformément aux exigences de mise en œuvre.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36"/><path d="M8 14v4h32v-4"/><path d="M10 18v22h28V18"/><path d="M16 24h6v6h-6zM26 24h6v6h-6z"/></svg></span>
+          <span class="feature-tag">NEUF</span>
+          <h3>Toitures plates neuves</h3>
+          <p>Conception et réalisation de toitures plates pour les bâtiments résidentiels et professionnels.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">PENTES</span>
-          <h3>Une évacuation maîtrisée</h3>
-          <p>
-            Les pentes et les évacuations doivent être conçues pour
-            permettre une gestion appropriée des eaux pluviales.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18h30"/><path d="M6 18v22h26V18"/><path d="M38 6l4 4-12 12-5 1 1-5z"/></svg></span>
+          <span class="feature-tag">RÉNOVATION</span>
+          <h3>Rénovation de toitures plates</h3>
+          <p>Remise en état de toitures plates existantes pour protéger durablement le bâtiment contre les infiltrations.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ISOLATION</span>
-          <h3>Une composition adaptée</h3>
-          <p>
-            Lorsque le projet prévoit une isolation thermique, celle-ci
-            doit être coordonnée avec les autres couches de la toiture.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v5H6z"/><path d="M6 19h36v8H6z"/><path d="M6 27h36v4H6z"/><path d="M6 31h36v6H6z"/><path d="M12 22c2-2 4 2 6 0s4 2 6 0 4 2 6 0 4 2 6 0"/></svg></span>
+          <span class="feature-tag">ISOLATION ET ÉTANCHÉITÉ</span>
+          <h3>Isolation et étanchéité</h3>
+          <p>Mise en œuvre de l'isolation et du système d'étanchéité, choisis selon le bâtiment et ses prescriptions techniques.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ÉTANCHÉITÉ</span>
-          <h3>Une protection continue</h3>
-          <p>
-            Le système d'étanchéité est choisi en fonction du bâtiment
-            et doit être mis en œuvre selon ses prescriptions techniques.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">RACCORDEMENTS</span>
-          <h3>Des détails maîtrisés</h3>
-          <p>
-            Les relevés, les pénétrations et les raccords avec les
-            autres éléments du bâtiment demandent une attention particulière.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">FINITIONS</span>
-          <h3>Un résultat soigné</h3>
-          <p>
-            Les vérifications et le soin apporté aux finitions participent
-            à la qualité globale de la réalisation.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h28v-6h6v6h6"/><path d="M4 16v4h40v-4"/><path d="M35 20v8"/><path d="M35 33c-2 3-2 5 0 6 2-1 2-3 0-6z"/></svg></span>
+          <span class="feature-tag">DÉTAILS</span>
+          <h3>Relevés, évacuations et raccords</h3>
+          <p>Traitement des relevés, des évacuations d'eau, des pénétrations et des points singuliers de la toiture.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Pourquoi une toiture plate ?</p>
+          <h2>
+            <span>Les avantages</span><br>
+            <span>d’une toiture plate</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une solution adaptée aux constructions modernes</h3>
+              <p>La toiture plate accompagne les lignes simples et contemporaines de nombreux bâtiments.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une utilisation optimale de la surface du bâtiment</h3>
+              <p>Sans combles en pente, le volume du bâtiment est exploité au mieux.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Des solutions adaptées à chaque configuration</h3>
+              <p>Support, isolation et étanchéité sont choisis selon le bâtiment et son utilisation.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une attention particulière portée à l’étanchéité</h3>
+              <p>Relevés, raccords et évacuations sont traités avec soin, car c’est là que tout se joue.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -2001,6 +2183,44 @@
             </p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Questions fréquentes</p>
+        <h2>
+          <span>Vos questions</span><br>
+          <span>sur la toiture plate</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Combien de temps durent les travaux ?</summary>
+          <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Une toiture plate est-elle vraiment étanche ?</summary>
+          <p>Oui, à condition d'être bien conçue et bien mise en œuvre. Les pentes, les évacuations d'eau, les relevés et les raccords sont les points les plus sensibles : c'est là que nous portons une attention particulière.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Pouvez-vous rénover une toiture plate existante ?</summary>
+          <p>Oui. ROOFCON intervient aussi bien en construction neuve qu'en rénovation. Nous étudions l'état de la toiture existante avant de vous proposer une solution adaptée.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Comment entretenir une toiture plate ?</summary>
+          <p>Il est conseillé de vérifier régulièrement que les évacuations d'eau ne sont pas bouchées, par exemple par des feuilles, et de faire contrôler la toiture après de fortes intempéries.</p>
+        </details>
 
       </div>
     </div>
