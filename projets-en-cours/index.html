@@ -1506,6 +1506,80 @@ footer .container {
         display: none;
       }
     }
+
+/* =========================================================
+   PROJETS EN COURS — nouvelle présentation
+========================================================= */
+.current-projects > .container,
+.pc-follow > .container,
+.pc-cta > .container { width:min(1180px,92%); max-width:1180px; margin:0 auto; }
+
+.about-intro h1 { font-weight:700; letter-spacing:-.03em; }
+.about-intro p { max-width:720px; }
+
+.pc-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.pc-card { min-width:0; display:flex; flex-direction:column; background:#fff; border:1px solid #e5dfda; border-radius:3px; overflow:hidden; transition:border-color .3s ease, box-shadow .3s ease; }
+.pc-card:hover { border-color:#a27b5b; box-shadow:0 14px 30px rgba(33,31,32,.10); }
+.pc-media { position:relative; display:block; aspect-ratio:4/3; background:#f5f2ee; overflow:hidden; }
+.pc-media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s ease; }
+.pc-card:hover .pc-media img { transform:scale(1.04); }
+.pc-badge { position:absolute; top:16px; left:16px; display:inline-flex; align-items:center; gap:8px; padding:8px 12px; background:#fff; color:#171616; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; border-radius:2px; }
+.pc-badge::before { content:""; width:7px; height:7px; border-radius:50%; background:#d9822b; box-shadow:0 0 0 3px rgba(217,130,43,.22); animation:pcPulse 1.8s ease-in-out infinite; }
+@keyframes pcPulse { 50% { box-shadow:0 0 0 6px rgba(217,130,43,.08); } }
+.pc-body { display:flex; flex-direction:column; align-items:flex-start; padding:24px 26px 28px; }
+.pc-cat { margin-bottom:10px; color:#a27b5b; font-size:10px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+.pc-body h2 { margin:0 0 12px; font-size:clamp(21px,1.9vw,26px); font-weight:700; line-height:1.2; letter-spacing:-.4px; color:#171616; }
+.pc-desc { margin:0 0 18px; color:#706b67; font-size:15px; line-height:1.7; }
+.pc-facts { margin:0 0 24px; padding:0; display:flex; flex-wrap:wrap; gap:10px 30px; }
+.pc-facts div { min-width:0; }
+.pc-facts dt { margin-bottom:4px; color:#9a928c; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+.pc-facts dd { margin:0; color:#171616; font-size:14px; }
+.pc-facts dd a { border-bottom:1px solid #d8c9ba; }
+.pc-facts dd a:hover { color:#a27b5b; }
+.pc-body .pc-btn { margin-top:auto; }
+
+.pc-featured { grid-template-columns:1fr; gap:30px; }
+.pc-featured .pc-card { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); }
+.pc-featured .pc-media { aspect-ratio:auto; min-height:440px; }
+.pc-featured .pc-body { justify-content:center; padding:48px 48px; }
+.pc-featured .pc-body h2 { font-size:clamp(28px,2.6vw,38px); }
+.pc-featured .pc-body .pc-btn { margin-top:6px; }
+.pc-empty { grid-column:1/-1; padding:40px 0; color:#706b67; }
+
+.pc-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; font-size:12px; font-weight:700; letter-spacing:.06em; border:1px solid #a27b5b; transition:background .25s ease, border-color .25s ease, gap .25s ease; }
+.pc-btn::after { content:"→"; font-size:15px; }
+.pc-btn-primary { background:#a27b5b; color:#fff; }
+.pc-btn-primary:hover { background:#211f20; border-color:#211f20; color:#fff; gap:14px; }
+.pc-link { color:#8a6245; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; padding-bottom:6px; border-bottom:1px solid #d8c9ba; }
+.pc-link:hover { color:#211f20; border-color:#211f20; }
+
+.pc-kicker { display:flex; align-items:center; gap:18px; margin-bottom:18px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.pc-kicker::after { content:""; width:80px; height:1px; background:#d8c9ba; }
+
+.pc-follow { padding:80px 0; background:#f5f2ee; }
+.pc-follow-inner { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.pc-follow h2 { margin:0 0 12px; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.15; letter-spacing:-.03em; color:#171616; }
+.pc-follow p { margin:0; max-width:560px; color:#706b67; font-size:16px; line-height:1.7; }
+.pc-follow-actions { display:flex; flex-direction:column; align-items:flex-start; gap:18px; }
+
+.pc-cta { padding:80px 0; background:#fff; }
+.pc-cta-inner { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.pc-cta h2 { margin:0; font-size:clamp(32px,4vw,52px); font-weight:700; line-height:1.08; letter-spacing:-.035em; color:#171616; }
+
+@media (max-width:1000px) {
+  .pc-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .pc-featured .pc-card { grid-template-columns:1fr; }
+  .pc-featured .pc-media { min-height:0; aspect-ratio:16/10; }
+  .pc-featured .pc-body { padding:32px 30px 34px; }
+}
+@media (max-width:650px) {
+  .current-projects > .container, .pc-follow > .container, .pc-cta > .container { width:90%; }
+  .pc-grid { grid-template-columns:1fr; }
+  .pc-featured .pc-body { padding:24px 22px 28px; }
+  .pc-featured .pc-body h2 { font-size:25px; }
+  .pc-follow, .pc-cta { padding:56px 0; }
+  .pc-follow-inner, .pc-cta-inner { flex-direction:column; align-items:flex-start; gap:24px; }
+}
 </style>
 </head>
 
@@ -1615,6 +1689,30 @@ footer .container {
   class="current-projects-grid"
   id="current-projects-grid">
 </div>
+      </div>
+    </section>
+
+    <section class="pc-follow">
+      <div class="container pc-follow-inner">
+        <div class="pc-follow-text">
+          <div class="pc-kicker" id="pc-follow-kicker"></div>
+          <h2 id="pc-follow-title"></h2>
+          <p id="pc-follow-text"></p>
+        </div>
+        <div class="pc-follow-actions">
+          <a class="pc-btn pc-btn-primary" id="pc-follow-insta" href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer"></a>
+          <a class="pc-link" id="pc-follow-done" href="/realisations/"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pc-cta">
+      <div class="container pc-cta-inner">
+        <div>
+          <div class="pc-kicker" id="pc-cta-kicker"></div>
+          <h2 id="pc-cta-title"></h2>
+        </div>
+        <a class="pc-btn pc-btn-primary" id="pc-cta-btn" href="/contact/"></a>
       </div>
     </section>
   </main>
@@ -2026,75 +2124,92 @@ async function loadCurrentProjects() {
 function renderCurrentProjects() {
   if (!currentProjectsGrid) return;
 
+  const isDe = currentLanguage === 'de';
+  const base = window.location.pathname.indexOf('/aktuelle-projekte') === 0 || isDe
+    ? '/aktuelle-projekte/' : '/projets-en-cours/';
+  const germanSlugs = { 'bureaux-moenchengladbach': 'bueros-moenchengladbach' };
+
+  const CATEGORIES = {
+    facades:     { fr: ['Façades ventilées', '/facades-ventilees/'],             de: ['Hinterlüftete Fassaden', '/de/hinterlueftete-fassaden/'] },
+    toitures:    { fr: ['Toitures plates', '/toitures-plates/'],                 de: ['Flachdächer', '/de/flachdaecher/'] },
+    charpentes:  { fr: ['Charpentes', '/charpentes/'],                           de: ['Dachstuhlbau', '/de/dachstuhlbau/'] },
+    couvertures: { fr: ['Couvertures', '/couvertures/'],                         de: ['Dachdeckungen', '/de/dachdeckungen/'] },
+    maisons:     { fr: ['Ossature bois', '/maisons-annexes-ossature-bois/'],     de: ['Holzrahmenbau', '/de/holzhaeuser-anbauten/'] }
+  };
+
+  /* Textes des sections du bas */
+  const L = isDe ? {
+    badge: 'In Arbeit', place: 'Ort', work: 'Leistung', see: 'Projekt ansehen',
+    followKicker: 'Live von der Baustelle', followTitle: 'Verfolgen Sie unsere Baustellen auf Instagram',
+    followText: 'Dort zeigen wir regelmäßig, wie unsere Projekte Schritt für Schritt entstehen.',
+    insta: 'Zu Instagram', done: 'Unsere abgeschlossenen Projekte ansehen', doneHref: '/referenzen/',
+    ctaKicker: 'Ein Projekt?', ctaTitle: 'Sprechen wir über Ihr Projekt.', cta: 'Angebot anfragen', ctaHref: '/kontakt/',
+    empty: 'Derzeit keine aktuellen Projekte.'
+  } : {
+    badge: 'En cours', place: 'Lieu', work: 'Travaux', see: 'Voir le projet',
+    followKicker: 'En direct du chantier', followTitle: 'Suivez nos chantiers sur Instagram',
+    followText: 'Nous y montrons régulièrement l’avancement de nos projets, étape par étape.',
+    insta: 'Voir Instagram', done: 'Voir nos réalisations terminées', doneHref: '/realisations/',
+    ctaKicker: 'Un projet ?', ctaTitle: 'Parlons de votre projet.', cta: 'Demander un devis', ctaHref: '/contact/',
+    empty: 'Aucun projet en cours.'
+  };
+
+  const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+  setText('pc-follow-kicker', L.followKicker);
+  setText('pc-follow-title', L.followTitle);
+  setText('pc-follow-text', L.followText);
+  setText('pc-follow-insta', L.insta);
+  setText('pc-cta-kicker', L.ctaKicker);
+  setText('pc-cta-title', L.ctaTitle);
+  const done = document.getElementById('pc-follow-done');
+  if (done) { done.textContent = L.done; done.href = L.doneHref; }
+  const ctaBtn = document.getElementById('pc-cta-btn');
+  if (ctaBtn) { ctaBtn.textContent = L.cta; ctaBtn.href = L.ctaHref; }
+
   if (!currentProjectItems.length) {
-    currentProjectsGrid.innerHTML = `
-      <p style="grid-column:1/-1;color:rgba(255,255,255,.7);text-align:center;padding:40px 0;">
-        ${
-          currentLanguage === 'fr'
-            ? 'Aucun projet en cours.'
-            : 'Derzeit keine aktuellen Projekte.'
-        }
-      </p>
-    `;
+    currentProjectsGrid.className = 'current-projects-grid pc-grid';
+    currentProjectsGrid.innerHTML = `<p class="pc-empty">${esc(L.empty)}</p>`;
     return;
   }
 
-  currentProjectsGrid.innerHTML = currentProjectItems
-    .map(function(project, index) {
-      const image =
-        Array.isArray(project.images) && project.images.length
-          ? project.images[0]
-          : '';
+  /* 1 ou 2 chantiers : grande présentation. 3 et plus : grille. */
+  const featured = currentProjectItems.length <= 2;
+  currentProjectsGrid.className =
+    'current-projects-grid pc-grid' + (featured ? ' pc-featured' : '');
 
-      const title =
-        t(project.title) ||
-        (currentLanguage === 'fr' ? 'Projet en cours' : 'Aktuelles Projekt');
-
+  currentProjectsGrid.innerHTML = currentProjectItems.slice().reverse()
+    .map(function(project) {
+      const image = Array.isArray(project.images) && project.images.length ? project.images[0] : '';
+      const title = t(project.title) || (isDe ? 'Aktuelles Projekt' : 'Projet en cours');
       const description = t(project.description) || '';
+      const slug = isDe ? (project.slugDe || germanSlugs[project.slug] || project.slug) : project.slug;
+      const href = slug ? base + encodeURIComponent(slug) + '/' : base;
+      const place = (project.address || '').split(/\s+\d{4,5}\s+/).pop() || project.address || '';
+      const cat = project.category && CATEGORIES[project.category]
+        ? CATEGORIES[project.category][isDe ? 'de' : 'fr'] : null;
 
       return `
-        <button
-          type="button"
-          class="current-project"
-          data-project-index="${index}"
-          aria-label="${esc(
-            currentLanguage === 'fr' ? 'Voir le projet' : 'Projekt ansehen'
-          )}"
-        >
-          ${
-            image
-              ? `<img src="${esc(image)}" alt="${esc(title)}" width="1200" height="800" loading="lazy">`
-              : ''
-          }
-
-          <div class="current-project-overlay"></div>
-
-         
-<div class="current-project-content">
-  <h2>${esc(title)}</h2>
-  ${description ? `<p>${esc(description)}</p>` : ''}
-</div>
-
-        </button>
+        <article class="pc-card">
+          <a class="pc-media" href="${esc(href)}" aria-label="${esc(title)}">
+            ${image ? `<img src="${esc(image)}" alt="${esc(title)}" loading="lazy">` : ''}
+            <span class="pc-badge">${esc(L.badge)}</span>
+          </a>
+          <div class="pc-body">
+            ${cat ? `<div class="pc-cat">${esc(cat[0])}</div>` : ''}
+            <h2><a href="${esc(href)}">${esc(title)}</a></h2>
+            ${description ? `<p class="pc-desc">${esc(description)}</p>` : ''}
+            <dl class="pc-facts">
+              ${place ? `<div><dt>${esc(L.place)}</dt><dd>${esc(place)}</dd></div>` : ''}
+              ${cat ? `<div><dt>${esc(L.work)}</dt><dd><a href="${esc(cat[1])}">${esc(cat[0])}</a></dd></div>` : ''}
+            </dl>
+            <a class="pc-btn pc-btn-primary" href="${esc(href)}">${esc(L.see)}</a>
+          </div>
+        </article>
       `;
     })
     .join('');
-
-currentProjectsGrid
-  .querySelectorAll('.current-project')
-  .forEach(function(button) {
-    button.addEventListener('click', function() {
-      const project =
-        currentProjectItems[Number(button.dataset.projectIndex)];
-
-      if (!project || !project.slug) return;
-
-      window.location.href =
-        '/projets-en-cours/' + encodeURIComponent(project.slug) + '/';
-    });
-  });
 }
-    
+
     function setLanguage(lang) {
       currentLanguage = translations[lang] ? lang : 'fr';
       const t = translations[currentLanguage];
