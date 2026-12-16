@@ -1611,7 +1611,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Combien de temps durent les travaux ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels matériaux de parement proposez-vous ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Le choix dépend de l'architecture du bâtiment et du rendu souhaité. Sur notre projet à Roetgen, par exemple, nous avons associé un bardage bois à lames verticales à des allèges en Trespa anthracite."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Une façade ventilée améliore-t-elle l'isolation ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lorsque le projet prévoit une isolation thermique, celle-ci est intégrée derrière le parement, dans la composition de la façade. La lame d'air contribue en plus à une meilleure gestion de l'humidité."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Peut-on poser une façade ventilée sur un bâtiment existant ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend de l'état du support et de la configuration du bâtiment. Une étude du projet permet de déterminer la solution adaptée : contactez-nous pour en parler."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1869,84 +2031,102 @@
   </section>
 
 
-  <!-- POINTS ESSENTIELS -->
+  <!-- CE QUE NOUS RÉALISONS + AVANTAGES -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label"
-           data-fr="Les points essentiels"
-           data-de="Die wichtigsten Aspekte">Les points essentiels</p>
+        <p class="section-label">Ce que nous réalisons</p>
 
         <h2>
-          <span data-fr="Une enveloppe extérieure" data-de="Eine Außenhülle">Une enveloppe extérieure</span><br>
-          <span data-fr="soignée jusque dans les détails" data-de="bis ins Detail sorgfältig ausgeführt">soignée jusque dans les détails</span>
+          <span>Des façades ventilées</span><br>
+          <span>pour tous types de bâtiments</span>
         </h2>
 
-        <p data-fr="Chaque élément participe au bon fonctionnement et à l'aspect final de la façade."
-           data-de="Jedes Element trägt zur Funktion und zum endgültigen Erscheinungsbild der Fassade bei.">
-          Chaque élément participe au bon fonctionnement et à l'aspect final de la façade.
+        <p>
+          Maisons, bâtiments professionnels ou industriels : ROOFCON réalise des façades ventilées complètes, de la structure jusqu'au parement, adaptées à l'architecture et aux exigences techniques du bâtiment.
         </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">STRUCTURE</span>
-          <h3>Une ossature adaptée</h3>
-          <p data-fr="Le support et la structure secondaire sont définis en fonction du bâtiment, du parement choisi et des exigences du projet."
-             data-de="Untergrund und Unterkonstruktion werden entsprechend dem Gebäude, der gewählten Bekleidung und den Projektanforderungen festgelegt.">
-            Le support et la structure secondaire sont définis en fonction du bâtiment, du parement choisi et des exigences du projet.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V10h20v30"/><path d="M28 20h12v20"/><path d="M4 40h40"/><path d="M13 16h4M19 16h4M13 23h4M19 23h4M13 30h4M19 30h4M32 26h4M32 32h4"/></svg></span>
+          <span class="feature-tag">BÂTIMENTS</span>
+          <h3>Résidentiel, professionnel, industriel</h3>
+          <p>Des façades ventilées pour maisons, bâtiments professionnels et bâtiments industriels.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">VENTILATION</span>
-          <h3>Une lame d'air prévue</h3>
-          <p data-fr="L'espace de ventilation doit être conçu et réalisé selon les prescriptions du système retenu, avec les entrées et sorties d'air nécessaires."
-             data-de="Der Hinterlüftungsraum muss gemäß den Vorgaben des gewählten Systems geplant und ausgeführt werden, einschließlich der erforderlichen Zu- und Abluftöffnungen.">
-            L'espace de ventilation doit être conçu et réalisé selon les prescriptions du système retenu, avec les entrées et sorties d'air nécessaires.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6v36"/><path d="M14 6v36"/><path d="M14 12c3 2 3 4 0 6s3 4 0 6 3 4 0 6 3 4 0 6" transform="translate(4 0)"/><path d="M26 6v36"/><path d="M32 6v36M38 6v36" stroke-dasharray="2 3"/><path d="M40 6v36"/></svg></span>
+          <span class="feature-tag">COMPOSITION</span>
+          <h3>Structure, isolation et lame d'air</h3>
+          <p>Préparation de la structure, mise en place de l'isolation et création de la lame d'air ventilée.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">ISOLATION</span>
-          <h3>Une composition cohérente</h3>
-          <p data-fr="Lorsque le projet prévoit une isolation, son choix et sa mise en œuvre doivent être coordonnés avec les autres couches de la paroi."
-             data-de="Wenn eine Dämmung vorgesehen ist, müssen ihre Auswahl und Ausführung mit den übrigen Schichten der Wand abgestimmt werden.">
-            Lorsque le projet prévoit une isolation, son choix et sa mise en œuvre doivent être coordonnés avec les autres couches de la paroi.
-          </p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h32v36H8z"/><path d="M14 6v36M20 6v36M26 6v36"/><path d="M30 26h10M30 26v16"/></svg></span>
+          <span class="feature-tag">PAREMENTS</span>
+          <h3>Bardages et parements</h3>
+          <p>Bardage bois, panneaux de façade et autres parements, choisis selon l'architecture et le rendu souhaité.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">PAREMENT</span>
-          <h3>Une finition extérieure</h3>
-          <p data-fr="Le matériau de parement détermine l'apparence de la façade et influence les détails de fixation et de pose."
-             data-de="Das Bekleidungsmaterial bestimmt das Erscheinungsbild der Fassade und beeinflusst die Befestigungs- und Montagedetails.">
-            Le matériau de parement détermine l'apparence de la façade et influence les détails de fixation et de pose.
-          </p>
-        </article>
-
-        <article class="feature-card">
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 6h36v36H6z"/><path d="M16 16h16v16H16z"/><path d="M14 34h20"/><path d="M24 16v16M16 24h16"/></svg></span>
           <span class="feature-tag">DÉTAILS</span>
-          <h3>Des raccords maîtrisés</h3>
-          <p data-fr="Les angles, ouvertures, jonctions et terminaisons demandent une attention particulière lors de la préparation et de l'exécution."
-             data-de="Ecken, Öffnungen, Übergänge und Abschlüsse erfordern bei Vorbereitung und Ausführung besondere Aufmerksamkeit.">
-            Les angles, ouvertures, jonctions et terminaisons demandent une attention particulière lors de la préparation et de l'exécution.
-          </p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">FINITIONS</span>
-          <h3>Un résultat harmonieux</h3>
-          <p data-fr="L'alignement des éléments et la régularité des finitions contribuent à l'aspect final de l'ensemble du bâtiment."
-             data-de="Die Ausrichtung der Elemente und die gleichmäßige Ausführung tragen zum Gesamtbild des Gebäudes bei.">
-            L'alignement des éléments et la régularité des finitions contribuent à l'aspect final de l'ensemble du bâtiment.
-          </p>
+          <h3>Raccords et finitions</h3>
+          <p>Angles, ouvertures, jonctions et terminaisons traités avec soin pour un résultat harmonieux.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Pourquoi une façade ventilée ?</p>
+          <h2>
+            <span>Les avantages</span><br>
+            <span>d’une façade ventilée</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une meilleure gestion de l’humidité</h3>
+              <p>La lame d’air permet à l’air de circuler derrière le parement et favorise l’évacuation de l’humidité.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une solution durable pour l’enveloppe du bâtiment</h3>
+              <p>Le parement protège les couches situées derrière lui des intempéries.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une grande liberté dans le choix des matériaux</h3>
+              <p>Bois, panneaux de façade ou autres parements : le système s’adapte à de nombreux matériaux.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Une esthétique adaptée à chaque projet</h3>
+              <p>La façade est pensée selon l’architecture du bâtiment et le rendu que vous recherchez.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -2025,6 +2205,44 @@
             </p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUESTIONS FRÉQUENTES -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Questions fréquentes</p>
+        <h2>
+          <span>Vos questions</span><br>
+          <span>sur la façade ventilée</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Combien de temps durent les travaux ?</summary>
+          <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quels matériaux de parement proposez-vous ?</summary>
+          <p>Le choix dépend de l'architecture du bâtiment et du rendu souhaité. Sur notre projet à Roetgen, par exemple, nous avons associé un bardage bois à lames verticales à des allèges en Trespa anthracite.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Une façade ventilée améliore-t-elle l'isolation ?</summary>
+          <p>Lorsque le projet prévoit une isolation thermique, celle-ci est intégrée derrière le parement, dans la composition de la façade. La lame d'air contribue en plus à une meilleure gestion de l'humidité.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Peut-on poser une façade ventilée sur un bâtiment existant ?</summary>
+          <p>Cela dépend de l'état du support et de la configuration du bâtiment. Une étude du projet permet de déterminer la solution adaptée : contactez-nous pour en parler.</p>
+        </details>
 
       </div>
     </div>
