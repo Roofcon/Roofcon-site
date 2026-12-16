@@ -1608,6 +1608,7 @@
     ========================= */
 
     .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .type-grid.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .type-icon {
       display: block;
@@ -1711,7 +1712,7 @@
     }
 
     @media (max-width: 1000px) {
-      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid, .type-grid.type-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
     }
 
@@ -1759,7 +1760,7 @@
       "name": "Realisieren Sie auch kleine Projekte?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. Neben Häusern realisieren wir auch Erweiterungen, Anbauten und Kleinbauten aus Holz. Sprechen Sie uns gerne an."
+        "text": "Ja. Neben Häusern und Erweiterungen realisieren wir auch Anbauten, Carports, Poolhäuser, Garagen und weitere Kleinbauten aus Holz. Sprechen Sie uns gerne an."
       }
     }
   ]
@@ -2035,11 +2036,11 @@
         </h2>
 
         <p>
-          Vom kompletten Wohnhaus bis zum Kleinbau realisiert ROOFCON Konstruktionen in Holzrahmenbauweise, abgestimmt auf die geplante Nutzung und die Anforderungen des Gebäudes.
+          Vom kompletten Wohnhaus bis zum Kleinbau realisiert ROOFCON Konstruktionen in Holzrahmenbauweise, abgestimmt auf die geplante Nutzung und die Anforderungen des Gebäudes: Häuser, Erweiterungen, Anbauten, Carports, Poolhäuser, Garagen …
         </p>
       </div>
 
-      <div class="feature-grid type-grid">
+      <div class="feature-grid type-grid ">
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 8l18 14"/><path d="M11 18v22h26V18"/><path d="M20 40V28h8v12"/></svg></span>
@@ -2065,8 +2066,8 @@
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26 24 14l16 12"/><path d="M12 23v17h24V23"/><path d="M20 40v-9h8v9"/><path d="M4 40h40"/></svg></span>
           <span class="feature-tag">KLEINBAUTEN</span>
-          <h3>Kleinbauten</h3>
-          <p>Kleinere Holzbauten, individuell umgesetzt entsprechend der geplanten Nutzung und dem Standort.</p>
+          <h3>Carports, Poolhäuser, Garagen</h3>
+          <p>Kleinbauten aus Holz, individuell umgesetzt: Carports, Poolhäuser, Garagen und vieles mehr – je nach Nutzung und Standort.</p>
         </article>
 
       </div>
@@ -2208,7 +2209,7 @@
 
         <details class="faq-item">
           <summary>Realisieren Sie auch kleine Projekte?</summary>
-          <p>Ja. Neben Häusern realisieren wir auch Erweiterungen, Anbauten und Kleinbauten aus Holz. Sprechen Sie uns gerne an.</p>
+          <p>Ja. Neben Häusern und Erweiterungen realisieren wir auch Anbauten, Carports, Poolhäuser, Garagen und weitere Kleinbauten aus Holz. Sprechen Sie uns gerne an.</p>
         </details>
 
       </div>
