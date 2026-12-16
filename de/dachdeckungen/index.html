@@ -1614,6 +1614,7 @@
     ========================= */
 
     .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .type-grid.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .type-icon {
       display: block;
@@ -1717,7 +1718,7 @@
     }
 
     @media (max-width: 1000px) {
-      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid, .type-grid.type-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
     }
 
@@ -1742,6 +1743,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Dachdeckungsmaterialien verlegen Sie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wir verlegen Dachdeckungen aus Schiefer, Ziegeln und Zink. Die Wahl hängt von der Dachform, dem Untergrund, der gewünschten Optik und den für das Gebäude geltenden Vorgaben ab."
       }
     },
     {
@@ -2011,17 +2020,17 @@
         </h2>
 
         <p>
-          Von der Verlegung einer neuen Dachdeckung bis zur Sanierung eines bestehenden Daches realisiert ROOFCON Arbeiten, die auf die Dachform, den Untergrund und die Eigenschaften des Gebäudes abgestimmt sind.
+          Von der Verlegung einer neuen Dachdeckung bis zur Sanierung eines bestehenden Daches realisiert ROOFCON Dachdeckungen aus Schiefer, Ziegeln und Zink – abgestimmt auf die Dachform, den Untergrund und die Eigenschaften des Gebäudes.
         </p>
       </div>
 
-      <div class="feature-grid type-grid">
+      <div class="feature-grid type-grid ">
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 24 10l20 16"/><path d="M10 21v19h28V21"/><path d="M14 17.5l10-8 10 8"/></svg></span>
           <span class="feature-tag">NEUBAU</span>
           <h3>Neue Dachdeckungen</h3>
-          <p>Ausführung der Dachdeckung für Neubauten, abgestimmt auf die Dachform und den Untergrund.</p>
+          <p>Dachdeckungen aus Schiefer, Ziegeln oder Zink für Neubauten, abgestimmt auf die Dachform und den Untergrund.</p>
         </article>
 
         <article class="feature-card type-card">
@@ -2070,7 +2079,7 @@
             <span class="benefit-check" aria-hidden="true">✓</span>
             <div>
               <h3>Geeignete Materialien für jedes Projekt</h3>
-              <p>Die Materialwahl berücksichtigt Dachform, Untergrund und die gewünschte Optik.</p>
+              <p>Schiefer, Ziegel oder Zink: Das Material wird nach Dachform, Untergrund und gewünschter Optik gewählt.</p>
             </div>
           </li>
 
@@ -2170,6 +2179,11 @@
         <details class="faq-item">
           <summary>Wie lange dauern die Arbeiten?</summary>
           <p>Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Welche Dachdeckungsmaterialien verlegen Sie?</summary>
+          <p>Wir verlegen Dachdeckungen aus Schiefer, Ziegeln und Zink. Die Wahl hängt von der Dachform, dem Untergrund, der gewünschten Optik und den für das Gebäude geltenden Vorgaben ab.</p>
         </details>
 
         <details class="faq-item">
