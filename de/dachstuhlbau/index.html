@@ -1620,7 +1620,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lange dauern die Arbeiten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wer erstellt die Berechnungen und Pläne für den Dachstuhl?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unser eigenes Team. Bei ROOFCON werden statische Berechnungen und technische Pläne im Haus erstellt; anschließend fertigen und montieren unsere Teams den Dachstuhl."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Arbeiten Sie auch an bestehenden Dachstühlen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir arbeiten auch im Rahmen von Sanierungs- und Umbauprojekten. Jede Situation wird je nach Zustand und Aufbau des Gebäudes geprüft."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Können Sie auch die Dachdeckung ausführen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. ROOFCON führt auch Dachdeckerarbeiten aus. So haben Sie einen einzigen Ansprechpartner für Ihr gesamtes Dach."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1869,61 +2031,102 @@
   </section>
 
 
-  <!-- DIE WICHTIGSTEN ASPEKTE -->
+  <!-- WAS WIR REALISIEREN + VORTEILE -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Die wichtigsten Aspekte</p>
+        <p class="section-label">Was wir realisieren</p>
 
         <h2>
-          <span>Eine solide Konstruktion,</span><br>
-          <span>sorgfältig bis ins Detail</span>
+          <span>Dachstühle aus Holz</span><br>
+          <span>von der Planung bis zur Montage</span>
         </h2>
 
-        <p>Jedes Element trägt zur Stimmigkeit des Dachstuhls und zur Vorbereitung der nächsten Bauphasen bei.</p>
+        <p>
+          Für Neubau, Sanierung oder Umbau plant, berechnet, fertigt und montiert ROOFCON Dachstühle und Holzkonstruktionen, die auf jedes Projekt abgestimmt sind.
+        </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">KONSTRUKTION</span>
-          <h3>Eine passende Konstruktion</h3>
-          <p>Die Konfiguration des Dachstuhls wird entsprechend dem Gebäude, den Plänen und den Anforderungen des Projekts festgelegt.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 36 24 12l20 24z"/><path d="M24 12v24"/><path d="M14 24l10 12M34 24 24 36"/></svg></span>
+          <span class="feature-tag">NEUBAU</span>
+          <h3>Neue Dachstühle</h3>
+          <p>Planung und Ausführung von Dachstühlen für Wohnhäuser, Gewerbegebäude und individuelle Bauvorhaben.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">VORBEREITUNG</span>
-          <h3>Eine organisierte Baustelle</h3>
-          <p>Die Vorbereitung ermöglicht es, die Baustellenbedingungen vorauszusehen, die Montageschritte zu planen und die notwendigen Arbeiten zu koordinieren.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34 22 14l18 20"/><path d="M9 28h26"/><path d="M38 8l4 4-12 12-5 1 1-5z"/></svg></span>
+          <span class="feature-tag">SANIERUNG</span>
+          <h3>Sanierung und Umbau</h3>
+          <p>Arbeiten an Dachstühlen im Rahmen von Sanierungs- und Umbauprojekten.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">VERBINDUNGEN</span>
-          <h3>Präzise Verbindungen</h3>
-          <p>Positionierung und Verbindung der einzelnen Elemente erfordern Sorgfalt, um die Pläne und die vorgesehene Konfiguration einzuhalten.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h24l8 8v24H8z"/><path d="M32 8v8h8"/><path d="M14 32l10-12 10 12z"/><path d="M24 20v12"/></svg></span>
+          <span class="feature-tag">PLANUNG</span>
+          <h3>Berechnung und Pläne</h3>
+          <p>Statische Berechnungen und technische Pläne durch unser eigenes Team – vor jeder Fertigung.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">AUSRICHTUNG</span>
-          <h3>Richtig positionierte Elemente</h3>
-          <p>Die Kontrolle von Ausrichtung, Höhen und Anpassungen trägt zur Stimmigkeit der gesamten Konstruktion bei.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">ANPASSUNG</span>
-          <h3>Eine Antwort auf das Gebäude</h3>
-          <p>Die Ausführung berücksichtigt die Dachform, die Abmessungen und die Besonderheiten jeder Baustelle.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">KOORDINATION</span>
-          <h3>Ein nahtloser Übergang zum Dach</h3>
-          <p>Der Dachstuhl muss mit Blick auf die folgenden Schritte vorbereitet werden, insbesondere die im Projekt vorgesehenen Dachdeckerarbeiten.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16h36v6H6z"/><path d="M10 22v18M38 22v18"/><path d="M18 22v6h12v-6"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">MONTAGE</span>
+          <h3>Fertigung und Montage</h3>
+          <p>Vorbereitung und Fertigung der Holzelemente, anschließend Abbund und Montage auf der Baustelle.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Warum ein Dachstuhl aus Holz?</p>
+          <h2>
+            <span>Die Vorteile</span><br>
+            <span>einer Holzkonstruktion</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Eine an das Projekt angepasste Konstruktion</h3>
+              <p>Der Dachstuhl wird nach Gebäude, Plänen und den Anforderungen des jeweiligen Projekts geplant.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Ein natürlich geeigneter Baustoff</h3>
+              <p>Holz ist ein bewährter, leichter und gut zu bearbeitender Baustoff.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Große gestalterische Freiheit</h3>
+              <p>Holz ermöglicht Konstruktionen für viele Dach- und Gebäudeformen.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Präzise und langlebige Konstruktionen</h3>
+              <p>Präzise vorbereitete Elemente und sorgfältige Verbindungen – für eine dauerhafte Konstruktion.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -1979,6 +2182,44 @@
             <p>Die Montage der Elemente kontrollieren und die weiteren Arbeiten mit den übrigen Gewerken auf der Baustelle abstimmen.</p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HÄUFIGE FRAGEN -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Häufige Fragen</p>
+        <h2>
+          <span>Ihre Fragen</span><br>
+          <span>zum Dachstuhl</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Wie lange dauern die Arbeiten?</summary>
+          <p>Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Wer erstellt die Berechnungen und Pläne für den Dachstuhl?</summary>
+          <p>Unser eigenes Team. Bei ROOFCON werden statische Berechnungen und technische Pläne im Haus erstellt; anschließend fertigen und montieren unsere Teams den Dachstuhl.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Arbeiten Sie auch an bestehenden Dachstühlen?</summary>
+          <p>Ja. Wir arbeiten auch im Rahmen von Sanierungs- und Umbauprojekten. Jede Situation wird je nach Zustand und Aufbau des Gebäudes geprüft.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Können Sie auch die Dachdeckung ausführen?</summary>
+          <p>Ja. ROOFCON führt auch Dachdeckerarbeiten aus. So haben Sie einen einzigen Ansprechpartner für Ihr gesamtes Dach.</p>
+        </details>
 
       </div>
     </div>
