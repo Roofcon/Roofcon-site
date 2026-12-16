@@ -1602,7 +1602,169 @@
         display: none;
       }
     }
+
+    /* =========================
+       CE QUE NOUS RÉALISONS / AVANTAGES / FAQ
+    ========================= */
+
+    .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .type-icon {
+      display: block;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 20px;
+    }
+
+    .type-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--brown);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefits-block {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      margin-top: 90px;
+      padding-top: 70px;
+      border-top: 1px solid var(--line);
+    }
+
+    .benefits-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 40px;
+    }
+
+    .benefits-list li { display: flex; gap: 16px; }
+
+    .benefit-check {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--brown);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .benefits-list h3 { margin: 3px 0 8px; font-size: 18px; line-height: 1.35; }
+    .benefits-list p { margin: 0; color: var(--gray); font-size: 14px; line-height: 1.7; }
+
+    .faq-section { padding: 100px 0; background: var(--cream); }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+
+    .faq-item summary {
+      position: relative;
+      padding: 24px 50px 24px 0;
+      color: var(--black);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown);
+      font-size: 26px;
+      font-weight: 400;
+      transition: transform .25s ease;
+    }
+
+    .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+
+    .faq-item p {
+      margin: 0;
+      padding: 0 50px 26px 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1000px) {
+      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
+    }
+
+    @media (max-width: 650px) {
+      .benefits-block { margin-top: 56px; padding-top: 46px; }
+      .benefits-list { grid-template-columns: 1fr; gap: 22px; }
+      .benefits-list h3 { font-size: 16px; }
+      .faq-section { padding: 64px 0; }
+      .faq-item summary { padding: 20px 40px 20px 0; font-size: 16px; }
+      .faq-item p { padding-right: 0; font-size: 14px; }
+      .type-icon { width: 38px; height: 38px; margin-bottom: 14px; }
+    }
 </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wie lange dauern die Arbeiten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ist ein Holzrahmenbau stabil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Der Holzrahmenbau ist ein bewährtes Bausystem. Bei ROOFCON werden statische Berechnungen und technische Pläne von unserem eigenen Team erstellt – für eine Konstruktion, die auf Ihr Projekt ausgelegt ist."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Brauche ich eine Genehmigung für einen Anbau oder eine Erweiterung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Regeln hängen von Ihrer Gemeinde und der Größe des Projekts ab. Erkundigen Sie sich vor Baubeginn beim technischen Dienst Ihrer Gemeinde – dort erfahren Sie, welche Schritte nötig sind."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Realisieren Sie auch kleine Projekte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Neben Häusern realisieren wir auch Erweiterungen, Anbauten und Kleinbauten aus Holz. Sprechen Sie uns gerne an."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
@@ -1859,61 +2021,102 @@
   </section>
 
 
-  <!-- DIE WICHTIGSTEN ASPEKTE -->
+  <!-- WAS WIR REALISIEREN + VORTEILE -->
 
   <section class="detail-section">
     <div class="container">
 
       <div class="section-heading">
-        <p class="section-label">Die wichtigsten Aspekte</p>
+        <p class="section-label">Was wir realisieren</p>
 
         <h2>
-          <span>Ein Holzbau,</span><br>
-          <span>bis ins Detail durchdacht</span>
+          <span>Holzbauten</span><br>
+          <span>für jeden Bedarf</span>
         </h2>
 
-        <p>Von der Projektvorbereitung bis zur Koordination der Baustelle trägt jeder Schritt zur Qualität und Stimmigkeit der Konstruktion bei.</p>
+        <p>
+          Vom kompletten Wohnhaus bis zum Kleinbau realisiert ROOFCON Konstruktionen in Holzrahmenbauweise, abgestimmt auf die geplante Nutzung und die Anforderungen des Gebäudes.
+        </p>
       </div>
 
-      <div class="feature-grid">
+      <div class="feature-grid type-grid">
 
-        <article class="feature-card">
-          <span class="feature-tag">ANALYSE</span>
-          <h3>Das Projekt verstehen</h3>
-          <p>Bedürfnisse, Abmessungen, Pläne und die besonderen Anforderungen des Hauses oder Anbaus berücksichtigen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 8l18 14"/><path d="M11 18v22h26V18"/><path d="M20 40V28h8v12"/></svg></span>
+          <span class="feature-tag">HÄUSER</span>
+          <h3>Häuser in Holzrahmenbauweise</h3>
+          <p>Häuser, geplant nach Ihren Anforderungen – von der Vorbereitung der Elemente bis zur Montage der Konstruktion auf der Baustelle.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">PLANUNG</span>
-          <h3>Die Konstruktion vorbereiten</h3>
-          <p>Die Elemente des Holzrahmens organisieren und Öffnungen sowie die für das Projekt notwendigen Anschlüsse frühzeitig einplanen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 18 11l14 11"/><path d="M8 19v21h20V19"/><path d="M28 26h16v14H28" stroke-dasharray="3 3"/><path d="M28 26l8-6 8 6"/></svg></span>
+          <span class="feature-tag">ERWEITERUNGEN</span>
+          <h3>Erweiterungen</h3>
+          <p>Ein bestehendes Haus mit einer leichten Holzkonstruktion erweitern – sorgfältig an den Bestand angeschlossen.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">MATERIALIEN</span>
-          <h3>Passende Lösungen wählen</h3>
-          <p>Materialien und Bauteile an die Eigenschaften des Gebäudes und die Anforderungen an die Konstruktion anpassen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24 16 14l12 10"/><path d="M8 21v19h16V21"/><path d="M32 30h12v10H32z"/><path d="M31 30h14"/></svg></span>
+          <span class="feature-tag">ANBAUTEN</span>
+          <h3>Anbauten</h3>
+          <p>Angebaute oder freistehende Bauten, geplant für die Nutzung, die Sie vorsehen.</p>
         </article>
 
-        <article class="feature-card">
-          <span class="feature-tag">MONTAGE</span>
-          <h3>Eine stimmige Konstruktion</h3>
-          <p>Auf präzise Verbindungen und die richtige Positionierung der Elemente gemäß den Projektplänen achten.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">ANSCHLÜSSE</span>
-          <h3>Sorgfältige Anschlüsse</h3>
-          <p>Die Verbindung mit Fundament, Dach, Fassaden und – bei einer Erweiterung – mit dem bestehenden Gebäude einplanen.</p>
-        </article>
-
-        <article class="feature-card">
-          <span class="feature-tag">KOORDINATION</span>
-          <h3>Arbeiten vorausplanen</h3>
-          <p>Die Konstruktion mit den übrigen Bauphasen abstimmen, um einen reibungslosen Baufortschritt zu ermöglichen.</p>
+        <article class="feature-card type-card">
+          <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 26 24 14l16 12"/><path d="M12 23v17h24V23"/><path d="M20 40v-9h8v9"/><path d="M4 40h40"/></svg></span>
+          <span class="feature-tag">KLEINBAUTEN</span>
+          <h3>Kleinbauten</h3>
+          <p>Kleinere Holzbauten, individuell umgesetzt entsprechend der geplanten Nutzung und dem Standort.</p>
         </article>
 
       </div>
+
+      <div class="benefits-block">
+        <div class="benefits-head">
+          <p class="section-label">Warum Holzrahmenbau?</p>
+          <h2>
+            <span>Die Vorteile</span><br>
+            <span>des Holzrahmenbaus</span>
+          </h2>
+        </div>
+
+        <ul class="benefits-list">
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Eine leichte und präzise Bauweise</h3>
+              <p>Die Elemente werden präzise vorbereitet – für eine leichte und passgenaue Konstruktion.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Große gestalterische Freiheit</h3>
+              <p>Holz passt sich vielen Formen, Abmessungen und Konfigurationen an.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Eine Lösung für Häuser und Erweiterungen</h3>
+              <p>Dasselbe System eignet sich für ein ganzes Haus ebenso wie für eine Erweiterung.</p>
+            </div>
+          </li>
+
+          <li>
+            <span class="benefit-check" aria-hidden="true">✓</span>
+            <div>
+              <h3>Eine schnell umsetzbare Bauweise</h3>
+              <p>Die Vorbereitung der Elemente im Vorfeld ermöglicht eine effiziente Montage auf der Baustelle.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
     </div>
   </section>
 
@@ -1969,6 +2172,44 @@
             <p>Anschlüsse prüfen und den Übergang zu den übrigen Bauteilen entsprechend dem Projektumfang organisieren.</p>
           </div>
         </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HÄUFIGE FRAGEN -->
+
+  <section class="faq-section">
+    <div class="container faq-layout">
+      <div>
+        <p class="section-label">Häufige Fragen</p>
+        <h2>
+          <span>Ihre Fragen</span><br>
+          <span>zum Holzrahmenbau</span>
+        </h2>
+      </div>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>Wie lange dauern die Arbeiten?</summary>
+          <p>Das hängt von der Größe der Baustelle, ihrer Komplexität und Ihren Wünschen ab. Wir besprechen dies mit Ihnen bei der Planung Ihres Projekts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Ist ein Holzrahmenbau stabil?</summary>
+          <p>Ja. Der Holzrahmenbau ist ein bewährtes Bausystem. Bei ROOFCON werden statische Berechnungen und technische Pläne von unserem eigenen Team erstellt – für eine Konstruktion, die auf Ihr Projekt ausgelegt ist.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Brauche ich eine Genehmigung für einen Anbau oder eine Erweiterung?</summary>
+          <p>Die Regeln hängen von Ihrer Gemeinde und der Größe des Projekts ab. Erkundigen Sie sich vor Baubeginn beim technischen Dienst Ihrer Gemeinde – dort erfahren Sie, welche Schritte nötig sind.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Realisieren Sie auch kleine Projekte?</summary>
+          <p>Ja. Neben Häusern realisieren wir auch Erweiterungen, Anbauten und Kleinbauten aus Holz. Sprechen Sie uns gerne an.</p>
+        </details>
 
       </div>
     </div>
