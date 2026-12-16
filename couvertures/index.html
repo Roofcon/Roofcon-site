@@ -1614,6 +1614,7 @@
     ========================= */
 
     .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .type-grid.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .type-icon {
       display: block;
@@ -1717,7 +1718,7 @@
     }
 
     @media (max-width: 1000px) {
-      .type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-grid, .type-grid.type-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .benefits-block, .faq-layout { grid-template-columns: 1fr; gap: 34px; }
     }
 
@@ -1742,6 +1743,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels matériaux de couverture posez-vous ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nous posons des couvertures en ardoise, en tuiles et en zinc. Le choix dépend de la forme du toit, du support, de l'aspect souhaité et des prescriptions applicables au bâtiment."
       }
     },
     {
@@ -2013,17 +2022,17 @@
         </h2>
 
         <p>
-          De la pose d'une nouvelle couverture à la rénovation d'un toit existant, ROOFCON réalise des travaux adaptés à la forme de la toiture, au support et aux caractéristiques du bâtiment.
+          De la pose d'une nouvelle couverture à la rénovation d'un toit existant, ROOFCON réalise des couvertures en ardoise, en tuiles et en zinc, adaptées à la forme de la toiture, au support et aux caractéristiques du bâtiment.
         </p>
       </div>
 
-      <div class="feature-grid type-grid">
+      <div class="feature-grid type-grid ">
 
         <article class="feature-card type-card">
           <span class="type-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 24 10l20 16"/><path d="M10 21v19h28V21"/><path d="M14 17.5l10-8 10 8"/></svg></span>
           <span class="feature-tag">NEUF</span>
           <h3>Couvertures neuves</h3>
-          <p>Mise en œuvre de la couverture pour les constructions neuves, adaptée à la forme du toit et au support.</p>
+          <p>Pose de couvertures en ardoise, en tuiles ou en zinc pour les constructions neuves, adaptées à la forme du toit et au support.</p>
         </article>
 
         <article class="feature-card type-card">
@@ -2072,7 +2081,7 @@
             <span class="benefit-check" aria-hidden="true">✓</span>
             <div>
               <h3>Des matériaux adaptés à chaque projet</h3>
-              <p>Le choix des matériaux tient compte de la forme du toit, du support et de l’aspect recherché.</p>
+              <p>Ardoise, tuiles ou zinc : le matériau est choisi selon la forme du toit, le support et l’aspect recherché.</p>
             </div>
           </li>
 
@@ -2175,6 +2184,11 @@
         <details class="faq-item">
           <summary>Combien de temps durent les travaux ?</summary>
           <p>Cela dépend de la taille du chantier, de sa complexité et de vos demandes. Nous en parlons avec vous lors de l'étude de votre projet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quels matériaux de couverture posez-vous ?</summary>
+          <p>Nous posons des couvertures en ardoise, en tuiles et en zinc. Le choix dépend de la forme du toit, du support, de l'aspect souhaité et des prescriptions applicables au bâtiment.</p>
         </details>
 
         <details class="faq-item">
