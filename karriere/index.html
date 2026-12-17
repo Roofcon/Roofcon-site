@@ -1071,6 +1071,62 @@ footer .container {
         display: none;
       }
     }
+
+/* =========================================================
+   OFFRES D'EMPLOI — nouvelle présentation
+========================================================= */
+.hero .container, .content > .container, .jb-wrap { width:min(1180px,92%) !important; max-width:1180px !important; margin:0 auto !important; }
+.hero h1 { font-weight:700 !important; letter-spacing:-.035em !important; }
+.hero .intro { max-width:720px !important; }
+#jobs-content.cards { display:block !important; }
+
+.jb-card { padding:48px; background:#fff; border:1px solid #e5dfda; border-top:3px solid #a27b5b; border-radius:3px; }
+.jb-card + .jb-card { margin-top:28px; }
+.jb-tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+.jb-tags span { padding:7px 12px; background:#f5f2ee; color:#8a6245; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; border-radius:2px; }
+.jb-card h2 { overflow-wrap:anywhere; margin:0 0 14px; color:#171616; font-size:clamp(28px,3vw,40px); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
+.jb-desc { margin:0; max-width:760px; color:#706b67; font-size:17px; line-height:1.7; }
+.jb-blocks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; margin:40px 0; padding:36px 0; border-top:1px solid #e5dfda; border-bottom:1px solid #e5dfda; }
+.jb-block h3 { margin:0 0 16px; color:#a27b5b; font-size:12px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+.jb-block ul { list-style:none; margin:0; padding:0; }
+.jb-block li { position:relative; padding:0 0 12px 26px; color:#171616; font-size:15px; line-height:1.55; }
+.jb-block li::before { content:"✓"; position:absolute; left:0; top:0; color:#a27b5b; font-weight:700; }
+.jb-actions { display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; }
+.jb-btn { display:inline-flex; align-items:center; gap:10px; padding:15px 24px; background:#a27b5b; border:1px solid #a27b5b; color:#fff !important; font-size:12px; font-weight:700; letter-spacing:.06em; text-decoration:none; transition:background .25s ease, gap .25s ease; }
+.jb-btn::after { content:"→"; font-size:15px; }
+.jb-btn:hover { background:#211f20; border-color:#211f20; gap:14px; }
+.jb-link { padding:0 0 6px; border:0; border-bottom:1px solid #d8c9ba; background:none; color:#8a6245; font:inherit; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; cursor:pointer; }
+.jb-link:hover { color:#211f20; border-color:#211f20; }
+.jb-addr { margin-left:auto; color:#9a928c; font-size:13px; }
+
+.jb-kicker { display:flex; align-items:center; gap:18px; margin-bottom:16px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; }
+.jb-kicker::after { content:""; width:80px; height:1px; background:#d8c9ba; }
+.jb-why { margin-top:90px; padding:80px 0; background:#f5f2ee; }
+.jb-why h2, .jb-spont h2 { margin:0 0 36px; color:#171616; font-size:clamp(28px,3vw,40px); font-weight:700; line-height:1.15; letter-spacing:-.03em; }
+.jb-why-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; }
+.jb-why-item { padding-top:20px; border-top:2px solid #a27b5b; }
+.jb-why-item span { display:block; margin-bottom:12px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2px; }
+.jb-why-item h3 { margin:0 0 8px; color:#171616; font-size:20px; font-weight:700; }
+.jb-why-item p { margin:0; color:#706b67; font-size:15px; line-height:1.7; }
+.jb-spont { padding:80px 0; background:#fff; }
+.jb-spont-inner { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; }
+.jb-spont h2 { margin-bottom:10px; }
+.jb-spont p { margin:0; max-width:560px; color:#706b67; font-size:16px; line-height:1.7; }
+
+@media (max-width:900px) {
+  .jb-blocks, .jb-why-grid { grid-template-columns:1fr; gap:28px; }
+  .jb-addr { margin-left:0; width:100%; }
+}
+@media (max-width:650px) {
+  .hero .container, .content > .container, .jb-wrap { width:90% !important; }
+  .jb-card { padding:28px 22px; }
+  .jb-card h2 { font-size:22px; }
+  .jb-desc { font-size:15px; }
+  .jb-blocks { margin:28px 0; padding:26px 0; }
+  .jb-why { margin-top:56px; padding:56px 0; }
+  .jb-spont { padding:56px 0; }
+  .jb-spont-inner { flex-direction:column; align-items:flex-start; gap:24px; }
+}
 </style>
 </head>
 
@@ -1164,6 +1220,29 @@ footer .container {
       <div id="jobs-content" class="cards"></div>
     </div>
   </section>
+
+    <section class="jb-why">
+      <div class="jb-wrap">
+        <div class="jb-kicker">Warum ROOFCON</div>
+        <h2>Arbeiten bei ROOFCON</h2>
+        <div class="jb-why-grid">
+          <div class="jb-why-item"><span>01</span><h3>Abwechslungsreiche Projekte</h3><p>Hinterlüftete Fassaden, Flachdächer, Dachstühle, Dachdeckungen und Holzrahmenbau: Jede Baustelle ist anders.</p></div>
+          <div class="jb-why-item"><span>02</span><h3>Alles aus einer Hand</h3><p>Von der Planung über Berechnungen und Pläne bis zur Baustelle – alles entsteht in unserem eigenen Team.</p></div>
+          <div class="jb-why-item"><span>03</span><h3>Luxemburg und Großregion</h3><p>Ein Unternehmen mit Sitz in Drinklange und Baustellen in Luxemburg und der Großregion.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jb-spont">
+      <div class="jb-wrap jb-spont-inner">
+        <div>
+          <div class="jb-kicker">Initiativbewerbung</div>
+          <h2>Ihr Beruf ist nicht dabei?</h2>
+          <p>Senden Sie uns Ihre Initiativbewerbung – wir freuen uns immer über motivierte Menschen.</p>
+        </div>
+        <a class="jb-btn" href="mailto:info@roof-con.lu?subject=Initiativbewerbung">Bewerbung senden</a>
+      </div>
+    </section>
 </main>
 
  <!-- FOOTER -->
@@ -1435,48 +1514,7 @@ document.getElementById('nav-home').href = '/?lang=de';
         return;
       }
 
-      jobsContent.innerHTML = jobs.map(job => {
-        const title = job.title && job.title[PAGE_LANG] || '';
-        const description = job.description && job.description[PAGE_LANG] || '';
-
-       
-        const imageList = job.images && !Array.isArray(job.images)
-  ? job.images[PAGE_LANG]
-  : job.images;
-
-const images = Array.isArray(imageList)
-  ? imageList
-  : (typeof imageList === 'string' && imageList
-      ? [imageList]
-      : []);
-
-        const imageHtml = images.length
-          ? `<img
-              class="job-image"
-              src="${images[0].startsWith('http') || images[0].startsWith('/') ? images[0] : '/' + images[0].replace(/^\.?\//, '')}"
-              alt="${title.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"
-              loading="lazy"
-              onclick="openJobImage(this.src)"
-              title="${PAGE_LANG === 'de' ? 'Zum Vergrößern anklicken' : 'Cliquer pour agrandir'}"
-              style="cursor:zoom-in;"
-            >`
-          : '';
-
-
-        return `
-          <article class="card">
-            ${imageHtml}
-            <div class="card-body">
-              <h2>${title}</h2>
-              <p>${description}</p>
-              <a class="btn"
-                 href="mailto:info@roof-con.lu?subject=${encodeURIComponent(jobMailSubject(title, t.apply === 'Postuler'))}">
-                ${t.apply}
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
+      jobsContent.innerHTML = renderJobCards(jobs);
     })
     .catch(error => {
       console.error(error);
@@ -1530,5 +1568,73 @@ const images = Array.isArray(imageList)
   }
 </script>
 
+
+<script>
+  /* =========================================================
+     DÉTAILS DES OFFRES D'EMPLOI
+     Pour une nouvelle offre : copiez un bloc et remplacez
+     "job-1789375039262" par l'id de l'offre dans content.json.
+  ========================================================= */
+  const JOB_DETAILS = {
+    "job-1789375039262": {
+      tags: {
+        fr: ["CDI", "Temps plein", "Siège : Drinklange"],
+        de: ["Unbefristet", "Vollzeit", "Sitz: Drinklange"]
+      },
+      missions: {
+        fr: ["Réalisation de façades ventilées", "Construction de charpentes", "Pose de couvertures", "Réalisation de toitures plates", "Montage d’ossatures bois"],
+        de: ["Ausführung hinterlüfteter Fassaden", "Bau von Dachstühlen", "Verlegung von Dachdeckungen", "Ausführung von Flachdächern", "Montage von Holzrahmenkonstruktionen"]
+      },
+      profile: {
+        fr: ["Expérience en charpente et en couverture", "Bonne connaissance du domaine du bâtiment", "Aptitude à travailler en hauteur", "Capacité à travailler seul et en équipe"],
+        de: ["Erfahrung im Zimmerer- und Dachdeckerhandwerk", "Gute Kenntnisse im Bauwesen", "Höhentauglichkeit", "Fähigkeit, selbstständig und im Team zu arbeiten"]
+      },
+      offer: {
+        fr: ["Un poste à responsabilité", "Des conditions d’emploi attractives", "Des possibilités d’évolution"],
+        de: ["Eine verantwortungsvolle Position", "Attraktive Arbeitsbedingungen", "Entwicklungsmöglichkeiten"]
+      },
+      address: "Z.A.E.R. Op Stackem 5, 9952 Drinklange"
+    }
+  };
+
+  function renderJobCards(jobs) {
+    const L = typeof PAGE_LANG !== "undefined" ? PAGE_LANG : "fr";
+    const fr = L === "fr";
+    const esc = v => String(v || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const path = src => /^(https?:)?\/\//.test(src) || src.startsWith("/") ? src : "/" + src.replace(/^\.?\//, "");
+
+    return jobs.map(job => {
+      const title = (job.title && job.title[L]) || "";
+      const description = (job.description && job.description[L]) || "";
+      const imageList = job.images && !Array.isArray(job.images) ? job.images[L] : job.images;
+      const images = Array.isArray(imageList) ? imageList : (typeof imageList === "string" && imageList ? [imageList] : []);
+      const d = JOB_DETAILS[job.id] || {};
+      const list = (arr) => (arr && arr[L] || []).map(x => `<li>${esc(x)}</li>`).join("");
+      const block = (key, label) => d[key] && d[key][L] && d[key][L].length
+        ? `<div class="jb-block"><h3>${label}</h3><ul>${list(d[key])}</ul></div>` : "";
+      const subject = encodeURIComponent(jobMailSubject(title, fr));
+
+      return `
+        <article class="jb-card">
+          <div class="jb-card-head">
+            ${d.tags && d.tags[L] ? `<div class="jb-tags">${d.tags[L].map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+            <h2>${esc(title.replace(/\s+/g, " ").trim())}</h2>
+            ${description ? `<p class="jb-desc">${esc(description)}</p>` : ""}
+          </div>
+          <div class="jb-blocks">
+            ${block("missions", fr ? "Vos missions" : "Ihre Aufgaben")}
+            ${block("profile", fr ? "Votre profil" : "Ihr Profil")}
+            ${block("offer", fr ? "Ce que nous offrons" : "Was wir bieten")}
+          </div>
+          <div class="jb-actions">
+            <a class="jb-btn" href="mailto:info@roof-con.lu?subject=${subject}">${fr ? "Postuler" : "Jetzt bewerben"}</a>
+            ${images.length ? `<button type="button" class="jb-link" onclick="openJobImage('${esc(path(images[0]))}')">${fr ? "Voir l’annonce en image" : "Stellenanzeige als Bild ansehen"}</button>` : ""}
+            ${d.address ? `<span class="jb-addr">${fr ? "Lieu de travail" : "Arbeitsort"} : ${esc(d.address)}</span>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+</script>
 </body>
 </html>
