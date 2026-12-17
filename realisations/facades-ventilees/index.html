@@ -1,6 +1,36 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <script>
+    /* Toujours afficher la dernière version de cette page (cache GitHub de 10 minutes) */
+    (function () {
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        var fromCache = nav && nav.transferSize === 0 && nav.decodedBodySize > 0;
+        var key = "roofcon-refresh:" + location.pathname;
+        var last = Number(sessionStorage.getItem(key) || 0);
+
+        if (!fromCache || Date.now() - last < 15000) return;
+
+        var url = location.href.split("#")[0];
+
+        fetch(url, { cache: "only-if-cached", mode: "same-origin" })
+          .then(function (r) { return r.text(); })
+          .then(function (oldHtml) {
+            return fetch(url, { cache: "no-cache" })
+              .then(function (r) { return r.text(); })
+              .then(function (newHtml) {
+                if (newHtml !== oldHtml) {
+                  sessionStorage.setItem(key, String(Date.now()));
+                  location.reload();
+                }
+              });
+          })
+          .catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -2357,6 +2387,55 @@ body .reference-detail .head h1 { font-weight:700 !important; font-size:clamp(34
 .project-detail-content .project-detail-category,
 .project-detail-content h2 { display:none !important; }
 .project-detail-content p { margin-top:0 !important; font-size:17px !important; }
+
+/* =========================================================
+   PAGE PROJET — nouvelle présentation
+========================================================= */
+body .reference-detail .detail-back { display:none !important; }
+body .reference-detail #detail-intro { display:none !important; }
+body .reference-detail .head { margin-bottom:34px !important; }
+.rf-crumbs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px; color:#9a928c; font-size:12px; }
+.rf-crumbs a { color:#706b67; text-decoration:none; }
+.rf-crumbs a:hover { color:#a27b5b; }
+.rf-crumbs [aria-current] { color:#a27b5b; }
+
+.rd-gallery { position:relative; margin:0 !important; aspect-ratio:16/9; overflow:hidden; background:#f5f2ee; border-radius:3px; }
+.rd-gallery img { width:100% !important; height:100% !important; object-fit:cover !important; display:block; }
+.rd-gallery .rf-badge { top:22px; left:22px; z-index:2; }
+.rd-thumbs { display:flex; gap:12px; margin-top:12px; overflow-x:auto; scrollbar-width:none; }
+.rd-thumbs::-webkit-scrollbar { display:none; }
+.rd-thumb { flex:0 0 120px; height:80px; padding:0; border:2px solid transparent; border-radius:2px; background:#f5f2ee; overflow:hidden; cursor:pointer; opacity:.6; transition:opacity .2s ease, border-color .2s ease; }
+.rd-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.rd-thumb:hover { opacity:1; }
+.rd-thumb.is-active { opacity:1; border-color:#a27b5b; }
+
+.rd-info { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:80px; align-items:start; margin-top:70px; }
+.rd-desc { margin:0 0 30px; color:#171616; font-size:clamp(19px,1.7vw,23px); line-height:1.6; letter-spacing:-.01em; }
+.rd-facts { padding:30px 30px 12px; background:#f5f2ee; border-top:3px solid #a27b5b; }
+.rd-facts h3 { margin:0 0 16px; color:#a27b5b; font-size:13px; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; }
+.rd-facts dl { margin:0; }
+.rd-facts div { padding:14px 0; border-top:1px solid #e5dfda; }
+.rd-facts dt { margin-bottom:5px; color:#9a928c; font-size:10px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
+.rd-facts dd { margin:0; color:#171616; font-size:16px; }
+.rd-facts dd a { color:#171616; text-decoration:none; border-bottom:1px solid #d8c9ba; }
+.rd-facts dd a:hover { color:#a27b5b; }
+.rd-status { display:inline-flex; align-items:center; gap:8px; }
+.rd-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#5b8a46; }
+
+.rd-others { margin-top:90px; padding-top:60px; border-top:1px solid #e5dfda; }
+.rd-others .rf-featured { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+.rd-others .rf-featured .rf-card { display:flex !important; }
+
+@media (max-width:900px) {
+  .rd-info { grid-template-columns:1fr; gap:36px; margin-top:44px; }
+}
+@media (max-width:650px) {
+  .rd-gallery { aspect-ratio:4/3; }
+  .rd-gallery .rf-badge { top:14px; left:14px; }
+  .rd-thumb { flex-basis:84px; height:58px; }
+  .rd-facts { padding:24px 22px 8px; }
+  .rd-desc { font-size:17px; }
+}
 </style>
 </head>
 
@@ -2473,6 +2552,7 @@ body .reference-detail .head h1 { font-weight:700 !important; font-size:clamp(34
 
     <section id="reference-detail" class="reference-detail">
       <div class="container">
+        <nav class="rf-crumbs" id="detail-crumbs"></nav>
         <a href="#" class="detail-back" id="detail-back">
           <span class="back-arrow">←</span>
           <span id="detail-back-text">Retour aux projets</span>
@@ -2951,59 +3031,111 @@ body .reference-detail .head h1 { font-weight:700 !important; font-size:clamp(34
 
       const project = found.project;
       const category = found.category;
+      const fr = LANG === "fr";
 
       currentProject = projectId;
       currentCategory = category.id;
       currentImages = projectImages(project);
       currentImageIndex = 0;
 
-      document.getElementById("detail-kicker").textContent =
-        localized(category.title);
+      const title = localized(project.title).replace(/\s+/g, " ").trim();
+      const description = String(localized(project.description) || "").trim();
+      const place = String(project.address || "").trim();
+      const catTitle = localized(category.title);
 
-      document.getElementById("detail-title").textContent =
-        localized(project.title);
+      const servicePages = {
+        facades: { fr: "/facades-ventilees/", de: "/de/hinterlueftete-fassaden/" },
+        toitures: { fr: "/toitures-plates/", de: "/de/flachdaecher/" },
+        charpentes: { fr: "/charpentes/", de: "/de/dachstuhlbau/" },
+        couvertures: { fr: "/couvertures/", de: "/de/dachdeckungen/" },
+        maisons: { fr: "/maisons-annexes-ossature-bois/", de: "/de/holzhaeuser-anbauten/" }
+      };
+      const servicePage = (servicePages[category.id] || {})[LANG];
 
-      document.getElementById("detail-intro").textContent =
-        localized(project.description);
+      /* Fil d'Ariane */
+      document.getElementById("detail-crumbs").innerHTML = `
+        <a href="${escapeHTML(basePath())}" data-crumb="all">${fr ? "Réalisations" : "Referenzen"}</a><span>›</span>
+        <a href="${escapeHTML(categoryURL(category))}" data-crumb="cat">${escapeHTML(catTitle)}</a><span>›</span>
+        <span aria-current="page">${escapeHTML(title)}</span>`;
+      document.querySelectorAll("#detail-crumbs [data-crumb]").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          if (link.dataset.crumb === "cat") openReferenceCategory(category.id);
+          else showView("references", basePath());
+        });
+      });
 
+      document.getElementById("detail-kicker").textContent = catTitle;
+      document.getElementById("detail-title").textContent = title;
+      document.getElementById("detail-intro").textContent = "";
       document.getElementById("detail-back-text").textContent =
-        LANG === "fr" ? "Retour aux projets" : "Zurück zu den Projekten";
+        fr ? "Retour aux projets" : "Zurück zu den Projekten";
 
-      const galleryHTML = currentImages.length
-        ? `
-          <div class="reference-gallery">
-            <img id="reference-gallery-image"
-                 src="${escapeHTML(currentImages[0])}"
-                 alt="${escapeHTML(localized(project.title))}">
-            ${currentImages.length > 1 ? `
-              <button type="button" class="reference-gallery-button prev"
-                      id="gallery-prev" aria-label="Photo précédente">‹</button>
-              <button type="button" class="reference-gallery-button next"
-                      id="gallery-next" aria-label="Photo suivante">›</button>
-              <div class="reference-gallery-counter" id="reference-gallery-counter">
-                1 / ${currentImages.length}
-              </div>` : ""}
-          </div>`
-        : `<div class="project-detail-placeholder">ROOFCON</div>`;
+      /* Galerie */
+      const many = currentImages.length > 1;
+      const galleryHTML = currentImages.length ? `
+        <div class="reference-gallery rd-gallery">
+          <img id="reference-gallery-image" src="${escapeHTML(currentImages[0])}" alt="${escapeHTML(title)}">
+          <span class="rf-badge">${fr ? "Terminé" : "Fertiggestellt"}</span>
+          ${many ? `
+            <button type="button" class="reference-gallery-button prev" id="gallery-prev" aria-label="${fr ? "Photo précédente" : "Vorheriges Foto"}">‹</button>
+            <button type="button" class="reference-gallery-button next" id="gallery-next" aria-label="${fr ? "Photo suivante" : "Nächstes Foto"}">›</button>
+            <div class="reference-gallery-counter" id="reference-gallery-counter">1 / ${currentImages.length}</div>` : ""}
+        </div>
+        ${many ? `
+          <div class="rd-thumbs" id="rd-thumbs">
+            ${currentImages.map((src, i) => `
+              <button type="button" class="rd-thumb${i === 0 ? " is-active" : ""}" data-index="${i}" aria-label="${fr ? "Photo" : "Foto"} ${i + 1}">
+                <img src="${escapeHTML(src)}" alt="" loading="lazy">
+              </button>`).join("")}
+          </div>` : ""}` : "";
+
+      /* Autres réalisations */
+      const others = [];
+      allCategories().forEach(cat => (cat.projects || []).forEach(pr => {
+        if (pr.id !== projectId) others.push({ project: pr, category: cat });
+      }));
+      others.reverse();
+      const othersHTML = others.length ? `
+        <section class="rd-others">
+          <div class="rf-kicker">${fr ? "Autres réalisations" : "Weitere Referenzen"}</div>
+          <div class="proj-grid" id="rd-others-grid">
+            ${others.slice(0, 3).map(o => projectCardHTML(o.project, o.category)).join("")}
+          </div>
+        </section>` : "";
 
       document.getElementById("detail-projects").innerHTML = `
-        <article class="project-detail">
-          ${galleryHTML}
-          <div class="project-detail-content">
-            <div class="project-detail-category">${escapeHTML(localized(category.title))}</div>
-            <h2>${escapeHTML(localized(project.title))}</h2>
-            ${localized(project.description)
-              ? `<p>${escapeHTML(localized(project.description))}</p>`
-              : ""}
+        ${galleryHTML}
+        <div class="rd-info">
+          <div class="rd-text">
+            <div class="rf-kicker">${fr ? "Le projet" : "Das Projekt"}</div>
+            ${description ? `<p class="rd-desc">${escapeHTML(description)}</p>` : ""}
+            ${servicePage ? `<a class="rf-btn" href="${servicePage}">${fr ? "Découvrir ce service" : "Diese Leistung entdecken"}</a>` : ""}
           </div>
-        </article>
+          <aside class="rd-facts">
+            <h3>${fr ? "En bref" : "Auf einen Blick"}</h3>
+            <dl>
+              ${place ? `<div><dt>${fr ? "Lieu" : "Ort"}</dt><dd>${escapeHTML(place)}</dd></div>` : ""}
+              <div><dt>${fr ? "Domaine" : "Bereich"}</dt><dd>${servicePage ? `<a href="${servicePage}">${escapeHTML(catTitle)}</a>` : escapeHTML(catTitle)}</dd></div>
+              <div><dt>${fr ? "Statut" : "Status"}</dt><dd><span class="rd-status">${fr ? "Terminé" : "Fertiggestellt"}</span></dd></div>
+              ${currentImages.length ? `<div><dt>${fr ? "Photos" : "Fotos"}</dt><dd>${currentImages.length}</dd></div>` : ""}
+            </dl>
+          </aside>
+        </div>
+        ${othersHTML}
       `;
 
       const previous = document.getElementById("gallery-prev");
       const next = document.getElementById("gallery-next");
-
       if (previous) previous.addEventListener("click", () => changeReferenceImage(-1));
       if (next) next.addEventListener("click", () => changeReferenceImage(1));
+      document.querySelectorAll("#rd-thumbs .rd-thumb").forEach(btn => {
+        btn.addEventListener("click", () => {
+          changeReferenceImage(Number(btn.dataset.index) - currentImageIndex);
+        });
+      });
+      const othersGrid = document.getElementById("rd-others-grid");
+      if (othersGrid) attachProjectCardEvents(othersGrid);
 
       showView("project", projectURL(category, project), push);
     }
@@ -3021,6 +3153,9 @@ body .reference-detail .head h1 { font-weight:700 !important; font-size:clamp(34
       if (counter) {
         counter.textContent = `${currentImageIndex + 1} / ${currentImages.length}`;
       }
+      document.querySelectorAll("#rd-thumbs .rd-thumb").forEach((btn, i) => {
+        btn.classList.toggle("is-active", i === currentImageIndex);
+      });
     }
 
         document.getElementById("category-back").addEventListener("click", event => {
