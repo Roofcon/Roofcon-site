@@ -1141,6 +1141,26 @@ footer .container {
 .form-status.is-success{ padding:14px 16px; background:#eef5ea; border-left:3px solid #5b8a46; color:#2f5222; }
 .form-status.is-error{ padding:14px 16px; background:#fbeeee; border-left:3px solid #b54848; color:#7a2626; }
 #form-submit[disabled]{ opacity:.65; cursor:wait; }
+
+/* =========================================================
+   CONTACT — retouches
+========================================================= */
+.contact-section > .container,
+.contact-section .container.contact-grid { width:min(1180px,92%) !important; max-width:1180px !important; margin-left:auto !important; margin-right:auto !important; }
+.contact-form select {
+  width:100%; height:52px; padding:0 44px 0 16px;
+  border:1px solid #ddd5ce; border-radius:2px; background:#fff;
+  color:#171616; font:inherit; font-size:15px; appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a27b5b' stroke-width='1.8' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 16px center; cursor:pointer;
+}
+.contact-form select:focus { outline:none; border-color:#a27b5b; }
+.contact-form div:has(> [required]) > label::after { content:" *"; color:#a27b5b; }
+.form-privacy { margin:10px 0 0; color:#9a928c; font-size:12px; line-height:1.6; }
+.form-privacy a { color:#8a6245; border-bottom:1px solid #d8c9ba; text-decoration:none; }
+#contact-address a { color:inherit; text-decoration:none; border-bottom:1px solid #d8c9ba; }
+#contact-address a:hover { color:#a27b5b; }
+#contact-address .contact-route { display:block; width:fit-content; margin-top:8px; border:0; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; }
 </style>
 </head>
 
@@ -1343,6 +1363,32 @@ footer .container {
 
 
             <div>
+
+
+              <label for="form-type" id="form-type-label">Type de projet</label>
+
+
+              <select id="form-type" name="type"></select>
+
+
+            </div>
+
+
+
+            <div>
+
+
+              <label for="form-place" id="form-place-label">Localité du chantier</label>
+
+
+              <input id="form-place" name="place" type="text" autocomplete="address-level2">
+
+
+            </div>
+
+
+
+            <div>
               <label
                 for="form-message"
                 id="form-message-label"
@@ -1368,6 +1414,7 @@ footer .container {
             >
               Ihre Anfrage wird direkt an uns übermittelt. Wir melden uns so schnell wie möglich bei Ihnen.
             </p>
+            <p class="form-privacy" id="form-privacy"></p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
           </form>
@@ -2135,7 +2182,7 @@ renderTopBar();
        ▸ Tant que la clé n'est pas collée, le formulaire ouvre
          la messagerie du visiteur (comme avant).
     ========================================================= */
-    const WEB3FORMS_KEY = "3a7876bd-cccf-488b-8ba8-fc3b5aec51f6";
+    const WEB3FORMS_KEY = "COLLER-LA-CLE-ICI";
 
     document.getElementById("contact-form").addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -2149,6 +2196,9 @@ renderTopBar();
       const email = document.getElementById("form-email").value.trim();
       const phone = document.getElementById("form-phone").value.trim();
       const message = document.getElementById("form-message").value.trim();
+      const typeSelect = document.getElementById("form-type");
+      const projectType = typeSelect && typeSelect.value ? typeSelect.options[typeSelect.selectedIndex].text : "";
+      const place = (document.getElementById("form-place") || {}).value ? document.getElementById("form-place").value.trim() : "";
 
       const siteEmail = CONTENT && CONTENT.site && CONTENT.site.email
         ? CONTENT.site.email
@@ -2168,7 +2218,9 @@ renderTopBar();
         const body =
           (fr ? "Nom : " : "Name: ") + name + "\n" +
           (fr ? "E-mail : " : "E-Mail: ") + email + "\n" +
-          (fr ? "Téléphone : " : "Telefon: ") + phone + "\n\n" +
+          (fr ? "Téléphone : " : "Telefon: ") + phone + "\n" +
+          (fr ? "Type de projet : " : "Projektart: ") + (projectType || "—") + "\n" +
+          (fr ? "Localité du chantier : " : "Ort der Baustelle: ") + (place || "—") + "\n\n" +
           (fr ? "Demande :\n" : "Anfrage:\n") + message;
         window.location.href = "mailto:" + siteEmail +
           "?subject=" + encodeURIComponent(subject) +
@@ -2197,6 +2249,8 @@ renderTopBar();
             name: name,
             email: email,
             [fr ? "Téléphone" : "Telefon"]: phone || "—",
+            [fr ? "Type de projet" : "Projektart"]: projectType || "—",
+            [fr ? "Localité du chantier" : "Ort der Baustelle"]: place || "—",
             message: message,
             [fr ? "Langue" : "Sprache"]: fr ? "Français" : "Deutsch",
             botcheck: false
@@ -2262,5 +2316,76 @@ fetch(CONTENT_URL, { cache: "no-store" })
 
   </script>
 
+
+<script>
+  /* =========================================================
+     CONTACT — retouches (champs, adresse cliquable, typographie)
+  ========================================================= */
+  (function () {
+    function isFr() { return (typeof LANG !== "undefined" ? LANG : document.documentElement.lang) !== "de"; }
+
+    function setupFields() {
+      const fr = isFr();
+      const select = document.getElementById("form-type");
+      if (select) {
+        const current = select.value;
+        const options = fr
+          ? [["", "Choisir (facultatif)"], ["facades", "Façade ventilée"], ["toitures", "Toiture plate"], ["charpentes", "Charpente"], ["couvertures", "Couverture"], ["maisons", "Ossature bois / petite construction"], ["autre", "Autre"]]
+          : [["", "Bitte wählen (optional)"], ["facades", "Hinterlüftete Fassade"], ["toitures", "Flachdach"], ["charpentes", "Dachstuhl"], ["couvertures", "Dachdeckung"], ["maisons", "Holzrahmenbau / Kleinbau"], ["autre", "Sonstiges"]];
+        select.innerHTML = options.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("");
+        select.value = current;
+      }
+      const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      set("form-type-label", fr ? "Type de projet" : "Projektart");
+      set("form-place-label", fr ? "Localité du chantier (facultatif)" : "Ort der Baustelle (optional)");
+      const privacy = document.getElementById("form-privacy");
+      if (privacy) {
+        privacy.innerHTML = fr
+          ? 'Vos données sont utilisées uniquement pour répondre à votre demande. <a href="/politique-confidentialite.html">Politique de confidentialité</a>'
+          : 'Ihre Daten werden ausschließlich zur Beantwortung Ihrer Anfrage verwendet. <a href="/politique-confidentialite.html?lang=de">Datenschutzerklärung</a>';
+      }
+      const placeInput = document.getElementById("form-place");
+      if (placeInput) placeInput.placeholder = fr ? "Ex. : Clervaux" : "z. B. Clerf";
+    }
+
+    let busy = false;
+    function enhance() {
+      if (busy) return;
+      busy = true;
+      const fr = isFr();
+
+      /* Adresse cliquable vers Google Maps */
+      const addr = document.getElementById("contact-address");
+      if (addr && addr.textContent.trim() && !addr.querySelector(".contact-route")) {
+        const text = addr.textContent.replace(/\s+/g, " ").trim().replace(/Z\.A\.E\.R(?!\.)/, "Z.A.E.R.");
+        const url = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(text);
+        addr.innerHTML = `<a href="${url}" target="_blank" rel="noopener">${text}</a>` +
+          `<a class="contact-route" href="${url}" target="_blank" rel="noopener">${fr ? "Itinéraire" : "Route planen"} →</a>`;
+      }
+
+      /* Espace insécable avant ? ! : ; en français */
+      if (fr) {
+        ["contact-title", "contact-card-title", "contact-intro"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && / [?!:;]/.test(el.innerHTML)) {
+            el.innerHTML = el.innerHTML.replace(/ ([?!:;])/g, "\u00a0$1");
+          }
+        });
+      }
+
+      setupFields();
+      busy = false;
+    }
+
+    const obs = new MutationObserver(() => { if (!busy) enhance(); });
+    ["contact-address", "contact-title", "contact-card-title"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    setupFields();
+    enhance();
+    window.addEventListener("load", enhance);
+  })();
+</script>
 </body>
 </html>
