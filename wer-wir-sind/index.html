@@ -1246,6 +1246,64 @@ footer .container {
         display: none;
       }
     }
+
+/* =========================================================
+   QUI SOMMES-NOUS — nouvelle présentation
+========================================================= */
+.who-title { font-weight:700 !important; letter-spacing:-.035em !important; }
+.who-intro { font-size:clamp(19px,1.7vw,23px) !important; line-height:1.55 !important; color:#171616 !important; }
+.who-content p { font-size:16px; line-height:1.8; }
+.who-content .objective { margin-top:30px !important; }
+
+.qs-h2 { margin:0 0 40px; max-width:820px; color:#171616; font-size:clamp(30px,3.2vw,44px); font-weight:700; line-height:1.12; letter-spacing:-.035em; }
+.qs-num { display:block; margin-bottom:14px; color:#a27b5b; font-size:11px; font-weight:700; letter-spacing:2px; }
+
+.qs-asset { padding:100px 0; background:#f5f2ee; }
+.qs-asset-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.qs-asset-card { padding:38px 40px 40px; background:#fff; border-top:3px solid #a27b5b; border-radius:3px; }
+.qs-asset-card h3 { margin:0 0 14px; color:#171616; font-size:22px; font-weight:700; line-height:1.3; }
+.qs-asset-card p { margin:0; color:#5f5955; font-size:16px; line-height:1.8; }
+
+.qs-domains { padding:100px 0; background:#fff; }
+.qs-domains-inner { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:80px; align-items:start; }
+.qs-domains .qs-h2 { margin-bottom:28px; }
+.qs-link { display:inline-flex; gap:10px; color:#8a6245; font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; padding-bottom:6px; border-bottom:1px solid #d8c9ba; text-decoration:none; }
+.qs-link:hover { color:#211f20; border-color:#211f20; }
+.qs-domains-list { border-bottom:1px solid #e5dfda; }
+.qs-domain { display:grid; grid-template-columns:52px minmax(0,1fr) 28px; align-items:center; gap:14px; padding:24px 0; border-top:1px solid #e5dfda; color:#171616; text-decoration:none; }
+.qs-domain .qs-num { margin:0; }
+.qs-domain-name { font-size:clamp(20px,2vw,26px); font-weight:700; letter-spacing:-.02em; transition:color .25s ease, transform .25s ease; }
+.qs-arrow { justify-self:end; color:#a27b5b; font-size:18px; transition:transform .25s ease; }
+.qs-domain:hover .qs-domain-name { color:#8a6245; transform:translateX(8px); }
+.qs-domain:hover .qs-arrow { transform:translateX(6px); }
+
+.process-section { background:#f5f2ee !important; }
+.process-title { font-weight:700 !important; letter-spacing:-.035em !important; }
+.process-steps li { background:transparent !important; border:0 !important; border-top:2px solid #a27b5b !important; border-radius:0 !important; box-shadow:none !important; padding:22px 0 0 !important; }
+.process-steps li:hover { transform:none !important; }
+.step-number { font-size:11px !important; font-weight:700 !important; letter-spacing:2px !important; color:#a27b5b !important; margin-bottom:12px !important; }
+
+.cta-band { background:#fff !important; color:#171616 !important; padding:90px 0 !important; border-top:1px solid #e5dfda; }
+.cta-inner { display:flex !important; justify-content:space-between !important; align-items:flex-end !important; gap:40px !important; flex-wrap:wrap; }
+.cta-title { color:#171616 !important; font-size:clamp(32px,4vw,54px) !important; font-weight:700 !important; line-height:1.08 !important; letter-spacing:-.035em !important; margin:0 !important; }
+.cta-actions { display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+.cta-phone { color:#706b67; font-size:14px; text-decoration:none; }
+.cta-phone:hover { color:#171616; }
+
+@media (max-width:900px) {
+  .qs-asset-grid { grid-template-columns:1fr; }
+  .qs-domains-inner { grid-template-columns:1fr; gap:30px; }
+}
+@media (max-width:650px) {
+  .who-intro { font-size:18px !important; }
+  .qs-asset, .qs-domains { padding:60px 0; }
+  .qs-h2 { margin-bottom:26px; font-size:28px; }
+  .qs-asset-card { padding:28px 24px; }
+  .qs-domain { grid-template-columns:38px minmax(0,1fr) 22px; padding:18px 0; }
+  .qs-domain-name { font-size:19px; }
+  .cta-band { padding:60px 0 !important; }
+  .cta-inner { flex-direction:column; align-items:flex-start !important; gap:24px !important; }
+}
 </style>
 </head>
 
@@ -1343,28 +1401,16 @@ footer .container {
         <div class="who-layout no-media" id="who-layout">
 
           <div class="who-text">
+            <div class="head">
+              <div class="kicker" id="who-kicker"></div>
+              <h1 class="who-title" id="who-title"></h1>
+              <p class="who-intro" id="who-intro"></p>
+            </div>
 
-          <div class="head">
-            <div class="kicker" id="who-kicker"></div>
-            <h1 class="who-title" id="who-title"></h1>
-            <p class="who-intro" id="who-intro"></p>
-          </div>
-
-          <div class="who-content">
-            <p id="who-text-1"></p>
-            <p id="who-text-2"></p>
-            <p id="who-text-3"></p>
-            <p id="who-text-4"></p>
-
-            <p class="objective">
-              <strong id="who-objective"></strong>
-            </p>
-
-            <a href="/realisations/"
-               class="btn primary who-button"
-               id="who-hallcon"></a>
-          </div>
-
+            <div class="who-content">
+              <p id="who-text-1"></p>
+              <p class="objective"><strong id="who-objective"></strong></p>
+            </div>
           </div>
 
           <figure class="who-media" id="who-media" hidden>
@@ -1375,8 +1421,39 @@ footer .container {
       </div>
     </section>
 
-    <!-- NOTRE MÉTHODE (5 ÉTAPES) -->
+    <!-- NOTRE ATOUT -->
+    <section class="qs-asset">
+      <div class="container">
+        <div class="kicker" id="qs-asset-kicker"></div>
+        <h2 class="qs-h2" id="who-text-2"></h2>
+        <div class="qs-asset-grid">
+          <article class="qs-asset-card">
+            <span class="qs-num">01</span>
+            <h3 id="qs-asset-1-title"></h3>
+            <p id="who-text-3"></p>
+          </article>
+          <article class="qs-asset-card">
+            <span class="qs-num">02</span>
+            <h3 id="qs-asset-2-title"></h3>
+            <p id="who-text-4"></p>
+          </article>
+        </div>
+      </div>
+    </section>
 
+    <!-- NOS DOMAINES -->
+    <section class="qs-domains">
+      <div class="container qs-domains-inner">
+        <div>
+          <div class="kicker" id="qs-domains-kicker"></div>
+          <h2 class="qs-h2" id="qs-domains-title"></h2>
+          <a href="/realisations/" class="qs-link" id="who-hallcon"></a>
+        </div>
+        <div class="qs-domains-list" id="qs-domains-list"></div>
+      </div>
+    </section>
+
+    <!-- NOTRE MÉTHODE (5 ÉTAPES) -->
     <section class="process-section" id="process" hidden>
       <div class="container">
         <div class="process-head">
@@ -1388,13 +1465,16 @@ footer .container {
     </section>
 
     <!-- BANDE CONTACT -->
-
     <section class="cta-band" id="cta-band" hidden>
       <div class="container cta-inner">
-        <h2 class="cta-title" id="cta-title"></h2>
         <div>
-          <p class="cta-text" id="cta-text"></p>
+          <div class="kicker" id="cta-kicker"></div>
+          <h2 class="cta-title" id="cta-title"></h2>
+        </div>
+        <div class="cta-actions">
           <a href="/contact/" class="btn primary" id="cta-button"></a>
+          <a href="tel:+352621765489" class="cta-phone" id="cta-phone"></a>
+          <p class="cta-text" id="cta-text" hidden></p>
         </div>
       </div>
     </section>
@@ -1587,6 +1667,48 @@ footer .container {
       ctaButton.href = LANG === "fr" ? "/contact/" : "/kontakt/";
 
       ctaBand.hidden = false;
+    }
+
+    /* =========================
+       NOUVELLES SECTIONS
+    ========================= */
+    const fr = LANG === "fr";
+    setText("qs-asset-kicker", fr ? "Notre force" : "Unsere Stärke");
+    setText("qs-asset-1-title", fr ? "De l’étude aux plans" : "Von der Planung bis zur Zeichnung");
+    setText("qs-asset-2-title", fr ? "De la fabrication au chantier" : "Von der Fertigung bis zur Baustelle");
+    setText("qs-domains-kicker", fr ? "Nos domaines" : "Unsere Bereiche");
+    setText("qs-domains-title", fr ? "Cinq métiers complémentaires, une seule équipe" : "Fünf Fachbereiche, ein Team");
+    setText("cta-kicker", fr ? "Un projet ?" : "Ein Projekt?");
+    setText("cta-title", fr ? "Parlons de votre projet." : "Sprechen wir über Ihr Projekt.");
+    setText("cta-button", fr ? "Demander un devis" : "Angebot anfragen");
+
+    const ctaPhone = (CONTENT.site && CONTENT.site.phone) || "+352 621 765 489";
+    const phoneEl = document.getElementById("cta-phone");
+    if (phoneEl) {
+      phoneEl.textContent = (fr ? "ou appelez-nous : " : "oder rufen Sie uns an: ") + ctaPhone;
+      phoneEl.href = "tel:" + ctaPhone.replace(/\s/g, "");
+    }
+
+    const hallcon = document.getElementById("who-hallcon");
+    if (hallcon) hallcon.href = fr ? "/realisations/" : "/referenzen/";
+
+    const servicePages = {
+      facades: { fr: "/facades-ventilees/", de: "/de/hinterlueftete-fassaden/" },
+      toitures: { fr: "/toitures-plates/", de: "/de/flachdaecher/" },
+      charpentes: { fr: "/charpentes/", de: "/de/dachstuhlbau/" },
+      couvertures: { fr: "/couvertures/", de: "/de/dachdeckungen/" },
+      maisons: { fr: "/maisons-annexes-ossature-bois/", de: "/de/holzhaeuser-anbauten/" }
+    };
+    const domains = document.getElementById("qs-domains-list");
+    const poles = (CONTENT.about && CONTENT.about.poles) || [];
+    if (domains) {
+      domains.innerHTML = poles.map(function (pole) {
+        const href = (servicePages[pole.id] || {})[LANG] || (fr ? "/services/" : "/leistungen/");
+        const title = localized(pole.title);
+        return '<a class="qs-domain" href="' + href + '"><span class="qs-num">' +
+          (pole.number || "") + '</span><span class="qs-domain-name">' +
+          title.replace(/&/g, "&amp;").replace(/</g, "&lt;") + '</span><span class="qs-arrow">→</span></a>';
+      }).join("");
     }
 
 
@@ -1933,7 +2055,7 @@ if (footerEmail) {
 
     /* Les 4 paragraphes du texte de présentation */
     const first = document.getElementById("who-text-1");
-    if (first) {
+    if (false && first) {
       const wrapper = document.createElement("div");
       first.parentNode.insertBefore(wrapper, first);
       ["who-text-1", "who-text-2", "who-text-3", "who-text-4"].forEach(function (id) {
