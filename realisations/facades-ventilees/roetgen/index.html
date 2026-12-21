@@ -2436,6 +2436,12 @@ body .reference-detail .head { margin-bottom:34px !important; }
   .rd-facts { padding:24px 22px 8px; }
   .rd-desc { font-size:17px; }
 }
+
+.rd-gallery .rd-blur { position:absolute; inset:-30px; background-size:cover; background-position:center; filter:blur(28px) brightness(.75); opacity:0; transition:opacity .3s ease; }
+.rd-gallery img { position:relative; z-index:1; }
+.rd-gallery.is-portrait .rd-blur { opacity:1; }
+.rd-gallery.is-portrait img { object-fit:contain !important; }
+.rd-gallery .rf-badge, .rd-gallery .reference-gallery-button, .rd-gallery .reference-gallery-counter { z-index:2; }
 </style>
 </head>
 
@@ -3124,6 +3130,25 @@ body .reference-detail .head { margin-bottom:34px !important; }
         </div>
         ${othersHTML}
       `;
+
+      /* Photos verticales : affichées en entier, sur fond flou */
+      const galleryImg = document.getElementById("reference-gallery-image");
+      const galleryBox = galleryImg ? galleryImg.parentNode : null;
+      if (galleryImg && galleryBox) {
+        let blur = galleryBox.querySelector(".rd-blur");
+        if (!blur) {
+          blur = document.createElement("div");
+          blur.className = "rd-blur";
+          galleryBox.insertBefore(blur, galleryImg);
+        }
+        const updatePortrait = () => {
+          const portrait = galleryImg.naturalHeight > galleryImg.naturalWidth * 1.05;
+          galleryBox.classList.toggle("is-portrait", portrait);
+          blur.style.backgroundImage = portrait ? `url("${galleryImg.currentSrc || galleryImg.src}")` : "";
+        };
+        galleryImg.addEventListener("load", updatePortrait);
+        if (galleryImg.complete) updatePortrait();
+      }
 
       const previous = document.getElementById("gallery-prev");
       const next = document.getElementById("gallery-next");
