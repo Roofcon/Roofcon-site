@@ -1,3618 +1,443 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="de">
 <head>
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ROOFCON | Construction bois, toitures & façades au Luxembourg</title>
-
-<meta name="description" content="ROOFCON accompagne vos projets de construction et de rénovation au Luxembourg et dans la Grande Région : charpentes, toitures, couvertures, façades ventilées et constructions en ossature bois.">
-
-<meta name="robots" content="index, follow">
-
-<link rel="canonical" href="https://roof-con.com/">
-
-<link rel="alternate" hreflang="fr" href="https://roof-con.com/">
-<link rel="alternate" hreflang="de" href="https://roof-con.com/">
-<link rel="alternate" hreflang="x-default" href="https://roof-con.com/">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="ROOFCON | Construction bois, toitures & façades au Luxembourg">
-<meta property="og:description" content="Charpentes, toitures plates, couvertures, façades ventilées et constructions en ossature bois au Luxembourg et dans la Grande Région.">
-<meta property="og:url" content="https://roof-con.com/">
-<meta property="og:image" content="https://roof-con.com/ROOFCON.png">
-<meta property="og:site_name" content="ROOFCON">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ROOFCON | Construction bois, toitures & façades au Luxembourg">
-<meta name="twitter:description" content="Charpentes, toitures plates, couvertures, façades ventilées et constructions en ossature bois.">
-<meta name="twitter:image" content="https://roof-con.com/ROOFCON.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "@id": "https://roof-con.com/#organization",
-  "name": "ROOFCON",
-  "url": "https://roof-con.com/",
-  "logo": "https://roof-con.com/ROOFCON.png",
-  "image": "https://roof-con.com/ROOFCON.png",
-  "email": "mailto:info@roof-con.lu",
-  "telephone": "+352 621 765 489",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Z.A.E.R. Op Stackem 5",
-    "postalCode": "9952",
-    "addressLocality": "Drinklange",
-    "addressCountry": "LU"
-  },
-  "areaServed": [
-    { "@type": "Country", "name": "Luxembourg" },
-    { "@type": "Place", "name": "Grande Région" }
-  ],
-  "sameAs": [
-    "https://www.facebook.com/profile.php?id=61594591794889",
-    "https://www.instagram.com/roofcon.lu/"
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "ROOFCON",
-  "alternateName": "roof-con.com",
-  "url": "https://roof-con.com/"
-}
-</script>
-
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-<style>
-/* =========================================================
-   ROOFCON — PAGE D'ACCUEIL
-   Même langage visuel que la page « Nos services »
-========================================================= */
-
-:root{
-  --black:#211f20;
-  --ink:#171616;
-  --brown:#a27b5b;
-  --brown2:#c3a080;
-  --brown-dark:#8a6245;
-  --cream:#f5f2ee;
-  --beige:#f3eee8;
-  --beige-line:#d8c9ba;
-  --white:#fff;
-  --gray:#706b67;
-  --line:#e5dfda;
-}
-
-*{ box-sizing:border-box; margin:0; padding:0; }
-
-html{ scroll-behavior:smooth; }
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--black);
-  line-height:1.6;
-  background:#fff;
-}
-
-a{ text-decoration:none; color:inherit; }
-button{ font-family:inherit; }
-
-img{ max-width:100%; }
-
-:focus-visible{
-  outline:2px solid var(--brown);
-  outline-offset:3px;
-}
-
-.container{
-  width:min(1180px,92%);
-  margin:auto;
-}
-
-/* Largeur du contenu des sections, identique à la page Services */
-.wide{
-  width:min(1180px,92%);
-  margin-inline:auto;
-}
-
-/* =========================================================
-   BARRE SUPÉRIEURE
-========================================================= */
-
-.top{
-  background:var(--black);
-  color:#ddd;
-  font-size:14px;
-  padding:8px 0;
-}
-
-.top-inner{
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  gap:15px;
-}
-
-.top a{ color:inherit; text-decoration:none; }
-
-.top-contact{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  white-space:nowrap;
-}
-
-.top-social{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  font-size:12px;
-  white-space:nowrap;
-}
-
-.top-social svg{
-  display:block;
-  width:16px;
-  height:16px;
-  flex:0 0 16px;
-}
-
-.top-social:hover,
-.top a:hover{ color:var(--brown2); }
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-header{
-  position:sticky;
-  top:0;
-  z-index:100;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-}
-
-.nav{
-  min-height:82px;
-  display:flex;
-  align-items:center;
-  gap:35px;
-}
-
-.nav-logo{
-  display:flex;
-  align-items:center;
-  flex-shrink:0;
-}
-
-.nav-logo img{
-  display:block;
-  width:175px;
-  height:auto;
-}
-
-.menu{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:28px;
-  margin-left:auto;
-  font-size:13px;
-  font-weight:600;
-}
-
-.menu a{
-  position:relative;
-  color:var(--black);
-  white-space:nowrap;
-  transition:color .2s ease;
-}
-
-.menu a::after{
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:-7px;
-  width:0;
-  height:1px;
-  background:var(--brown);
-  transition:width .2s ease;
-}
-
-.menu a:hover{ color:var(--brown); }
-.menu a:hover::after{ width:100%; }
-
-.menu .cta{
-  background:var(--brown);
-  color:#fff;
-  padding:11px 18px;
-  transition:background .25s ease;
-}
-
-.menu .cta::after{ display:none; }
-
-.menu .cta:hover{
-  background:var(--black);
-  color:#fff;
-}
-
-.lang{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  flex-shrink:0;
-}
-
-.lang a{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:34px;
-  height:30px;
-  padding:0 8px;
-  border:1px solid var(--line);
-  background:#fff;
-  color:var(--black);
-  font-size:11px;
-  font-weight:700;
-  line-height:1.2;
-  transition:background .2s ease,color .2s ease,border-color .2s ease;
-}
-
-.lang a:hover{
-  border-color:var(--brown);
-  color:var(--brown);
-}
-
-.lang a.active{
-  background:var(--brown);
-  border-color:var(--brown);
-  color:#fff;
-}
-
-.mobile-menu-button{ display:none; }
-
-/* =========================================================
-   PAGES (une seule section « accueil »)
-========================================================= */
-
-section{ display:none; }
-section.active-page{ display:block; }
-
-#accueil{ padding:0; }
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero-content{
-  position:relative;
-  width:100%;
-  min-height:clamp(520px,72vh,720px);
-  padding:110px max(4%,calc((100vw - 1180px) / 2)) 90px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  background-color:var(--black);
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  color:#fff;
-}
-
-.kicker{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin-bottom:20px;
-  color:var(--brown);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-}
-
-.kicker::after{
-  content:"";
-  width:80px;
-  height:1px;
-  background:var(--line);
-}
-
-.hero-content .kicker{ color:#e2c4a7; }
-.hero-content .kicker::after{ background:rgba(255,255,255,.35); }
-
-.hero-content h1{
-  max-width:1000px;
-  margin-bottom:25px;
-  color:#fff;
-  font-size:clamp(40px,5.4vw,72px);
-  font-weight:500;
-  line-height:1.05;
-  letter-spacing:-2.4px;
-}
-
-.hero-content h1 span{
-  display:block;
-  margin-top:14px;
-  color:#dfb995;
-  font-size:.58em;
-  line-height:1.15;
-  letter-spacing:-1px;
-}
-
-.hero-content p{
-  max-width:680px;
-  margin-bottom:34px;
-  color:rgba(255,255,255,.9);
-  font-size:17px;
-  line-height:1.85;
-}
-
-.hero-content p span{ display:block; }
-
-.buttons{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.btn{
-  display:inline-block;
-  padding:15px 26px;
-  border:1px solid transparent;
-  font-size:12px;
-  font-weight:700;
-  letter-spacing:.06em;
-  cursor:pointer;
-  transition:background-color .25s ease,color .25s ease;
-}
-
-.primary{
-  background:var(--brown);
-  color:#fff;
-}
-
-.primary:hover{
-  background:var(--black);
-  color:#fff;
-}
-
-.hero-content .primary:hover{
-  background:#fff;
-  color:var(--black);
-}
-
-/* =========================================================
-   BANDES DE SECTION
-========================================================= */
-
-.band{
-  padding:96px 0;
-  background:#fff;
-}
-
-.band-cream{ background:var(--cream); }
-
-.band-services{ padding-bottom:72px; }
-@media (max-width:650px){ .band-services{ padding-bottom:48px; } }
-
-.home-preview-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:40px;
-  margin-bottom:48px;
-}
-
-.home-preview-head h2{
-  max-width:820px;
-  color:var(--ink);
-  font-size:clamp(30px,3.4vw,46px);
-  font-weight:500;
-  line-height:1.1;
-  letter-spacing:-1.5px;
-}
-
-.home-preview-link{
-  flex-shrink:0;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding-bottom:8px;
-  border-bottom:1px solid var(--beige-line);
-  color:var(--brown-dark);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  transition:gap .3s ease,color .3s ease;
-}
-
-.home-preview-link::after{
-  content:"→";
-  font-size:17px;
-  line-height:1;
-}
-
-.home-preview-link:hover{
-  gap:15px;
-  color:var(--black);
-}
-
-/* =========================================================
-   SERVICES — cartes beige, photo fondue (comme la page Services)
-========================================================= */
-
-.home-services-grid{
-  display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-}
-
-.home-service-card{
-  grid-column:span 4;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-width:0;
-  min-height:340px;
-  padding:30px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  background:var(--beige);
-  border:1px solid var(--beige-line);
-  border-radius:3px;
-  box-shadow:0 8px 24px rgba(33,31,32,.09);
-  transition:transform .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease;
-}
-
-.home-service-card:nth-child(4),
-.home-service-card:nth-child(5){
-  grid-column:span 6;
-  min-height:300px;
-}
-
-.home-service-card:hover{
-  transform:translateY(-5px);
-  background:#eee5db;
-  border-color:var(--brown);
-  box-shadow:0 14px 30px rgba(33,31,32,.13);
-}
-
-/* Pas de photo dans les cartes de services de l'accueil */
-.home-service-image{
-  display:none;
-}
-
-.home-service-number{
-  margin-bottom:18px;
-  color:var(--brown);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
-}
-
-.home-service-card h3{
-  margin-bottom:15px;
-  color:var(--black);
-  font-size:clamp(24px,2.3vw,32px);
-  font-weight:500;
-  line-height:1.2;
-  letter-spacing:-.5px;
-}
-
-.home-service-card p{
-  max-width:520px;
-  color:#625c57;
-  font-size:15px;
-  line-height:1.75;
-}
-
-/* =========================================================
-   SERVICES — LISTE ÉDITORIALE (version A)
-========================================================= */
-
-.hs-layout{
-  display:grid;
-  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:80px;
-  align-items:start;
-}
-
-.hs-side{
-  position:sticky;
-  top:120px;
-}
-
-.hs-title{
-  margin-bottom:18px;
-  color:var(--ink);
-  font-size:clamp(30px,3.2vw,44px);
-  font-weight:500;
-  line-height:1.1;
-  letter-spacing:-1.5px;
-}
-
-.hs-intro{
-  max-width:420px;
-  margin-bottom:26px;
-  color:var(--gray);
-  font-size:15px;
-  line-height:1.7;
-}
-
-.hs-preview{
-  margin-top:36px;
-  aspect-ratio:3/2;
-  overflow:hidden;
-  border-radius:3px;
-  background:var(--beige);
-}
-
-.hs-preview img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:opacity .25s ease;
-}
-
-.hs-preview img.is-fading{ opacity:0; }
-
-.hs-list{
-  border-bottom:1px solid var(--beige-line);
-}
-
-.hs-row{
-  display:grid;
-  grid-template-columns:56px minmax(0,1fr) 32px;
-  align-items:center;
-  gap:16px;
-  padding:30px 0;
-  border-top:1px solid var(--beige-line);
-  color:var(--ink);
-  text-decoration:none;
-}
-
-.hs-num{
-  color:var(--brown);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2px;
-  transition:transform .3s ease;
-}
-
-.hs-name{
-  font-size:clamp(22px,2.2vw,30px);
-  font-weight:500;
-  line-height:1.2;
-  letter-spacing:-.5px;
-  transition:color .3s ease,transform .3s ease;
-}
-
-.hs-arrow{
-  justify-self:end;
-  color:var(--brown);
-  font-size:20px;
-  line-height:1;
-  transition:transform .3s ease;
-}
-
-.hs-row:hover .hs-num,
-.hs-row:hover .hs-name,
-.hs-row.is-active .hs-num,
-.hs-row.is-active .hs-name{
-  transform:translateX(12px);
-}
-
-.hs-row:hover .hs-name,
-.hs-row.is-active .hs-name{
-  color:var(--brown-dark);
-}
-
-.hs-row:hover .hs-arrow{
-  transform:translateX(6px);
-}
-
-@media (max-width:1000px){
-  .hs-layout{
-    grid-template-columns:1fr;
-    gap:30px;
-  }
-  .hs-side{ position:static; }
-  .hs-preview{ display:none; }
-  .hs-row.is-active .hs-num,
-  .hs-row.is-active .hs-name{ transform:none; }
-  .hs-row.is-active .hs-name{ color:var(--ink); }
-}
-
-@media (max-width:650px){
-  .hs-title{ font-size:30px; letter-spacing:-1px; }
-  .hs-intro{ font-size:14px; margin-bottom:20px; }
-  .hs-row{
-    grid-template-columns:40px minmax(0,1fr) 24px;
-    gap:10px;
-    padding:18px 0;
-  }
-  .hs-name{ font-size:19px; letter-spacing:-.2px; }
-  .hs-arrow{ font-size:17px; }
-}
-
-/* =========================================================
-   RÉALISATIONS — photos pleine carte
-========================================================= */
-
-.home-references-grid{
-  display:grid;
-  grid-template-columns:repeat(12,minmax(0,1fr));
-  gap:22px;
-}
-
-.home-reference-card{
-  grid-column:span 4;
-  position:relative;
-  overflow:hidden;
-  min-width:0;
-  min-height:360px;
-  padding:30px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  background-color:#3a3330;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  border-radius:3px;
-}
-
-.home-reference-card:nth-child(4),
-.home-reference-card:nth-child(5){
-  grid-column:span 6;
-}
-
-.home-reference-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  background:linear-gradient(
-    to top,
-    rgba(20,18,17,.85) 0%,
-    rgba(20,18,17,.32) 55%,
-    rgba(20,18,17,.04) 100%
-  );
-}
-
-.home-reference-number{
-  position:absolute;
-  top:26px;
-  right:28px;
-  z-index:2;
-  color:#e2c4a7;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:2px;
-}
-
-.home-reference-card-content{
-  position:relative;
-  z-index:2;
-}
-
-.home-reference-card-content h3{
-  max-width:420px;
-  margin-bottom:12px;
-  color:#fff;
-  font-size:clamp(24px,2.5vw,34px);
-  font-weight:500;
-  line-height:1.15;
-  letter-spacing:-.5px;
-}
-
-.home-reference-card-content p{
-  max-width:480px;
-  color:rgba(255,255,255,.85);
-  font-size:14px;
-  line-height:1.7;
-}
-
-/* =========================================================
-   PROJETS EN COURS — image au-dessus, titre en dessous
-========================================================= */
-
-.home-current-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  align-items:stretch;
-}
-
-.home-current-card{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  overflow:hidden;
-  background:var(--beige);
-  border:1px solid var(--beige-line);
-  border-radius:3px;
-  transition:border-color .3s ease,box-shadow .3s ease;
-}
-
-.home-current-card:hover{
-  border-color:var(--brown);
-  box-shadow:0 14px 30px rgba(33,31,32,.13);
-}
-
-.home-current-card-image{
-  display:block;
-  width:100%;
-  aspect-ratio:16 / 10;
-  object-fit:cover;
-}
-
-.home-current-card-overlay{ display:none; }
-
-.home-current-card-content{
-  padding:24px 28px 28px;
-}
-
-.home-current-card-content h3{
-  color:var(--black);
-  font-size:clamp(22px,2.2vw,30px);
-  font-weight:500;
-  line-height:1.2;
-  letter-spacing:-.5px;
-}
-
-/* =========================================================
-   HERO — bouton secondaire
-========================================================= */
-
-.hero-content .hero-secondary{
-  background:transparent;
-  border-color:rgba(255,255,255,.55);
-  color:#fff;
-}
-
-.hero-content .hero-secondary:hover{
-  background:#fff;
-  border-color:#fff;
-  color:var(--black);
-}
-
-/* =========================================================
-   POURQUOI ROOFCON — bande sombre
-========================================================= */
-
-.trust-band{
-  padding:0 0 96px;
-  background:#fff;
-  color:var(--ink);
-}
-
-.trust-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:48px;
-}
-
-.trust-item{
-  padding-top:22px;
-  border-top:2px solid var(--brown);
-}
-
-.trust-num{
-  display:block;
-  margin-bottom:14px;
-  color:var(--brown);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:2px;
-}
-
-.trust-item h3{
-  margin-bottom:10px;
-  color:var(--ink);
-  font-size:21px;
-  font-weight:500;
-  line-height:1.3;
-  letter-spacing:-.3px;
-}
-
-.trust-item p{
-  color:var(--gray);
-  font-size:14px;
-  line-height:1.7;
-}
-
-.trust-item a{
-  color:var(--brown-dark);
-  border-bottom:1px solid var(--beige-line);
-}
-
-/* =========================================================
-   NOS PROJETS — réalisations + projets en cours
-========================================================= */
-
-.hp-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:26px;
-}
-
-.home-projects-grid{
-  display:grid;
-  grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));
-  gap:22px;
-}
-
-.hp-card{
-  min-width:0;
-  display:flex;
-  flex-direction:column;
-  background:#fff;
-  border:1px solid var(--beige-line);
-  border-radius:3px;
-  overflow:hidden;
-  color:var(--ink);
-  transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;
-}
-
-.hp-card:hover{
-  border-color:var(--brown);
-  box-shadow:0 14px 30px rgba(33,31,32,.12);
-  transform:translateY(-4px);
-}
-
-.hp-media{
-  position:relative;
-  aspect-ratio:4/3;
-  background:var(--beige);
-  overflow:hidden;
-}
-
-.hp-media img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-  transition:transform .6s ease;
-}
-
-.hp-card:hover .hp-media img{ transform:scale(1.04); }
-
-.hp-badge{
-  position:absolute;
-  top:16px;
-  left:16px;
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:7px 11px;
-  background:#fff;
-  color:var(--ink);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
-  border-radius:2px;
-}
-
-.hp-badge::before{
-  content:"";
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--brown);
-}
-
-.hp-badge.is-current::before{
-  background:#d9822b;
-  box-shadow:0 0 0 3px rgba(217,130,43,.22);
-}
-
-.hp-body{
-  padding:22px 24px 26px;
-}
-
-.hp-cat{
-  margin-bottom:8px;
-  color:var(--brown);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.6px;
-  text-transform:uppercase;
-}
-
-.hp-body h3{
-  margin-bottom:8px;
-  font-size:clamp(20px,1.8vw,25px);
-  font-weight:500;
-  line-height:1.25;
-  letter-spacing:-.4px;
-}
-
-.hp-place{
-  color:var(--gray);
-  font-size:13px;
-}
-
-@media (max-width:1000px){
-  .trust-grid{ grid-template-columns:1fr; gap:26px; }
-  .home-projects-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-
-@media (max-width:650px){
-  .trust-band{ padding:0 0 64px; }
-  .trust-grid{ gap:18px; }
-  .trust-item{ padding-top:16px; }
-  .trust-num{ margin-bottom:8px; }
-  .trust-item h3{ font-size:18px; margin-bottom:6px; }
-  .trust-item p{ font-size:13px; line-height:1.6; }
-  .hp-links{ gap:16px; flex-direction:column; align-items:flex-start; }
-
-  .home-projects-grid{
-    display:flex;
-    gap:12px;
-    margin:0 -4vw;
-    padding:0 4vw 6px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scroll-padding:0 4vw;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-  }
-  .home-projects-grid::-webkit-scrollbar{ display:none; }
-  .hp-card{ flex:0 0 82%; scroll-snap-align:start; }
-  .hp-card:only-child{ flex-basis:100%; }
-  .hp-card:hover{ transform:none; }
-}
-
-/* =========================================================
-   CARTE DES CHANTIERS
-========================================================= */
-
-.home-map-heading{
-  margin-bottom:28px;
-}
-
-.home-map-heading p{
-  max-width:760px;
-  color:var(--gray);
-  font-size:17px;
-  line-height:1.75;
-}
-
-.chantier-map{
-  width:100%;
-  height:clamp(400px,58vh,580px);
-  border:1px solid var(--line);
-  border-radius:3px;
-  overflow:hidden;
-}
-
-.leaflet-popup-content-wrapper,
-.leaflet-popup-content,
-.map-popup-current,
-.map-popup-current button{
-  pointer-events:auto !important;
-}
-
-.map-popup-current button{ cursor:pointer !important; }
-
-.map-popup-label{
-  margin-top:4px;
-  color:var(--brown);
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:1.5px;
-}
-
-.current-project-map-marker{
-  background:transparent;
-  border:none;
-}
-
-.current-project-map-marker div{
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  background:#c46a2b;
-  border:4px solid #fff;
-  box-shadow:0 2px 8px rgba(0,0,0,.45);
-}
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.home-contact-preview{
-  padding:80px 0 100px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:40px;
-}
-
-.home-contact-preview h2{
-  max-width:750px;
-  color:var(--ink);
-  font-size:clamp(36px,4.6vw,60px);
-  font-weight:500;
-  line-height:1.05;
-  letter-spacing:-2px;
-}
-
-.home-contact-preview .btn{
-  flex-shrink:0;
-  padding:16px 28px;
-}
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer{
-  background:var(--black);
-  color:#aaa29c;
-  padding:25px 0 14px;
-  font-size:12px;
-  line-height:1.65;
-}
-
-.footer-grid{
-  display:grid;
-  grid-template-columns:1.15fr 1fr 1.25fr .7fr;
-  align-items:start;
-  gap:28px;
-}
-
-.footer-logo{
-  display:block;
-  width:125px;
-  max-width:100%;
-  height:auto;
-  background:#fff;
-  padding:5px;
-  margin-bottom:12px;
-}
-
-#footer-description{
-  max-width:240px;
-  color:#aaa29c;
-  font-size:11px;
-  line-height:1.7;
-}
-
-.footer-title{
-  margin:4px 0 9px;
-  color:var(--brown2);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-}
-
-.footer-item{
-  margin-bottom:5px;
-  color:#aaa29c;
-  overflow-wrap:anywhere;
-}
-
-.footer-item a,
-#footer-address a{
-  color:inherit;
-  transition:color .2s ease;
-}
-
-.footer-item a:hover,
-#footer-address a:hover{ color:var(--brown2); }
-
-.footer-social{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:5px;
-}
-
-.footer-social a{
-  display:inline-flex;
-  align-items:center;
-  color:#aaa29c;
-  transition:color .2s ease;
-}
-
-.footer-social a svg{ display:none; }
-.footer-social a:hover{ color:var(--brown2); }
-
-.footer-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:22px;
-  padding-top:12px;
-  border-top:1px solid #403a37;
-  color:#827a75;
-  font-size:10px;
-}
-
-.footer-legal{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
-.footer-legal a{
-  color:#827a75;
-  transition:color .2s ease;
-}
-
-.footer-legal a:hover{ color:var(--brown2); }
-
-/* =========================================================
-   TABLETTES
-========================================================= */
-
-@media (max-width:1100px){
-  .nav{ gap:22px; }
-  .menu{ gap:18px; font-size:12px; }
-  .nav-logo img{ width:165px; }
-}
-
-@media (max-width:1000px){
-  .home-services-grid,
-  .home-references-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px;
-  }
-
-  .home-service-card,
-  .home-service-card:nth-child(4),
-  .home-service-card:nth-child(5),
-  .home-reference-card,
-  .home-reference-card:nth-child(4),
-  .home-reference-card:nth-child(5){
-    grid-column:span 1;
-  }
-
-  .home-service-card:nth-child(5),
-  .home-reference-card:nth-child(5){
-    grid-column:1 / -1;
-  }
-
-  .home-preview-head{
-    flex-direction:column;
-    align-items:flex-start;
-    gap:22px;
-  }
-
-  .footer-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:24px;
-  }
-
-  .footer-bottom{
-    align-items:flex-start;
-    flex-direction:column;
-  }
-}
-
-@media (max-width:900px){
-  .home-current-grid{ grid-template-columns:1fr; }
-}
-
-/* =========================================================
-   MOBILES
-========================================================= */
-
-@media (max-width:750px){
-  .top{ display:none; }
-
-  .nav{
-    min-height:74px;
-    position:relative;
-    gap:0;
-  }
-
-  .nav-logo img{ width:145px; }
-
-  .lang{
-    margin-left:auto;
-    margin-right:10px;
-  }
-
-  .lang a{
-    min-width:30px;
-    height:28px;
-    padding:0 6px;
-    font-size:10px;
-  }
-
-  .mobile-menu-button{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:42px;
-    height:42px;
-    border:1px solid var(--line);
-    background:#fff;
-    color:var(--black);
-    cursor:pointer;
-    font-size:25px;
-    line-height:1;
-  }
-
-  .menu{
-    display:none;
-    position:absolute;
-    top:74px;
-    left:0;
-    right:0;
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    margin:0;
-    background:#fff;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-    box-shadow:0 12px 30px rgba(0,0,0,.08);
-  }
-
-  .menu.mobile-open{ display:flex; }
-
-  .menu a{
-    width:100%;
-    padding:15px 24px;
-    border-bottom:1px solid #eee;
-    font-size:14px;
-  }
-
-  .menu a::after{ display:none; }
-  .menu a:last-child{ border-bottom:none; }
-
-  .menu .cta{
-    margin:10px 16px;
-    width:auto;
-    text-align:center;
-  }
-}
-
-@media (max-width:650px){
-  .hero-content{
-    min-height:520px;
-    padding:80px 4% 55px;
-  }
-
-  .hero-content h1{
-    font-size:clamp(36px,10vw,48px);
-    letter-spacing:-1.5px;
-  }
-
-  .hero-content p{
-    font-size:15px;
-    line-height:1.7;
-  }
-
-  .band{ padding:64px 0; }
-
-  .home-preview-head{ margin-bottom:32px; }
-
-  .home-preview-head h2{ font-size:30px; letter-spacing:-1px; }
-
-  .home-services-grid,
-  .home-references-grid{
-    grid-template-columns:1fr;
-    gap:14px;
-  }
-
-  .home-service-card,
-  .home-service-card:nth-child(4),
-  .home-service-card:nth-child(5){
-    grid-column:1;
-    min-height:260px;
-    padding:24px;
-  }
-
-  .home-reference-card,
-  .home-reference-card:nth-child(4),
-  .home-reference-card:nth-child(5){
-    grid-column:1;
-    min-height:280px;
-    padding:24px;
-  }
-
-  .home-current-card-content{ padding:20px 22px 24px; }
-
-  .chantier-map{ height:380px; }
-
-  .home-contact-preview{
-    padding:56px 0 70px;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:26px;
-  }
-
-  .home-contact-preview h2{ font-size:38px; letter-spacing:-1.2px; }
-
-  .footer-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:22px 16px;
-  }
-
-  .footer-logo{ width:110px; }
-  .footer-legal{ line-height:1.9; }
-}
-
-@media (prefers-reduced-motion:reduce){
-  *,
-  *::before,
-  *::after{
-    scroll-behavior:auto !important;
-    transition-duration:.01ms !important;
-  }
-}
-
-/* =========================================================
-   MOBILE — CARTES QUI DÉFILENT SUR LE CÔTÉ
-   (n'agit que sur les écrans de moins de 650 px)
-========================================================= */
-
-.swipe-hint{ display:none; }
-
-@media (max-width:650px){
-
-  .home-services-grid,
-  .home-references-grid,
-  .home-current-grid{
-    display:flex;
-    gap:12px;
-    margin:0 -4vw;
-    padding:0 4vw 6px;
-    overflow-x:auto;
-    scroll-snap-type:x mandatory;
-    scroll-padding:0 4vw;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-  }
-
-  .home-services-grid::-webkit-scrollbar,
-  .home-references-grid::-webkit-scrollbar,
-  .home-current-grid::-webkit-scrollbar{ display:none; }
-
-  .home-service-card,
-  .home-service-card:nth-child(4),
-  .home-service-card:nth-child(5){
-    flex:0 0 80%;
-    min-height:0;
-    scroll-snap-align:start;
-    box-shadow:none;
-  }
-
-  .home-service-card:hover{ transform:none; }
-
-  .home-reference-card,
-  .home-reference-card:nth-child(4),
-  .home-reference-card:nth-child(5){
-    flex:0 0 80%;
-    min-height:300px;
-    scroll-snap-align:start;
-  }
-
-  .home-current-card{
-    flex:0 0 85%;
-    scroll-snap-align:start;
-  }
-
-  .swipe-hint{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    margin-top:14px;
-    color:var(--gray);
-    font-size:12px;
-  }
-
-  .swipe-hint::after{
-    content:"→";
-    color:var(--brown);
-  }
-}
-
-    /* =========================
-       PIED DE PAGE ROOFCON — IDENTIQUE SUR TOUTES LES PAGES
-    ========================= */
-
-    footer.site-footer {
-      background: #211f20;
-      color: #aaa29c;
-      padding: 22px 0 12px;
-      font-size: 12px;
-      line-height: 1.6;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HALLCON | Hallenbau – projektieren, planen, bauen</title>
+  <meta name="description" content="HALLCON plant und baut Hallen nach Maß für Gewerbe, Industrie und Landwirtschaft – vom ersten Entwurf bis zur fertigen Halle.">
+  <link rel="alternate" hreflang="de" href="https://hall-con.com/">
+  <link rel="alternate" hreflang="fr" href="https://hall-con.com/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://hall-con.com/">
+  <meta property="og:title" content="HALLCON | Hallenbau – projektieren, planen, bauen">
+  <meta property="og:description" content="HALLCON plant und baut Hallen nach Maß für Gewerbe, Industrie und Landwirtschaft – vom ersten Entwurf bis zur fertigen Halle.">
+  <meta property="og:image" content="https://hall-con.com/assets/hero/hallcon-hero.jpg">
+  <link rel="preload" as="image" href="/assets/hero/hallcon-hero.jpg">
+
+  <style>
+    :root {
+      --green: #279a2f;
+      --green-dark: #1f7d26;
+      --grey: #4c4c4c;
+      --ink: #161816;
+      --text: #555a55;
+      --light: #f3f5f2;
+      --line: #e2e6e1;
+      --wrap: min(1240px, 90%);
     }
 
-    .site-footer a {
-      color: inherit;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .site-footer a:hover {
-      color: #c3a080;
-    }
-
-    .sf-main {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-    }
-
-    .sf-brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex: 0 0 auto;
-    }
-
-    .sf-logo {
-      display: block;
-      width: 96px;
-      height: auto;
-      padding: 4px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--ink);
       background: #fff;
+      -webkit-font-smoothing: antialiased;
     }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: var(--wrap); margin: 0 auto; }
 
-    .sf-tagline {
-      max-width: 190px;
-      font-size: 11px;
-      line-height: 1.5;
+    /* =========================================================
+       EN-TÊTE — transparent sur la vidéo, blanc au défilement
+    ========================================================= */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      padding: 18px 0;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
     }
-
-    .sf-info {
+    .site-header .wrap {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px 34px;
-      margin-left: auto;
+      align-items: center;
+      gap: 28px;
+      padding: 12px 18px 12px 22px;
+      border-radius: 10px;
+      background: rgba(22, 24, 22, .38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: background .35s ease;
     }
+    .site-header.is-solid { padding: 0; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+    .site-header.is-solid .wrap { background: transparent; backdrop-filter: none; border-radius: 0; }
 
-    .sf-block span,
-    .sf-block a {
-      display: block;
+    .logo { flex-shrink: 0; position: relative; width: 124px; height: 50px; }
+    .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s ease; }
+    .logo .logo-dark { opacity: 0; }
+    .is-solid .logo .logo-light { opacity: 0; }
+    .is-solid .logo .logo-dark { opacity: 1; }
+
+    .main-nav { margin-left: auto; }
+    .main-nav ul { display: flex; gap: 30px; list-style: none; }
+    .main-nav a { color: #fff; font-size: 15px; font-weight: 600; transition: color .25s ease; }
+    .main-nav a:hover { color: #7fd786; }
+    .is-solid .main-nav a { color: var(--ink); }
+    .is-solid .main-nav a:hover { color: var(--green); }
+
+    .lang { display: flex; gap: 4px; }
+    .lang a, .lang span {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 30px; border-radius: 6px;
+      font-size: 12px; font-weight: 700; color: #fff;
+      border: 1px solid rgba(255,255,255,.35);
     }
+    .lang span { background: var(--green); border-color: var(--green); }
+    .is-solid .lang a { color: var(--ink); border-color: var(--line); }
 
-    .sf-name {
+    .header-cta {
+      display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 6px;
+      background: #fff; color: var(--ink); font-size: 14px; font-weight: 700;
+      transition: background .25s ease, color .25s ease;
+    }
+    .header-cta:hover { background: var(--green); color: #fff; }
+    .is-solid .header-cta { background: var(--green); color: #fff; }
+    .is-solid .header-cta:hover { background: var(--green-dark); }
+
+    .burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 6px; background: rgba(255,255,255,.14); cursor: pointer; }
+    .burger span, .burger span::before, .burger span::after { display: block; width: 20px; height: 2px; margin: 0 auto; background: #fff; position: relative; transition: transform .3s ease, background .3s ease; }
+    .burger span::before, .burger span::after { content: ""; position: absolute; left: 0; }
+    .burger span::before { top: -6px; }
+    .burger span::after { top: 6px; }
+    .is-solid .burger { background: var(--light); }
+    .is-solid .burger span, .is-solid .burger span::before, .is-solid .burger span::after { background: var(--ink); }
+
+    /* =========================================================
+       VIDÉO PLEIN ÉCRAN
+    ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
       color: #fff;
-      font-weight: 700;
+      overflow: hidden;
+      background: #1b1d1b url("/assets/hero/hallcon-hero.jpg") center / cover no-repeat;
+    }
+    .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10,12,10,.55) 0%, rgba(10,12,10,.15) 55%, rgba(10,12,10,.35) 100%),
+        linear-gradient(180deg, rgba(10,12,10,.5) 0%, rgba(10,12,10,.2) 30%, rgba(10,12,10,.35) 55%, rgba(10,12,10,.85) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 60px; align-items: end;
+      padding: 0 0 90px;
+    }
+    .hero-kicker {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 22px;
+      color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase;
+      text-shadow: 0 1px 12px rgba(0,0,0,.5);
+    }
+    .hero-kicker::before { content: ""; width: 54px; height: 2px; background: #5fd068; }
+    .hero h1 {
+      font-size: clamp(44px, 6.4vw, 92px); font-weight: 800; line-height: .98; letter-spacing: -.045em;
+    }
+    .hero h1 span { color: #8fe596; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 17px 26px; border-radius: 6px;
+      font-size: 15px; font-weight: 700;
+      transition: background .25s ease, color .25s ease, border-color .25s ease, gap .25s ease, transform .25s ease;
+    }
+    .btn::after { content: "→"; font-size: 17px; }
+    .btn:hover { gap: 14px; }
+    .btn-green { background: var(--green); color: #fff; border: 1px solid var(--green); }
+    .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); }
+    .btn-white { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.75); backdrop-filter: blur(6px); }
+    .btn-white:hover { background: #fff; color: var(--ink); }
+
+    .hero-side p { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.6; color: #fff; text-shadow: 0 1px 14px rgba(0,0,0,.55); }
+    .hero h1, .hero-checks li { text-shadow: 0 2px 20px rgba(0,0,0,.35); }
+    .hero-checks { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 26px; }
+    .hero-checks li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+    .hero-checks li::before {
+      content: "✓"; display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--green);
+      font-size: 13px; font-weight: 800;
     }
 
-    .sf-social {
-      display: flex;
-      gap: 10px;
-      flex: 0 0 auto;
+    .scroll-cue {
+      position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+    }
+    .scroll-cue::after { content: ""; width: 1px; height: 34px; background: linear-gradient(#fff, transparent); animation: cue 1.8s ease-in-out infinite; }
+    @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+    .video-toggle {
+      position: absolute; z-index: 3; right: 5%; bottom: 26px;
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5);
+      background: rgba(0,0,0,.25); color: #fff; font-size: 13px; cursor: pointer;
     }
 
-    .sf-social a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border: 1px solid #403a37;
-      border-radius: 50%;
-    }
+    /* Apparition au défilement */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.is-in { opacity: 1; transform: none; }
+    .hero .reveal { transition-duration: 1s; }
+    .hero .reveal:nth-child(2) { transition-delay: .15s; }
 
-    .sf-social a:hover {
-      border-color: #c3a080;
+    /* =========================================================
+       PROJEKTIEREN · PLANEN · BAUEN
+    ========================================================= */
+    .steps { padding: 120px 0; }
+    .section-kicker {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 18px;
+      color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
     }
+    .section-kicker::before { content: ""; width: 44px; height: 2px; background: currentColor; }
+    .section-title { font-size: clamp(36px, 4.4vw, 62px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; margin-bottom: 60px; }
+    .steps-list { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .step { position: relative; padding: 34px 32px 38px; background: var(--light); border-radius: 10px; overflow: hidden; }
+    .step::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--green); transform: scaleX(.18); transform-origin: left; transition: transform .5s ease; }
+    .step:hover::before { transform: scaleX(1); }
+    .step-num { display: block; margin-bottom: 40px; color: var(--green); font-size: 54px; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+    .step h3 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 12px; }
+    .step p { color: var(--text); font-size: 16px; line-height: 1.7; }
+    .steps-list .step:nth-child(2) { transition-delay: .1s; }
+    .steps-list .step:nth-child(3) { transition-delay: .2s; }
 
-    .sf-social svg {
-      width: 15px;
-      height: 15px;
+    /* =========================================================
+       APPEL FINAL
+    ========================================================= */
+    .cta {
+      position: relative; padding: 110px 0; color: #fff; overflow: hidden;
+      background: #1b1d1b url("/assets/hero/hallcon-hero.jpg") center / cover no-repeat;
     }
+    .cta::before { content: ""; position: absolute; inset: 0; background: rgba(14,16,14,.82); }
+    .cta .wrap { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap; }
+    .cta .section-kicker { color: #8fe596; }
+    .cta h2 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; margin-bottom: 14px; }
+    .cta p { color: rgba(255,255,255,.8); font-size: 18px; line-height: 1.6; }
 
-    .sf-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 6px 16px;
-      margin-top: 16px;
-      padding-top: 10px;
-      border-top: 1px solid #403a37;
-      color: #827a75;
-      font-size: 10px;
+    /* =========================================================
+       PIED DE PAGE
+    ========================================================= */
+    .site-footer { padding: 40px 0; background: #111311; color: rgba(255,255,255,.6); font-size: 13px; }
+    .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-footer img { width: 110px; height: auto; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a:hover { color: #fff; }
+
+    /* =========================================================
+       TABLETTE ET MOBILE
+    ========================================================= */
+    @media (max-width: 1100px) {
+      .main-nav ul { gap: 20px; }
+      .main-nav a { font-size: 14px; }
     }
-
-    .sf-legal {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 14px;
-    }
-
-    .sf-legal a {
-      color: #827a75;
-    }
-
-    @media (max-width: 900px) {
-      .sf-main {
-        flex-wrap: wrap;
-        gap: 18px 24px;
+    @media (max-width: 980px) {
+      .burger { display: block; }
+      .main-nav, .header-cta { display: none; }
+      .lang { margin-left: 0; }
+      .site-header.menu-open { background: #fff; padding: 0; }
+      .site-header.menu-open .wrap { background: transparent; backdrop-filter: none; border-radius: 0; }
+      .menu-open .logo .logo-light { opacity: 0; }
+      .menu-open .logo .logo-dark { opacity: 1; }
+      .menu-open .lang a { color: var(--ink); border-color: var(--line); }
+      .menu-open .burger { background: var(--light); }
+      .menu-open .burger span { background: transparent; }
+      .menu-open .burger span::before { background: var(--ink); transform: translateY(6px) rotate(45deg); }
+      .menu-open .burger span::after { background: var(--ink); transform: translateY(-6px) rotate(-45deg); }
+      .menu-open .main-nav {
+        display: block; position: absolute; left: 0; right: 0; top: 100%;
+        background: #fff; padding: 10px 5% 26px; box-shadow: 0 16px 30px rgba(0,0,0,.12);
       }
+      .menu-open .main-nav ul { flex-direction: column; gap: 0; }
+      .menu-open .main-nav a { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 17px; }
+      .menu-open .main-nav .mobile-cta { display: flex; justify-content: center; margin-top: 20px; padding: 16px; border: 0; border-radius: 6px; background: var(--green); color: #fff; }
+      .hero-inner { grid-template-columns: 1fr; gap: 26px; padding-bottom: 96px; }
+      .steps-list { grid-template-columns: 1fr; }
+    }
+    .main-nav .mobile-cta-item { display: none; }
+    @media (max-width: 980px) { .menu-open .main-nav .mobile-cta-item { display: block; } }
 
-      .sf-info {
-        order: 3;
-        width: 100%;
-        margin-left: 0;
-      }
-
-      .sf-social {
-        margin-left: auto;
-      }
+    @media (max-width: 640px) {
+      .site-header { padding: 10px 0; }
+      .site-header .wrap { width: 94%; padding: 8px 10px 8px 14px; gap: 12px; }
+      .logo { width: 104px; height: 42px; }
+      .hero h1 { font-size: 44px; }
+      .hero-kicker { font-size: 11px; letter-spacing: .24em; margin-bottom: 16px; }
+      .hero-kicker::before { width: 34px; }
+      .hero-side p { font-size: 16px; }
+      .hero-checks { gap: 10px 18px; margin-top: 18px; }
+      .hero-checks li { font-size: 14px; }
+      .hero-buttons { margin-top: 26px; flex-direction: column; align-items: stretch; }
+      .btn { justify-content: center; }
+      .scroll-cue { display: none; }
+      .video-toggle { bottom: 16px; }
+      .steps { padding: 72px 0; }
+      .section-title { margin-bottom: 36px; }
+      .step { padding: 26px 24px 30px; }
+      .step-num { font-size: 42px; margin-bottom: 24px; }
+      .cta { padding: 72px 0; }
+      .cta .wrap { flex-direction: column; align-items: stretch; }
     }
 
-    @media (max-width: 600px) {
-      footer.site-footer {
-        padding: 20px 0 12px;
-      }
-
-      .sf-tagline {
-        display: none;
-      }
-
-      .sf-logo {
-        width: 86px;
-      }
-
-      .sf-info {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px 16px;
-        font-size: 11.5px;
-      }
-
-      .sf-bottom {
-        flex-direction: column;
-        margin-top: 14px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .scroll-cue::after { animation: none; }
     }
 
-    /* Accueil et projets en cours : le pied de page suit la langue affichée */
-    html[lang="de"] .site-footer .sf-lang-fr,
-    html:not([lang="de"]) .site-footer .sf-lang-de {
-      display: none !important;
-    }
-
-    /* =========================
-       CONTACT INTÉGRÉ EN HAUT DE L'EN-TÊTE (remplace la bande noire)
-    ========================= */
-
-    .top {
-      display: none !important;
-    }
-
-    .hc-strip {
-      background: #fff;
-      border-bottom: 1px solid #e5dfda;
-    }
-
-    .hc-strip-inner {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 22px;
-      width: min(1180px, 92%);
-      min-height: 34px;
-      margin: 0 auto;
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      line-height: 1;
-    }
-
-    .hc-strip a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: #706b67;
-      text-decoration: none;
-      transition: color .2s ease;
-    }
-
-    .hc-strip a:hover {
-      color: #a27b5b;
-    }
-
-    .hc-strip svg {
-      display: block;
-      width: 13px;
-      height: 13px;
-    }
-
-    .hc-sep {
-      width: 1px;
-      height: 14px;
-      background: #e5dfda;
-    }
-
-    @media (max-width: 750px) {
-      .hc-strip {
-        display: none;
-      }
-    }
-
-/* =========================================================
-   RETOUCHES — titres en gras, carte, bas de page
-========================================================= */
-.hero-content h1,
-.hs-title,
-.home-preview-head h2,
-.home-contact-preview h2,
-.home-map-heading h2{ font-weight:700 !important; letter-spacing:-.035em !important; }
-.trust-item h3,
-.hp-body h3{ font-weight:700 !important; }
-.hero-content h1 span{ font-weight:500 !important; letter-spacing:-.02em !important; }
-.hs-name{ font-weight:600; }
-
-.home-map-heading{ display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap; }
-.home-map-heading h2{ margin:0 0 12px; color:var(--ink); font-size:clamp(30px,3.2vw,44px); line-height:1.1; }
-.home-map-heading p{ margin:0; }
-.map-legend{ display:flex; gap:22px; padding-bottom:4px; color:var(--gray); font-size:13px; }
-.map-legend span{ display:inline-flex; align-items:center; gap:8px; }
-.map-legend i{ display:inline-block; width:14px; height:14px; border-radius:50%; border:3px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); }
-.map-legend .lg-done{ background:var(--brown); }
-.map-legend .lg-current{ background:#c46a2b; }
-.done-project-map-marker{ background:transparent; border:none; }
-.done-project-map-marker div{ width:22px; height:22px; border-radius:50%; background:#a27b5b; border:4px solid #fff; box-shadow:0 2px 8px rgba(0,0,0,.45); }
-.map-legend .lg-current{ background:#d9822b; }
-.current-project-map-marker div{ background:#d9822b !important; }
-
-.home-contact-actions{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; flex-shrink:0; }
-.home-contact-phone{ color:var(--gray); font-size:14px; }
-.home-contact-phone:hover{ color:var(--ink); }
-
-@media (max-width:650px){
-  .home-map-heading h2{ font-size:28px; }
-  .map-legend{ padding-bottom:0; }
-}
-</style>
+    /* =========================================================
+       PAGE VIDÉOS
+    ========================================================= */
+    .page-head { padding: 170px 0 60px; background: var(--light); }
+    .page-head h1 { font-size: clamp(40px, 5.4vw, 76px); font-weight: 800; line-height: 1; letter-spacing: -.045em; margin-bottom: 18px; }
+    .page-head p { max-width: 680px; color: var(--text); font-size: 19px; line-height: 1.6; }
+    .videos { padding: 70px 0 110px; }
+    .video-card { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 50px; align-items: center; }
+    .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #111; box-shadow: 0 24px 50px rgba(0,0,0,.18); }
+    .video-frame video { width: 100%; height: 100%; object-fit: cover; }
+    .video-card h2 { font-size: clamp(26px, 2.6vw, 36px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin-bottom: 14px; }
+    .video-card p { color: var(--text); font-size: 16px; line-height: 1.7; margin-bottom: 26px; }
+    @media (max-width: 980px) { .video-card { grid-template-columns: 1fr; gap: 26px; } }
+    @media (max-width: 640px) { .page-head { padding: 120px 0 40px; } .page-head p { font-size: 16px; } .videos { padding: 40px 0 70px; } }
+  </style>
 </head>
 
 <body>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-<!-- BARRE SUPÉRIEURE -->
-<div class="top">
-  <div class="container top-inner">
-
-    <div class="top-contact">
-      <span id="top-phone"></span>
-      <span id="top-email"></span>
-    </div>
-
-    <a id="top-facebook" class="top-social"
-       href="https://www.facebook.com/profile.php?id=61594591794889"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Facebook ROOFCON" title="Facebook">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
-        <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.5v2.1H7v3.2h2.9V21z"/>
-      </svg>
-    </a>
-
-    <a id="top-instagram" class="top-social"
-       href="https://www.instagram.com/roofcon.lu/"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Instagram ROOFCON" title="Instagram">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5"/>
-        <circle cx="12" cy="12" r="4"/>
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-      </svg>
-    </a>
-
-  </div>
-</div>
-
-<!-- CONTACT (en haut de l'en-tête) -->
-<div class="hc-strip">
-  <div class="hc-strip-inner">
-    <a href="tel:+352621765489"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+352 621 765 489</a>
-    <a href="mailto:info@roof-con.lu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>info@roof-con.lu</a>
-    <span class="hc-sep" aria-hidden="true"></span>
-    <a href="https://www.facebook.com/profile.php?id=61594591794889" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg></a>
-    <a href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-  </div>
-</div>
-
-<!-- HEADER -->
-<header>
-  <div class="container nav">
-
-    <a href="/" class="nav-logo" id="logo-home" aria-label="ROOFCON — Accueil">
-      <img src="/ROOFCON.png" alt="ROOFCON">
-    </a>
-
-    <nav class="menu" id="main-menu" aria-label="Navigation principale">
-      <a href="/" id="nav-home" aria-current="page">Accueil</a>
-      <a href="/services/" id="nav-about">Nos services</a>
-      <a href="/projets-en-cours/" id="nav-current-projects">Projets en cours</a>
-      <a href="/realisations/" id="nav-references">Réalisations</a>
-      <a href="/emploi/" id="nav-jobs">Offres d'emploi</a>
-      <a href="/contact/" id="nav-contact" class="cta">Contact</a>
-    </nav>
-
-    <div class="lang" aria-label="Choisir la langue">
-      <a id="lang-fr" class="active" href="/">FR</a>
-      <a id="lang-de" href="/">DE</a>
-    </div>
-
-    <button
-      type="button"
-      class="mobile-menu-button"
-      id="mobile-menu-button"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false">☰</button>
-
-  </div>
-</header>
-
-<!-- ACCUEIL -->
-<main>
-<section class="hero" id="accueil">
-
-  <!-- HERO -->
-  <div class="hero-content">
-
-    <div class="kicker" id="hero-kicker"></div>
-
-    <h1 id="hero-title"></h1>
-
-    <p id="hero-text">
-      <span id="hero-text-line1"></span>
-      <span id="hero-text-line2"></span>
-    </p>
-
-    <div class="buttons">
-      <a class="btn primary" href="/contact/" id="hero-quote"></a>
-      <a class="btn hero-secondary" href="/qui-sommes-nous/" id="hero-about"></a>
-    </div>
-
-  </div>
-
-  <!-- SERVICES -->
-  <div class="band band-services">
-    <div class="wide home-services-preview">
-
-      <div class="hs-layout">
-
-        <div class="hs-side">
-          <div class="kicker"><span id="home-services-kicker"></span></div>
-          <h2 class="hs-title" id="home-services-title"></h2>
-          <p class="hs-intro" id="home-services-intro"></p>
-          <a href="/services/" class="home-preview-link" id="home-services-link"></a>
-          <div class="hs-preview"><img id="home-services-preview" src="" alt="" loading="lazy"></div>
-        </div>
-
-        <div class="hs-list" id="home-services-grid"></div>
-
-      </div>
-
-    </div>
-  </div>
-
-  <!-- POURQUOI ROOFCON -->
-  <div class="trust-band">
-    <div class="wide trust-grid" id="trust-grid"></div>
-  </div>
-
-  <!-- NOS PROJETS (réalisations + projets en cours) -->
-  <div class="band band-cream" id="home-projects-section">
-    <div class="wide">
-
-      <div class="home-preview-head">
-        <div>
-          <div class="kicker"><span id="home-projects-kicker"></span></div>
-          <h2 id="home-projects-title"></h2>
-        </div>
-        <div class="hp-links">
-          <a href="/realisations/" class="home-preview-link" id="home-projects-link-done"></a>
-          <a href="/projets-en-cours/" class="home-preview-link" id="home-projects-link-current"></a>
-        </div>
-      </div>
-
-      <div class="home-projects-grid" id="home-projects-grid"></div>
-
-    </div>
-  </div>
-
-  <!-- CARTE DES CHANTIERS -->
-  <div class="band band-cream">
-    <div class="wide home-map-section">
-
-      <div class="home-map-heading">
-        <div>
-          <div class="kicker" id="map-title"></div>
-          <h2 id="map-h2"></h2>
-          <p id="map-subtitle"></p>
-        </div>
-        <div class="map-legend" id="map-legend"></div>
-      </div>
-
-      <div id="chantier-map" class="chantier-map"></div>
-
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="wide home-contact-preview">
-
-    <div>
-      <div class="kicker" id="home-contact-kicker"></div>
-      <h2 id="home-contact-title"></h2>
-    </div>
-
-    <div class="home-contact-actions">
-      <a href="/contact/" class="btn primary" id="home-contact-link"></a>
-      <a href="tel:+352621765489" class="home-contact-phone" id="home-contact-phone"></a>
-    </div>
-
-  </div>
-
-</section>
-</main>
-
-<!-- FOOTER -->
-<footer class="site-footer">
-  <div class="container sf-lang-fr">
-    <div class="sf-main">
-
-      <div class="sf-brand">
-        <a href="/" aria-label="ROOFCON — Accueil">
-          <img class="sf-logo" src="/ROOFCON.png" alt="ROOFCON">
-        </a>
-        <div class="sf-tagline">Façades ventilées · Toitures plates · Charpentes · Couvertures · Maisons · Annexes</div>
-      </div>
-
-      <div class="sf-info">
-        <div class="sf-block">
-          <span class="sf-name">Joël Brück</span>
-          <a href="tel:+352621765489">+352 621 765 489</a>
-          <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
-        </div>
-        <div class="sf-block">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%205%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 5<br>9952 Drinklange, Luxembourg</a>
-          <span>Lundi – vendredi<br>08h00 – 17h00</span>
-        </div>
-      </div>
-
-      <div class="sf-social">
-        <a href="https://www.facebook.com/profile.php?id=61594591794889" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg></a>
-        <a href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      </div>
-
-    </div>
-
-    <div class="sf-bottom">
-      <span>© 2026 ROOFCON — Tous droits réservés.</span>
-      <div class="sf-legal" aria-label="Informations légales">
-          <a href="/mentions-legales.html">Mentions légales</a>
-          <a href="/politique-confidentialite.html">Politique de confidentialité</a>
-          <a href="/politique-cookies.html">Politique des cookies</a>
-      </div>
-    </div>
-  </div>
-  <div class="container sf-lang-de">
-    <div class="sf-main">
-
-      <div class="sf-brand">
-        <a href="/?lang=de" aria-label="ROOFCON — Startseite">
-          <img class="sf-logo" src="/ROOFCON.png" alt="ROOFCON">
-        </a>
-        <div class="sf-tagline">Hinterlüftete Fassaden · Flachdächer · Holzkonstruktionen · Dachdeckungen · Häuser · Anbauten</div>
-      </div>
-
-      <div class="sf-info">
-        <div class="sf-block">
-          <span class="sf-name">Joël Brück</span>
-          <a href="tel:+352621765489">+352 621 765 489</a>
-          <a href="mailto:info@roof-con.lu">info@roof-con.lu</a>
-        </div>
-        <div class="sf-block">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=Z.A.E.R.%20Op%20Stackem%205%2C%209952%20Drinklange" target="_blank" rel="noopener">Z.A.E.R. Op Stackem 5<br>9952 Drinklange, Luxemburg</a>
-          <span>Montag – Freitag<br>08:00 – 17:00</span>
-        </div>
-      </div>
-
-      <div class="sf-social">
-        <a href="https://www.facebook.com/profile.php?id=61594591794889" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7z"/></svg></a>
-        <a href="https://www.instagram.com/roofcon.lu/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-      </div>
-
-    </div>
-
-    <div class="sf-bottom">
-      <span>© 2026 ROOFCON — Alle Rechte vorbehalten.</span>
-      <div class="sf-legal" aria-label="Rechtliche Hinweise">
-          <a href="/mentions-legales.html?lang=de">Impressum</a>
-          <a href="/politique-confidentialite.html?lang=de">Datenschutzerklärung</a>
-          <a href="/politique-cookies.html?lang=de">Cookie-Richtlinie</a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<!-- Anciens identifiants du pied de page, encore utilisés par le script de la page (invisibles) -->
-<div hidden aria-hidden="true"><span id="footer-description"></span><span id="footer-contact-title"></span><span id="footer-phone"></span><span id="footer-email"></span><span id="footer-address-title"></span><span id="footer-address"></span><span id="footer-hours"></span><span id="footer-social-title"></span><span id="footer-facebook"></span><span id="footer-instagram"></span><span id="footer-copyright"></span><span id="footer-legal-1"></span><span id="footer-legal-2"></span><span id="footer-legal-3"></span></div>
-
-
-<script>
-
-let CONTENT = null;
-
-let LANG = new URLSearchParams(window.location.search).get('lang')
-  || localStorage.getItem('roofconLang')
-  || 'fr';
-
-function updateHreflang(page){
-
-  if(page !== 'accueil') return;
-
-  const homeUrl = 'https://roof-con.com/';
-
-  const frLink = document.querySelector('link[hreflang="fr"]');
-  const deLink = document.querySelector('link[hreflang="de"]');
-  const defaultLink = document.querySelector('link[hreflang="x-default"]');
-
-  if(frLink) frLink.href = homeUrl;
-  if(deLink) deLink.href = homeUrl;
-  if(defaultLink) defaultLink.href = homeUrl;
-
-}
-
-function updateSEO(page){
-
-  if(!CONTENT || !CONTENT.seo) return;
-
-  const seoMap = {
-    'accueil': 'home'
-  };
-
-  const seoKey = seoMap[page];
-
-  if(!seoKey || !CONTENT.seo[seoKey]) return;
-
-  const seo = CONTENT.seo[seoKey];
-
-  const title =
-    seo.title && seo.title[LANG]
-      ? seo.title[LANG]
-      : '';
-
-  const description =
-    seo.description && seo.description[LANG]
-      ? seo.description[LANG]
-      : '';
-
-  if(title){
-    document.title = title;
-  }
-
-  const metaDescription =
-    document.querySelector('meta[name="description"]');
-
-  if(metaDescription && description){
-    metaDescription.setAttribute('content', description);
-  }
-}
-
-/* MENU MOBILE */
-
-const mobileMenuButton =
-  document.getElementById('mobile-menu-button');
-
-const mainMenu =
-  document.getElementById('main-menu');
-
-if(mobileMenuButton && mainMenu){
-
-  mobileMenuButton.addEventListener('click', function(){
-
-    const isOpen =
-      mainMenu.classList.toggle('mobile-open');
-
-    mobileMenuButton.setAttribute(
-      'aria-expanded',
-      isOpen ? 'true' : 'false'
-    );
-
-    mobileMenuButton.textContent =
-      isOpen ? '×' : '☰';
-
-  });
-
-}
-
-/* FERMER LE MENU APRÈS UN CLIC */
-
-document.addEventListener('click', function(e){
-
-  const link =
-    e.target.closest('#main-menu [data-page]');
-
-  if(!link){
-    return;
-  }
-
-  if(mainMenu){
-    mainMenu.classList.remove('mobile-open');
-  }
-
-  if(mobileMenuButton){
-
-    mobileMenuButton.textContent='☰';
-
-    mobileMenuButton.setAttribute(
-      'aria-expanded',
-      'false'
-    );
-
-  }
-
-});
-
-/* TRADUCTION */
-
-function t(obj){
-
-  if(typeof obj === 'string'){
-    return obj;
-  }
-
-  return obj && obj[LANG] ? obj[LANG] : '';
-
-}
-
-/* PROTECTION HTML */
-
-function esc(v){
-
-  return String(v ?? '').replace(/[&<>"']/g,function(m){
-
-    return {
-      '&':'&amp;',
-      '<':'&lt;',
-      '>':'&gt;',
-      '"':'&quot;',
-      "'":'&#039;'
-    }[m];
-
-  });
-
-}
-
-/* CARTE DES CHANTIERS */
-
-let chantierMap = null;
-
-function initChantierMap(){
-
-  const mapTitle =
-    document.getElementById('map-title');
-
-  const mapSubtitle =
-    document.getElementById('map-subtitle');
-
-  const mapH2 = document.getElementById('map-h2');
-  if(mapH2){
-    mapH2.textContent = LANG === 'de' ? 'Wo wir arbeiten' : 'Où nous intervenons';
-  }
-  const mapLegend = document.getElementById('map-legend');
-  if(mapLegend){
-    mapLegend.innerHTML =
-      '<span><i class="lg-done"></i>' + (LANG === 'de' ? 'Fertiggestellt' : 'Terminé') + '</span>' +
-      '<span><i class="lg-current"></i>' + (LANG === 'de' ? 'In Arbeit' : 'En cours') + '</span>';
-  }
-
-  if(mapTitle && mapSubtitle){
-
-    if(LANG === 'de'){
-
-      mapTitle.textContent =
-        'UNSERE BAUSTELLEN';
-
-      mapSubtitle.textContent =
-        'Unsere abgeschlossenen und laufenden Projekte in Luxemburg und der Großregion.';
-
-    }
-
-    else{
-
-      mapTitle.textContent =
-        'NOS CHANTIERS';
-
-      mapSubtitle.textContent =
-        'Nos réalisations terminées et nos chantiers en cours, au Luxembourg et dans la Grande Région.';
-
-    }
-
-  }
-
-  const mapElement =
-    document.getElementById('chantier-map');
-
-  if(!mapElement || typeof L === 'undefined'){
-    return;
-  }
-
-  if(chantierMap){
-    chantierMap.remove();
-    chantierMap = null;
-  }
-
-  chantierMap =
-    L.map(mapElement).setView(
-      [49.8153, 6.1296],
-      9
-    );
-
-  L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-      attribution:
-        '&copy; OpenStreetMap contributors'
-    }
-  ).addTo(chantierMap);
-
-  const positions = [];
-
-  CONTENT.references.items.forEach(function(category){
-
-    (category.projects || []).forEach(function(project){
-
-      if(
-        project.latitude &&
-        project.longitude
-      ){
-
-        const lat =
-          Number(project.latitude);
-
-        const lng =
-          Number(project.longitude);
-
-        if(
-          !Number.isNaN(lat) &&
-          !Number.isNaN(lng)
-        ){
-
-          const marker =
-            L.marker([
-              lat,
-              lng
-            ], {
-              icon: L.divIcon({
-                className:'done-project-map-marker',
-                html:'<div></div>',
-                iconSize:[22,22],
-                iconAnchor:[11,11]
-              })
-            }).addTo(chantierMap);
-
-          const title =
-            t(project.title) ||
-            'Réalisation ROOFCON';
-
-         marker.bindPopup(`
-  <strong>${esc(title)}</strong>
-  <br>
-  <button
-    type="button"
-    onclick="openMapProject('${category.id}','${project.slug || project.id}')"
-    style="margin-top:8px; cursor:pointer;">
-    ${LANG === 'de' ? 'Die Umsetzung ansehen' : 'Voir la réalisation'}
-  </button>
-`);
-
-          positions.push([
-            lat,
-            lng
-          ]);
-
-        }
-
-      }
-
-    });
-
-  });
-
-  /* PROJETS EN COURS */
-
-  if(CONTENT.currentProjects){
-
-    (CONTENT.currentProjects.items || []).forEach(function(project){
-
-      if(
-        project.latitude &&
-        project.longitude
-      ){
-
-        const lat =
-          Number(project.latitude);
-
-        const lng =
-          Number(project.longitude);
-
-        if(
-          !Number.isNaN(lat) &&
-          !Number.isNaN(lng)
-        ){
-
-          const currentProjectIcon =
-            L.divIcon({
-              className:'current-project-map-marker',
-              html:'<div></div>',
-              iconSize:[22,22],
-              iconAnchor:[11,11]
-            });
-
-          const marker =
-            L.marker(
-              [lat,lng],
-              {
-                icon:currentProjectIcon
-              }
-            ).addTo(chantierMap);
-
-          const title =
-            t(project.title) ||
-            'Projet en cours';
-
-          const description =
-            t(project.description) ||
-            '';
-
-          marker.bindPopup(`
-            <div class="map-popup-current">
-
-              <strong>${esc(title)}</strong>
-
-              <div class="map-popup-label">
-                ${
-                  LANG === 'fr'
-                    ? 'PROJET EN COURS'
-                    : 'AKTUELLES PROJEKT'
-                }
-              </div>
-
-              ${
-                description
-                  ? `
-                    <div style="margin-top:8px;">
-                      ${esc(description)}
-                    </div>
-                  `
-                  : ''
-              }
-
-              <button
-                type="button"
-                class="current-project-button"
-                style="margin-top:10px;cursor:pointer;"
-              >
-                ${
-                  LANG === 'fr'
-                    ? 'Voir le projet'
-                    : 'Projekt ansehen'
-                }
-              </button>
-
-            </div>
-          `);
-
-          marker.on('popupopen', function(){
-
-            const popup =
-              marker.getPopup();
-
-            if(!popup){
-              return;
-            }
-
-            const popupElement =
-              popup.getElement();
-
-            if(!popupElement){
-              return;
-            }
-
-            const button =
-              popupElement.querySelector(
-                '.current-project-button'
-              );
-
-            if(!button){
-              return;
-            }
-
-            button.onclick = function(event) {
-              event.preventDefault();
-              event.stopPropagation();
-
-              const destination = LANG === 'de'
-                ? '/aktuelle-projekte/bueros-moenchengladbach/'
-                : '/projets-en-cours/bureaux-moenchengladbach/';
-
-              window.location.href = destination;
-            };
-
-          }); // Fin de marker.on('popupopen')
-
-          positions.push([
-            lat,
-            lng
-          ]);
-
-        }
-
-      }
-
-    });
-
-  }
-
-  if(CONTENT.mapProjects){
-
-    CONTENT.mapProjects.forEach(function(marker){
-
-      if(
-        marker.latitude &&
-        marker.longitude
-      ){
-
-        const lat =
-          Number(marker.latitude);
-
-        const lng =
-          Number(marker.longitude);
-
-        if(
-          !Number.isNaN(lat) &&
-          !Number.isNaN(lng)
-        ){
-
-          const mapMarker =
-            L.marker([
-              lat,
-              lng
-            ]).addTo(chantierMap);
-
-          const title =
-            t(marker.title) ||
-            'Point ROOFCON';
-
-          const description =
-            t(marker.description) ||
-            '';
-
-          mapMarker.bindPopup(`
-            <strong>${esc(title)}</strong>
-            ${
-              description
-                ? `<br><span>${esc(description)}</span>`
-                : ''
-            }
-          `);
-
-          positions.push([
-            lat,
-            lng
-          ]);
-
-        }
-
-      }
-
-    });
-
-  }
-
-  if(positions.length === 1){
-
-  chantierMap.setView(
-    positions[0],
-    8
-  );
-
-}
-
-else if(positions.length > 1){
-
-  chantierMap.fitBounds(
-    positions,
-    {
-      padding:[60,60],
-      maxZoom: 9
-    }
-  );
-
-}
-
-  setTimeout(function(){
-
-    chantierMap.invalidateSize();
-
-  },100);
-
-}
-
-function openMapProject(categoryId, projectSlug) {
-  const cat = (CONTENT.references.items || []).find(c => c.id === categoryId);
-  const catSlug = cat && cat.slug ? (cat.slug[LANG] || cat.slug.fr) : categoryId;
-  const base = LANG === 'de' ? '/referenzen/' : '/realisations/';
-
-  window.location.href = base + catSlug + '/' + (projectSlug ? projectSlug + '/' : '');
-}
-
-/* NAVIGATION */
-
-function showPage(id){
-
-  updateSEO(id);
-  updateHreflang(id);
-
-  const sections =
-    document.querySelectorAll('section');
-
-  sections.forEach(function(section){
-    section.classList.remove('active-page');
-    section.classList.remove('home-visible');
-  });
-
-  const page =
-    document.getElementById(id);
-
-  if(page){
-    page.classList.add('active-page');
-  }
-
-  /* URL DE LA PAGE */
-
-  const pageUrls = {
-    accueil: '/'
-  };
-
-  const newUrl =
-    pageUrls[id] || '/';
-
-  if(window.location.pathname !== newUrl){
-
-    history.pushState(
-      { page: id },
-      '',
-      newUrl
-    );
-
-  }
-
-  /* SCROLL */
-
-  window.scrollTo({
-    top:0,
-    behavior:'smooth'
-  });
-
-  /* ANIMATIONS */
-
-  setTimeout(function(){
-
-    if(!page) return;
-
-    page
-      .querySelectorAll('.reveal')
-      .forEach(function(element){
-        element.classList.remove('visible');
-      });
-
-    setTimeout(function(){
-
-      page
-        .querySelectorAll('.reveal')
-        .forEach(function(element){
-          element.classList.add('visible');
-        });
-
-    },50);
-
-  },50);
-
-}
-
-/* LANGUE */
-
-document.addEventListener('click', function(event) {
-  const langLink = event.target.closest('#lang-fr, #lang-de');
-
-  if (!langLink) return;
-
-  event.preventDefault();
-
-  const lang = langLink.id === 'lang-de' ? 'de' : 'fr';
-
-  setLang(lang);
-});
-
-function setLang(lang){
-
-  LANG = lang;
-
-  console.log('LANGUE CHANGÉE :', LANG);
-
-  localStorage.setItem('roofconLang', lang);
-
-  const currentPath =
-    '/' + window.location.pathname.replace(/^\/+|\/+$/g, '');
-
-  const languageRoutes = {
-    '/services': { fr: '/services', de: '/leistungen' },
-    '/leistungen': { fr: '/services', de: '/leistungen' },
-
-    '/realisations': { fr: '/realisations', de: '/referenzen' },
-    '/referenzen': { fr: '/realisations', de: '/referenzen' },
-
-    '/projets-en-cours': { fr: '/projets-en-cours', de: '/aktuelle-projekte' },
-    '/aktuelle-projekte': { fr: '/projets-en-cours', de: '/aktuelle-projekte' },
-
-    '/emploi': { fr: '/emploi', de: '/karriere' },
-    '/karriere': { fr: '/emploi', de: '/karriere' },
-
-    '/contact': { fr: '/contact', de: '/kontakt' },
-    '/kontakt': { fr: '/contact', de: '/kontakt' }
-  };
-
-  const route =
-    languageRoutes[currentPath];
-
-  if(route && route[lang]){
-
-    history.replaceState(
-      { page: route[lang] },
-      '',
-      route[lang]
-    );
-
-  }
-
-  if(!CONTENT) return;
-
-  /* CHANGER LA LANGUE DU SITE */
-
-  render();
-  initChantierMap();
-
-}
-
-/* RENDU */
-
-function render(){
-
-  const c = CONTENT;
-
-  if(!c || !c.site){
-    return;
-  }
-
-  /* Langue de la page (utilisée aussi par le pied de page) */
-  document.documentElement.lang = LANG;
-
-  /* TITRE DU DOCUMENT */
-
-  if(c.site.title){
-    document.title = t(c.site.title);
-  }
-
-  /* BARRE SUPÉRIEURE */
-
-  const topPhone =
-    document.getElementById('top-phone');
-
-  if(topPhone){
-    topPhone.innerHTML = `
-      <a href="tel:+352621765489">
-        ${esc(c.site.phone || '')}
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="HALLCON">
+        <img class="logo-light" src="/assets/logo/hallcon-logo-light-header.png" alt="HALLCON">
+        <img class="logo-dark" src="/assets/logo/hallcon-logo-header.png" alt="">
       </a>
-    `;
-  }
 
-  const topEmail =
-    document.getElementById('top-email');
-
-  if(topEmail){
-    topEmail.innerHTML = `
-      <a href="mailto:${esc(c.site.email || '')}">
-        ${esc(c.site.email || '')}
-      </a>
-    `;
-  }
-
-  /* NAVIGATION */
-
-  const navHome =
-    document.getElementById('nav-home');
-
-  if(navHome){
-    navHome.textContent =
-      t(c.nav.home);
-
-    navHome.href = LANG === 'fr'
-      ? '/'
-      : '/?lang=de';
-  }
-
-  const navAbout =
-    document.getElementById('nav-about');
-
-  if(navAbout){
-    navAbout.textContent =
-      LANG === 'fr'
-        ? 'Nos services'
-        : 'Leistungen';
-
-    navAbout.href =
-      LANG === 'fr'
-        ? '/services/'
-        : '/leistungen/';
-  }
-
-  const navCurrentProjects =
-    document.getElementById('nav-current-projects');
-
-  if(navCurrentProjects){
-    navCurrentProjects.textContent =
-      LANG === 'fr'
-        ? 'Projets en cours'
-        : 'Aktuelle Projekte';
-
-    navCurrentProjects.href =
-      LANG === 'fr'
-        ? '/projets-en-cours/'
-        : '/aktuelle-projekte/';
-  }
-
-  const navReferences =
-    document.getElementById('nav-references');
-
-  if(navReferences){
-    navReferences.textContent =
-      t(c.nav.references);
-
-    navReferences.href =
-      LANG === 'fr'
-        ? '/realisations/'
-        : '/referenzen/';
-  }
-
-  const navJobs =
-    document.getElementById('nav-jobs');
-
-  if(navJobs){
-    navJobs.textContent =
-      t(c.nav.jobs);
-
-    navJobs.href =
-      LANG === 'fr'
-        ? '/emploi/'
-        : '/karriere/';
-  }
-
-  const navContact =
-    document.getElementById('nav-contact');
-
-  if(navContact){
-    navContact.textContent =
-      t(c.nav.contact);
-
-    navContact.href =
-      LANG === 'fr'
-        ? '/contact/'
-        : '/kontakt/';
-  }
-
-  /* BOUTONS DE LANGUE */
-
-  const langFr =
-    document.getElementById('lang-fr');
-
-  const langDe =
-    document.getElementById('lang-de');
-
-  if(langFr){
-    langFr.classList.toggle(
-      'active',
-      LANG === 'fr'
-    );
-  }
-
-  if(langDe){
-    langDe.classList.toggle(
-      'active',
-      LANG === 'de'
-    );
-  }
-
-  /* HERO */
-
-  const heroKicker =
-    document.getElementById('hero-kicker');
-
-  if(heroKicker){
-    heroKicker.textContent =
-      t(c.hero.kicker);
-  }
-
-  const heroTitle =
-    document.getElementById('hero-title');
-
-  if(heroTitle){
-    heroTitle.innerHTML =
-      t(c.hero.title);
-  }
-
-  const heroTextElement =
-    document.getElementById('hero-text');
-
-  if(heroTextElement){
-
-    const heroText =
-      t(c.hero.text) || '';
-
-    const heroParts =
-      heroText.split(',');
-
-    /* On n'affiche que la première phrase : plus court et plus lisible */
-    const firstSentence =
-      (heroText.match(/^.*?[.!?](\s|$)/) || [heroText])[0].trim();
-
-    heroTextElement.textContent = firstSentence;
-  }
-
-  const heroQuote =
-    document.getElementById('hero-quote');
-
-  if(heroQuote){
-    heroQuote.textContent =
-      LANG === 'de' ? 'Angebot anfragen' : 'Demander un devis';
-    heroQuote.href =
-      LANG === 'de' ? '/kontakt/' : '/contact/';
-  }
-
-  const heroAbout =
-    document.getElementById('hero-about');
-
-  if(heroAbout){
-
-    heroAbout.textContent =
-      t(c.hero.aboutButton);
-
-    heroAbout.href =
-      LANG === 'de'
-        ? '/wer-wir-sind/'
-        : '/qui-sommes-nous/';
-
-    heroAbout.removeAttribute('data-page');
-  }
-
-  /* IMAGE HERO */
-
-  const hero = document.getElementById('accueil');
-  const heroContent = document.querySelector('#accueil .hero-content');
-
-  if (hero && heroContent) {
-
-    if (c.hero.image) {
-
-      hero.classList.add('has-image');
-
-      heroContent.style.backgroundImage = `
-        linear-gradient(
-          0deg,
-          rgba(20,18,18,.78) 0%,
-          rgba(20,18,18,.40) 42%,
-          rgba(20,18,18,.08) 100%
-        ),
-        url("${c.hero.image}")
-      `;
-
-    } else {
-
-      hero.classList.remove('has-image');
-      heroContent.style.backgroundImage = '';
-
-    }
-
-  }
-
-  /* ACCUEIL — APERÇU DES SERVICES */
-
-  const homeServicesKicker =
-    document.getElementById('home-services-kicker');
-
-  const homeServicesTitle =
-    document.getElementById('home-services-title');
-
-  const homeServicesLink =
-    document.getElementById('home-services-link');
-
-  const homeServicesGrid =
-    document.getElementById('home-services-grid');
-
-  if(homeServicesKicker){
-    homeServicesKicker.textContent =
-      LANG === 'fr'
-        ? 'NOS SERVICES'
-        : 'UNSERE LEISTUNGEN';
-  }
-
-  if(homeServicesTitle){
-    homeServicesTitle.textContent =
-      LANG === 'fr'
-        ? 'Des solutions adaptées à chaque projet.'
-        : 'Lösungen für jedes Projekt.';
-  }
-
-  const homeServicesIntro =
-    document.getElementById('home-services-intro');
-
-  if(homeServicesIntro){
-    homeServicesIntro.textContent =
-      LANG === 'fr'
-        ? 'Une seule équipe, de l’étude au chantier : nous réunissons toutes les compétences de l’enveloppe du bâtiment.'
-        : 'Ein Team von der Planung bis zur Baustelle – wir vereinen alle Kompetenzen rund um die Gebäudehülle.';
-  }
-
-  if(homeServicesLink){
-
-    homeServicesLink.textContent =
-      LANG === 'fr'
-        ? 'Voir tous les services'
-        : 'Alle Leistungen ansehen';
-
-    homeServicesLink.href =
-      LANG === 'fr'
-        ? '/services/'
-        : '/leistungen/';
-
-    homeServicesLink.removeAttribute('data-page');
-  }
-
-  if(homeServicesGrid){
-
-    const SERVICE_URLS = {
-      facades:     { fr:'/facades-ventilees/',             de:'/de/hinterlueftete-fassaden/' },
-      toitures:    { fr:'/toitures-plates/',               de:'/de/flachdaecher/' },
-      charpentes:  { fr:'/charpentes/',                    de:'/de/dachstuhlbau/' },
-      couvertures: { fr:'/couvertures/',                   de:'/de/dachdeckungen/' },
-      maisons:     { fr:'/maisons-annexes-ossature-bois/', de:'/de/holzhaeuser-anbauten/' }
-    };
-
-    const poles = c.about.poles || [];
-
-    homeServicesGrid.innerHTML =
-      poles.map(function(pole, i){
-
-        const urls = SERVICE_URLS[pole.id];
-        const href = urls
-          ? urls[LANG]
-          : (LANG === 'fr' ? '/services/' : '/leistungen/');
-
-        return `
-          <a class="hs-row${i === 0 ? ' is-active' : ''}"
-             href="${esc(href)}"
-             data-image="${esc(pole.image || '')}"
-             data-title="${esc(t(pole.title))}">
-            <span class="hs-num">${esc(pole.number || '')}</span>
-            <span class="hs-name">${esc(t(pole.title))}</span>
-            <span class="hs-arrow" aria-hidden="true">→</span>
-          </a>
-        `;
-
-      }).join('');
-
-    const previewImg = document.getElementById('home-services-preview');
-
-    function showPreview(row){
-      if(!previewImg || !row) return;
-      const src = row.getAttribute('data-image');
-      if(!src) return;
-      homeServicesGrid.querySelectorAll('.hs-row').forEach(function(r){
-        r.classList.toggle('is-active', r === row);
-      });
-      if(previewImg.getAttribute('src') === src) return;
-      previewImg.classList.add('is-fading');
-      setTimeout(function(){
-        previewImg.src = src;
-        previewImg.alt = row.getAttribute('data-title') || '';
-        previewImg.classList.remove('is-fading');
-      }, 150);
-    }
-
-    const firstRow = homeServicesGrid.querySelector('.hs-row');
-    if(previewImg && firstRow && firstRow.getAttribute('data-image')){
-      previewImg.src = firstRow.getAttribute('data-image');
-      previewImg.alt = firstRow.getAttribute('data-title') || '';
-    }
-
-    homeServicesGrid.querySelectorAll('.hs-row').forEach(function(row){
-      row.addEventListener('mouseenter', function(){ showPreview(row); });
-      row.addEventListener('focus', function(){ showPreview(row); });
-    });
-  }
-
-  /* ACCUEIL — POURQUOI ROOFCON */
-
-  const trustGrid = document.getElementById('trust-grid');
-
-  if(trustGrid){
-    const aboutUrl = LANG === 'de' ? '/wer-wir-sind/' : '/qui-sommes-nous/';
-    const trust = LANG === 'de'
-      ? [
-          ['Ein Ansprechpartner', 'Joël Brück und Gregor Schütz begleiten Ihr Projekt persönlich – vom Erstgespräch bis zur Fertigstellung. <a href="' + aboutUrl + '">Wer wir sind</a>'],
-          ['Planung im eigenen Team', 'Beratung, Kalkulation, statische Berechnung und technische Zeichnungen entstehen bei uns im Haus.'],
-          ['Luxemburg und Großregion', 'Wir realisieren Projekte in Luxemburg und der gesamten Großregion.']
-        ]
-      : [
-          ['Un interlocuteur unique', 'Joël Brück et Gregor Schütz suivent votre projet personnellement, du premier rendez-vous à la fin du chantier. <a href="' + aboutUrl + '">Qui sommes-nous</a>'],
-          ['Étude et plans en interne', 'Conseil, estimation, calculs statiques et plans techniques sont réalisés par notre propre équipe.'],
-          ['Luxembourg et Grande Région', 'Nous réalisons vos projets au Luxembourg et dans toute la Grande Région.']
-        ];
-
-    trustGrid.innerHTML = trust.map(function(item, i){
-      return `
-        <div class="trust-item">
-          <span class="trust-num">0${i + 1}</span>
-          <h3>${esc(item[0])}</h3>
-          <p>${item[1]}</p>
-        </div>
-      `;
-    }).join('');
-  }
-
-  /* ACCUEIL — NOS PROJETS (en cours + terminés) */
-
-  const homeProjectsSection = document.getElementById('home-projects-section');
-  const homeProjectsGrid = document.getElementById('home-projects-grid');
-
-  const hpKicker = document.getElementById('home-projects-kicker');
-  const hpTitle = document.getElementById('home-projects-title');
-  const hpLinkDone = document.getElementById('home-projects-link-done');
-  const hpLinkCurrent = document.getElementById('home-projects-link-current');
-
-  if(hpKicker){
-    hpKicker.textContent = LANG === 'fr' ? 'NOS PROJETS' : 'UNSERE PROJEKTE';
-  }
-
-  if(hpTitle){
-    hpTitle.textContent =
-      LANG === 'fr'
-        ? 'Nos derniers chantiers.'
-        : 'Unsere neuesten Baustellen.';
-  }
-
-  if(hpLinkDone){
-    hpLinkDone.textContent = LANG === 'fr' ? 'Toutes nos réalisations' : 'Alle Referenzen';
-    hpLinkDone.href = LANG === 'fr' ? '/realisations/' : '/referenzen/';
-  }
-
-  const currentItems =
-    c.currentProjects && Array.isArray(c.currentProjects.items)
-      ? c.currentProjects.items
-      : [];
-
-  if(hpLinkCurrent){
-    hpLinkCurrent.textContent = LANG === 'fr' ? 'Projets en cours' : 'Aktuelle Projekte';
-    hpLinkCurrent.href = LANG === 'fr' ? '/projets-en-cours/' : '/aktuelle-projekte/';
-    hpLinkCurrent.style.display = currentItems.length ? '' : 'none';
-  }
-
-  if(homeProjectsGrid){
-
-    function imgPath(path){
-      if(!path) return '';
-      if(/^(https?:)?\/\//i.test(path) || path.startsWith('/')) return path;
-      return '/' + path.replace(/^\.?\//, '');
-    }
-
-    const germanSlugs = {
-      'bureaux-moenchengladbach': 'bueros-moenchengladbach'
-    };
-
-    const cards = [];
-
-    /* Projets en cours (les plus récents d'abord) */
-    currentItems.slice().reverse().forEach(function(project){
-      const slug = LANG === 'de'
-        ? (project.slugDe || germanSlugs[project.slug] || project.slug)
-        : project.slug;
-      const base = LANG === 'de' ? '/aktuelle-projekte/' : '/projets-en-cours/';
-      cards.push({
-        current: true,
-        href: slug ? base + slug + '/' : base,
-        image: Array.isArray(project.images) && project.images.length ? project.images[0] : '',
-        cat: (function(){
-          const refCat = (c.references.items || []).find(function(x){ return x.id === project.category; });
-          return refCat ? t(refCat.title) : '';
-        })(),
-        title: t(project.title),
-        place: (project.address || '').split(/\s+\d{4,5}\s+/).pop() || project.address || ''
-      });
-    });
-
-    /* Réalisations terminées (les plus récentes d'abord) */
-    const done = [];
-    (c.references.items || []).forEach(function(cat){
-      (cat.projects || []).forEach(function(project){
-        done.push({ cat: cat, project: project });
-      });
-    });
-    done.sort(function(a, b){
-      const na = parseInt(String(a.project.id).replace(/\D/g, ''), 10) || 0;
-      const nb = parseInt(String(b.project.id).replace(/\D/g, ''), 10) || 0;
-      return nb - na;
-    });
-    done.forEach(function(entry){
-      const cat = entry.cat, project = entry.project;
-      const catSlug = (cat.slug && cat.slug[LANG]) || cat.id;
-      const base = LANG === 'de' ? '/referenzen/' : '/realisations/';
-      cards.push({
-        current: false,
-        href: base + catSlug + '/' + (project.slug || project.id) + '/',
-        image: project.image || (Array.isArray(project.images) ? project.images[0] : ''),
-        cat: t(cat.title),
-        title: t(project.title),
-        place: project.address || ''
-      });
-    });
-
-    const shown = cards.slice(0, 3);
-
-    if(homeProjectsSection){
-      homeProjectsSection.style.display = shown.length ? '' : 'none';
-    }
-
-    homeProjectsGrid.style.setProperty('--cols', Math.max(shown.length, 2));
-
-    homeProjectsGrid.innerHTML = shown.map(function(card){
-      const badge = card.current
-        ? (LANG === 'fr' ? 'En cours' : 'In Arbeit')
-        : (LANG === 'fr' ? 'Terminé' : 'Fertiggestellt');
-      return `
-        <a class="hp-card" href="${esc(card.href)}">
-          <div class="hp-media">
-            ${card.image ? `<img src="${esc(imgPath(card.image))}" alt="${esc(card.title)}" loading="lazy">` : ''}
-            <span class="hp-badge${card.current ? ' is-current' : ''}">${badge}</span>
+      <nav class="main-nav" id="main-nav" aria-label="Navigation">
+        <ul>
+          <li><a href="/referenzen/">Referenzen</a></li><li><a href="/videos/">Videos</a></li><li><a href="/uber-uns/">Über uns</a></li><li><a href="/kontakt/">Kontakt</a></li>
+          <li class="mobile-cta-item"><a class="mobile-cta" href="/kontakt/">Projekt anfragen</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang" aria-label="Sprache / Langue">
+        <span aria-current="true">DE</span>
+        <a href="/fr/" hreflang="fr">FR</a>
+      </div>
+
+      <a class="header-cta" href="/kontakt/">Projekt anfragen</a>
+
+      <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="main-nav"><span></span></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- VIDÉO PLEIN ÉCRAN -->
+    <section class="hero">
+      <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="metadata"
+             poster="/assets/hero/hallcon-hero.jpg" aria-label="Video: Bau einer Halle durch HALLCON"></video>
+
+      <div class="wrap hero-inner">
+        <div class="reveal">
+          <p class="hero-kicker">Hallenbau nach Maß</p>
+          <h1>Ein Hallenprojekt? <span>HALLCON setzt es um.</span></h1>
+          <div class="hero-buttons">
+            <a class="btn btn-green" href="/kontakt/">Ihr Projekt besprechen</a>
+            <a class="btn btn-white" href="/referenzen/">Unsere Referenzen entdecken</a>
           </div>
-          <div class="hp-body">
-            ${card.cat ? `<div class="hp-cat">${esc(card.cat)}</div>` : ''}
-            <h3>${esc(card.title)}</h3>
-            ${card.place ? `<div class="hp-place">${esc(card.place)}</div>` : ''}
-          </div>
-        </a>
-      `;
-    }).join('');
-  }
-
-  /* ACCUEIL — CONTACT */
-
-  const homeContactKicker =
-    document.getElementById('home-contact-kicker');
-
-  const homeContactTitle =
-    document.getElementById('home-contact-title');
-
-  const homeContactLink =
-    document.getElementById('home-contact-link');
-
-  if(homeContactKicker){
-    homeContactKicker.textContent =
-      LANG === 'fr'
-        ? 'UN PROJET ?'
-        : 'EIN PROJEKT?';
-  }
-
-  if(homeContactTitle){
-    homeContactTitle.textContent =
-      LANG === 'fr'
-        ? 'Parlons de votre projet.'
-        : 'Sprechen wir über Ihr Projekt.';
-  }
-
-  if(homeContactLink){
-
-    homeContactLink.textContent =
-      LANG === 'fr'
-        ? 'Demander un devis'
-        : 'Angebot anfragen';
-
-    homeContactLink.href =
-      LANG === 'fr'
-        ? '/contact/'
-        : '/kontakt/';
-
-    homeContactLink.removeAttribute('data-page');
-  }
-
-  const homeContactPhone = document.getElementById('home-contact-phone');
-  if(homeContactPhone){
-    const phone = (c.site && c.site.phone) || '+352 621 765 489';
-    homeContactPhone.textContent = (LANG === 'fr' ? 'ou appelez-nous : ' : 'oder rufen Sie uns an: ') + phone;
-    homeContactPhone.href = 'tel:' + phone.replace(/\s/g, '');
-  }
-
-  /* FOOTER */
-
-  const footerDescription =
-    document.getElementById('footer-description');
-
-  if(footerDescription){
-    footerDescription.textContent =
-      t(c.footer.description);
-  }
-
-  const footerCopyright =
-    document.getElementById('footer-copyright');
-
-  if(footerCopyright){
-    footerCopyright.textContent =
-      t(c.footer.copyright);
-  }
-
-  const footerContactTitle =
-    document.getElementById('footer-contact-title');
-
-  if(footerContactTitle){
-    footerContactTitle.textContent =
-      LANG === 'fr'
-        ? 'Contact'
-        : 'Kontakt';
-  }
-
-  const footerAddressTitle =
-    document.getElementById('footer-address-title');
-
-  if(footerAddressTitle){
-    footerAddressTitle.textContent =
-      LANG === 'fr'
-        ? 'Bureau'
-        : 'Büro';
-  }
-
-  const footerSocialTitle =
-    document.getElementById('footer-social-title');
-
-  if(footerSocialTitle){
-    footerSocialTitle.textContent =
-      LANG === 'fr'
-        ? 'Réseaux sociaux'
-        : 'Soziale Netzwerke';
-  }
-
-  /* TÉLÉPHONE FOOTER */
-
-  const phoneElement =
-    document.getElementById('footer-phone');
-
-  if(phoneElement){
-
-    phoneElement.innerHTML = `
-      <strong>Joël Brück</strong><br>
-      <a href="tel:+352621765489">
-        ${esc(c.site.phone || '')}
-      </a>
-    `;
-  }
-
-  /* E-MAIL FOOTER */
-
-  const emailElement =
-    document.getElementById('footer-email');
-
-  if(emailElement){
-
-    emailElement.innerHTML = `
-      <a href="mailto:${esc(c.site.email || '')}">
-        ${esc(c.site.email || '')}
-      </a>
-    `;
-  }
-
-  /* ADRESSE FOOTER */
-
-  const addressElement =
-    document.getElementById('footer-address');
-
-  if(addressElement){
-
-    addressElement.innerHTML = `
-      <a
-        href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.site.address || '')}"
-        target="_blank"
-        rel="noopener"
-      >
-        ${esc(c.site.address || '')}
-      </a>
-    `;
-  }
-
-  /* HORAIRES FOOTER */
-
-  const footerHours =
-    document.getElementById('footer-hours');
-
-  if(footerHours){
-    footerHours.textContent =
-      t(c.site.hours);
-  }
-
-  /* LIENS LÉGAUX */
-
-  const footerLegal1 =
-    document.getElementById('footer-legal-1');
-
-  const footerLegal2 =
-    document.getElementById('footer-legal-2');
-
-  const footerLegal3 =
-    document.getElementById('footer-legal-3');
-
-  if(footerLegal1){
-    footerLegal1.textContent =
-      LANG === 'fr'
-        ? 'Mentions légales'
-        : 'Impressum';
-  }
-
-  if(footerLegal2){
-    footerLegal2.textContent =
-      LANG === 'fr'
-        ? 'Politique de confidentialité'
-        : 'Datenschutzerklärung';
-  }
-
-  if(footerLegal3){
-    footerLegal3.textContent =
-      LANG === 'fr'
-        ? 'Politique des cookies'
-        : 'Cookie-Richtlinie';
-  }
-
-  /* RÉSEAUX SOCIAUX — BARRE DU HAUT */
-
-  const topFacebook =
-    document.getElementById('top-facebook');
-
-  if(topFacebook){
-
-    topFacebook.href =
-      c.site.facebook || '#';
-
-    topFacebook.target =
-      '_blank';
-
-    topFacebook.rel =
-      'noopener';
-
-    topFacebook.setAttribute(
-      'aria-label',
-      'Facebook'
-    );
-  }
-
-  const topInstagram =
-    document.getElementById('top-instagram');
-
-  if(topInstagram){
-
-    topInstagram.href =
-      c.site.instagram || '#';
-
-    topInstagram.target =
-      '_blank';
-
-    topInstagram.rel =
-      'noopener';
-
-    topInstagram.setAttribute(
-      'aria-label',
-      'Instagram'
-    );
-  }
-
-  /* RÉSEAUX SOCIAUX — FOOTER */
-
-  const facebook =
-    document.getElementById('footer-facebook');
-
-  if(facebook){
-
-    facebook.innerHTML = `
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M14 8h3V4h-3c-3.3 0-5 1.7-5 5v3H6v4h3v8h4v-8h3l1-4h-4V9c0-.7.3-1 1-1z"
-        />
-      </svg>
-      <span>Facebook</span>
-    `;
-
-    facebook.href =
-      c.site.facebook || '#';
-
-    facebook.target =
-      '_blank';
-
-    facebook.rel =
-      'noopener';
-
-    facebook.style.display =
-      'flex';
-  }
-
-  const instagram =
-    document.getElementById('footer-instagram');
-
-  if(instagram){
-
-    instagram.innerHTML = `
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <rect
-          x="3"
-          y="3"
-          width="18"
-          height="18"
-          rx="5"
-          ry="5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <circle
-          cx="12"
-          cy="12"
-          r="4"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        />
-        <circle
-          cx="17.5"
-          cy="6.5"
-          r="1"
-          fill="currentColor"
-        />
-      </svg>
-      <span>Instagram</span>
-    `;
-
-    instagram.href =
-      c.site.instagram || '#';
-
-    instagram.target =
-      '_blank';
-
-    instagram.rel =
-      'noopener';
-
-    instagram.style.display =
-      'flex';
-  }
-
-  updateSwipeHints();
-
-}
-
-/* MOBILE — INDICATION « FAITES GLISSER » */
-
-function updateSwipeHints(){
-
-  const grids = document.querySelectorAll(
-    '.home-projects-grid'
-  );
-
-  grids.forEach(function(grid){
-
-    let hint = grid.nextElementSibling;
-
-    if(!hint || !hint.classList.contains('swipe-hint')){
-      hint = document.createElement('p');
-      hint.className = 'swipe-hint';
-      grid.parentNode.insertBefore(hint, grid.nextSibling);
-    }
-
-    hint.textContent =
-      LANG === 'de'
-        ? 'Zum Weiterblättern wischen'
-        : 'Faites glisser pour voir la suite';
-
-  });
-
-}
-
-/* LANGUE DE LA PAGE PRÉCÉDENTE DU SITE */
-
-function langFromPreviousPage(){
-
-  try {
-
-    // Seulement quand on arrive par un lien (pas après F5 ou « retour »)
-    const nav = performance.getEntriesByType('navigation')[0];
-    if(nav && nav.type !== 'navigate') return null;
-
-    if(!document.referrer) return null;
-
-    const previous = new URL(document.referrer);
-    if(previous.origin !== window.location.origin) return null;
-
-    const path = previous.pathname.replace(/^\/+|\/+$/g, '');
-    if(path === '') return null;
-
-    const firstPart = path.split('/')[0];
-
-    const germanPages = [
-      'de',
-      'leistungen',
-      'referenzen',
-      'aktuelle-projekte',
-      'karriere',
-      'kontakt',
-      'wer-sind-wir',
-      'wer-wir-sind',
-      'impressum.html',
-      'datenschutz.html',
-      'cookies.html'
-    ];
-
-    return germanPages.includes(firstPart) ? 'de' : 'fr';
-
-  } catch(error) {
-    return null;
-  }
-
-}
-
-/* CHARGEMENT */
-
-fetch('/content.json?v='+Date.now())
-
-.then(function(response){
-
-  if(!response.ok){
-
-    throw new Error(
-      'Impossible de charger content.json'
-    );
-
-  }
-
-  return response.json();
-
-})
-
-.then(function(data){
-
-  CONTENT = data;
-
-  const currentPath =
-    window.location.pathname.replace(/^\/+|\/+$/g, '');
-
-  const germanPaths = [
-    'leistungen',
-    'referenzen',
-    'aktuelle-projekte',
-    'karriere',
-    'kontakt'
-  ];
-
-  const frenchPaths = [
-    'services',
-    'realisations',
-    'projets-en-cours',
-    'emploi',
-    'contact'
-  ];
-
-  const params =
-    new URLSearchParams(window.location.search);
-
-  const requestedPage =
-    params.get('page');
-
-  const requestedLang =
-    params.get('lang');
-
-  if (germanPaths.includes(currentPath)) {
-    LANG = 'de';
-    localStorage.setItem('roofconLang', 'de');
-
-  } else if (frenchPaths.includes(currentPath)) {
-    LANG = 'fr';
-    localStorage.setItem('roofconLang', 'fr');
-
-  } else if (currentPath === '') {
-    // Page d'accueil : langue demandée dans l'adresse,
-    // sinon langue de la page du site d'où vient le visiteur,
-    // sinon langue déjà enregistrée.
-    LANG = (requestedLang === 'de' || requestedLang === 'fr')
-      ? requestedLang
-      : (langFromPreviousPage() || localStorage.getItem('roofconLang') || 'fr');
-
-    localStorage.setItem('roofconLang', LANG);
-
-  } else if (requestedLang === 'de' || requestedLang === 'fr') {
-    LANG = requestedLang;
-    localStorage.setItem('roofconLang', requestedLang);
-
-  } else {
-    LANG = 'fr';
-    localStorage.setItem('roofconLang', 'fr');
-  }
-
-  render();
-
-  initChantierMap();
-
-  showPage('accueil');
-
-})
-.catch(function(error){
-
-  console.error(error);
-
-  document.body.innerHTML=`
-
-    <div style="
-      font-family:Arial;
-      padding:40px;
-      max-width:800px;
-      margin:auto;
-    ">
-
-      <h1>Erreur ROOFCON</h1>
-
-      <p>
-        ${esc(error.message)}
-      </p>
-
+        </div>
+
+        <div class="hero-side reveal">
+          <p>Für Unternehmen, Gewerbe und Landwirtschaft: HALLCON projektiert, plant und baut Ihre Halle – passend zu Ihrer Nutzung und Ihren Abläufen.</p>
+          <ul class="hero-checks"><li>Individuell geplant</li><li>Ein Ansprechpartner</li><li>Von der Idee bis zur Übergabe</li></ul>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">Scrollen</div>
+      <button class="video-toggle" id="video-toggle" type="button" aria-label="Pause">❚❚</button>
+    </section>
+
+    <!-- PROJEKTIEREN · PLANEN · BAUEN -->
+    <section class="steps">
+      <div class="wrap">
+        <p class="section-kicker reveal">Unsere Arbeitsweise</p>
+        <h2 class="section-title reveal">Projektieren. Planen. Bauen.</h2>
+        <ol class="steps-list"><li class="step reveal"><span class="step-num">01</span><h3>Projektieren</h3><p>Wir analysieren Ihren Bedarf und entwickeln gemeinsam mit Ihnen das passende Hallenkonzept.</p></li><li class="step reveal"><span class="step-num">02</span><h3>Planen</h3><p>Planung, Berechnung und technische Details – abgestimmt auf Nutzung, Grundstück und Budget.</p></li><li class="step reveal"><span class="step-num">03</span><h3>Bauen</h3><p>Fertigung und Montage Ihrer Halle, koordiniert bis zur schlüsselfertigen Übergabe.</p></li></ol>
+      </div>
+    </section>
+
+    <!-- APPEL FINAL -->
+    <section class="cta">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="section-kicker">Ihr Projekt</p>
+          <h2>Sie planen eine Halle?</h2>
+          <p>Erzählen Sie uns von Ihrem Vorhaben – wir melden uns bei Ihnen.</p>
+        </div>
+        <a class="btn btn-green reveal" href="/kontakt/">Projekt anfragen</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <img src="/assets/logo/hallcon-logo-light-header.png" alt="HALLCON">
+      <div class="footer-links"><a href="/impressum/">Impressum</a><a href="/datenschutzerklarung/">Datenschutz</a><a href="/kontakt/">Kontakt</a></div>
+      <span>© <span id="year"></span> HALLCON</span>
     </div>
+  </footer>
 
-  `;
+  <script>
+    /* En-tête : devient blanc au défilement */
+    (function () {
+      const header = document.getElementById("site-header");
+      const sub = document.body.classList.contains("sub-page");
+      const onScroll = () => header.classList.toggle("is-solid", sub || window.scrollY > 60);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
 
-});
+      /* Menu mobile */
+      const burger = document.getElementById("burger");
+      burger.addEventListener("click", () => {
+        const open = header.classList.toggle("menu-open");
+        burger.setAttribute("aria-expanded", String(open));
+        burger.setAttribute("aria-label", open ? "Schließen" : "Menü");
+      });
+    })();
 
-</script>
+    /* Vidéo : version légère sur mobile, pause si « réduire les animations » */
+    (function () {
+      const video = document.getElementById("hero-video");
+      const toggle = document.getElementById("video-toggle");
+      if (!video || !toggle) return;
+      const small = window.matchMedia("(max-width: 800px)").matches;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const saveData = navigator.connection && navigator.connection.saveData;
 
+      if (reduce || saveData) {
+        toggle.hidden = true;
+        return;
+      }
+
+      video.src = small ? "/assets/hero/hallcon-hero-mobile.mp4" : "/assets/hero/hallcon-hero.mp4";
+      const play = video.play();
+      if (play && play.catch) play.catch(() => {});
+
+      toggle.addEventListener("click", () => {
+        if (video.paused) { video.play(); toggle.textContent = "❚❚"; toggle.setAttribute("aria-label", "Pause"); }
+        else { video.pause(); toggle.textContent = "▶"; toggle.setAttribute("aria-label", "Play"); }
+      });
+    })();
+
+    /* Apparition des blocs au défilement */
+    (function () {
+      const items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("is-in")); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { threshold: .15 });
+      items.forEach(el => io.observe(el));
+    })();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
