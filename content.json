@@ -564,6 +564,30 @@
             "longitude": 6.1967728,
             "address": "Roetgen"
           }
+          {
+            "id": "project-1797837549067",
+            "slug": "drinklange",
+            "title": {
+              "fr": "Façade ventilée à Drinklange",
+              "de": "Hinterlüftete Fassade in Drinklange"
+            },
+            "description": {
+              "fr": "Façade ventilée en bardage bois Dura Patina gris lave 21/65. Les terrasses accueilleront prochainement un garde-corps vitré.",
+              "de": "Hinterlüftete Fassade mit Holzverkleidung Dura Patina Lavagrau 21/65. Die Terrassen erhalten demnächst ein Glasgeländer."
+            },
+            "image": "images/realisations/project-1797837549067-1.jpg",
+            "images": [
+              "images/realisations/project-1797837549067-1.jpg",
+              "images/realisations/project-1797837549067-2.jpg",
+              "images/realisations/project-1797837549067-3.jpg",
+              "images/realisations/project-1797837549067-4.jpg",
+              "images/realisations/project-1797837549067-5.jpg",
+              "images/realisations/project-1797837549067-6.jpg"
+            ],
+            "latitude": 50.1337,
+            "longitude": 6.0186,
+            "address": "Drinklange"
+          }
         ]
       },
       {
