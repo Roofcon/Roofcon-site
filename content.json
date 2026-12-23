@@ -629,9 +629,9 @@
             "id": "project-1794387077637",
             "slug": "roetgen",
             "title": {
-              "fr": "Bureaux Kudomo",
-              "de": "Büros Kudomo",
-              "en": "Kudomo offices"
+              "fr": "Kudomo",
+              "de": "Kudomo",
+              "en": "Kudomo"
             },
             "description": {
               "fr": "Façade ventilée en bardage bois à lames verticales, associée à des allèges en Trespa anthracite et à de grandes baies vitrées. ",
@@ -653,9 +653,9 @@
             "id": "project-1797837549067",
             "slug": "drinklange",
             "title": {
-              "fr": "Bureaux Hallcon",
-              "de": "Büros Hallcon",
-              "en": "Hallcon offices"
+              "fr": "Hallcon",
+              "de": "Hallcon",
+              "en": "Hallcon"
             },
             "description": {
               "fr": "Façade ventilée en bardage bois Dura Patina gris lave 21/65. Les terrasses accueilleront prochainement un garde-corps vitré.",
@@ -914,9 +914,9 @@
         "slug": "bureaux-moenchengladbach",
         "category": "facades",
         "title": {
-          "fr": "Bureaux à Mönchengladbach",
-          "de": "Büros in Mönchengladbach",
-          "en": "Offices in Mönchengladbach"
+          "fr": "Finken",
+          "de": "Finken",
+          "en": "Finken"
         },
         "address": "Einruhrstraße 100 41199 Mönchengladbach",
         "latitude": 51.1412553,
