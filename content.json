@@ -647,7 +647,19 @@
             ],
             "latitude": 50.6471603,
             "longitude": 6.1967728,
-            "address": "Roetgen"
+            "address": "Roetgen",
+            "year": "2026",
+            "country": {
+              "fr": "Allemagne",
+              "de": "Deutschland",
+              "en": "Germany"
+            },
+            "surface": "360",
+            "cladding": {
+              "fr": "Dura Patina gris lave 21/65",
+              "de": "Dura Patina Lavagrau 21/65",
+              "en": "Dura Patina lava grey 21/65"
+            }
           },
           {
             "id": "project-1797837549067",
@@ -673,7 +685,19 @@
             ],
             "latitude": 50.1337,
             "longitude": 6.0186,
-            "address": "Drinklange"
+            "address": "Drinklange",
+            "year": "2026",
+            "country": {
+              "fr": "Luxembourg",
+              "de": "Luxemburg",
+              "en": "Luxembourg"
+            },
+            "surface": "240",
+            "cladding": {
+              "fr": "Dura Patina gris lave 21/65",
+              "de": "Dura Patina Lavagrau 21/65",
+              "en": "Dura Patina lava grey 21/65"
+            }
           }
         ]
       },
@@ -933,7 +957,19 @@
           "fr": "",
           "de": ""
         },
-        "slugDe": "bueros-moenchengladbach"
+        "slugDe": "bueros-moenchengladbach",
+        "year": "2026",
+        "country": {
+          "fr": "Allemagne",
+          "de": "Deutschland",
+          "en": "Germany"
+        },
+        "surface": "165",
+        "cladding": {
+          "fr": "Crépi et bardage bois",
+          "de": "Putz und Holzverkleidung",
+          "en": "Render and timber cladding"
+        }
       }
     ]
   },

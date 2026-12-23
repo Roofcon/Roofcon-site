@@ -212,16 +212,16 @@ function renderPage(c,u,U){
  txt('refs-kicker',t(cp.kicker));txt('refs-title',s.title);txt('refs-intro',firstSentence(t(cp.intro)));
  const list=items();
  if(!list.length){htm('refs-list','<section class="empty"><div class="wrap"><p>'+s.none+'</p><a class="btn" href="'+U.references+'">'+s.refs+' →</a></div></section>');return;}
- htm('refs-list',list.map(p=>{const cat=catOf(p.category);const href=urlFor(LANG,p)+q();const d=t(p.description)||s.desc;const pl=shortPlace(p.address||'');
-  const fa=[[s.f[0],cat?t(cat.title):''],[s.f[1],pl],[s.f[2],p.year||'']].filter(a=>a[1]);
-  return '<article class="ref-card reveal"><a class="ref-media" href="'+href+'"><img src="'+esc(pimgs(p)[0]||'')+'" alt="'+esc(t(p.title))+'" loading="lazy">'+(p.year?'<span class="ref-year">'+esc(p.year)+'</span>':'')+'</a><div class="ref-body"><h2>'+esc(t(p.title))+'</h2><p class="ref-place">'+esc(pl)+'</p><p class="ref-desc">'+esc(d)+'</p><dl class="ref-facts">'+fa.map(a=>'<dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd>').join('')+'</dl><a class="ref-link" href="'+href+'">'+s.see+'</a></div></article>';}).join(''));
+ htm('refs-list',list.map(p=>{const cat=catOf(p.category);const href=urlFor(LANG,p)+q();const d=t(p.description)||s.desc;const pl=fullPlace(p)+(p.year?' · '+p.year:'');
+  const fa=projFacts(p);
+  return '<article class="ref-card reveal"><a class="ref-media" href="'+href+'"><img src="'+esc(pimgs(p)[0]||'')+'" alt="'+esc(t(p.title))+'" loading="lazy">'+''+'</a><div class="ref-body"><h2>'+esc(t(p.title))+'</h2><p class="ref-place">'+esc(pl)+'</p><p class="ref-desc">'+esc(d)+'</p><dl class="ref-facts">'+fa.map(a=>'<dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd>').join('')+'</dl><a class="ref-link" href="'+href+'">'+s.see+'</a></div></article>';}).join(''));
 }
 function renderOne(c,u,U,s){
- const p=PR,cat=catOf(p.category),ims=pimgs(p);document.title=t(p.title)+' | ROOFCON';const pl=shortPlace(p.address||'');
+ const p=PR,cat=catOf(p.category),ims=pimgs(p);document.title=t(p.title)+' | ROOFCON';const pl=fullPlace(p)+(p.year?' · '+p.year:'');
  $('pj-hero').style.backgroundImage='url("'+(ims[0]||'')+'")';
  htm('pj-crumb','<a href="'+urlFor(LANG,null)+q()+'">'+s.back+'</a>');
- txt('pj-cat',cat?t(cat.title):'');txt('pj-title',t(p.title));txt('pj-meta',pl+(p.year?' · '+p.year:''));
- htm('pj-facts',[[s.f[0],cat?t(cat.title):''],[s.f[1],pl],[s.f[2],p.year||'']].filter(a=>a[1]).map(a=>'<div><dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd></div>').join(''));
+ txt('pj-cat',cat?t(cat.title):'');txt('pj-title',t(p.title));txt('pj-meta',pl);
+ htm('pj-facts',projFacts(p).map(a=>'<div><dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd></div>').join(''));
  txt('pj-dh',s.dh);txt('pj-desc',t(p.description)||s.desc);
  txt('pj-gh',s.gh);$('pj-gsec').hidden=ims.length<2;
  htm('pj-gal',ims.map((m,i)=>'<button type="button" data-i="'+i+'"><img src="'+esc(m)+'" alt="" loading="lazy"></button>').join(''));
@@ -268,8 +268,8 @@ function curUrl(p){const sl=LANG==='de'?(p.slugDe||p.slug):p.slug;return (LANG==
 /* tous les chantiers (terminés + en cours) */
 function allProjects(){
  const out=[];const c=CONTENT;
- (c.currentProjects&&c.currentProjects.items||[]).forEach(p=>{const cat=catOf(p.category);out.push({live:true,cat:p.category,catTitle:cat?t(cat.title):'',title:t(p.title),place:p.address||'',city:p.city||'',year:p.year||'',img:img((p.images||[])[0]||p.image),lat:+p.latitude,lng:+p.longitude,url:curUrl(p)});});
- (c.references.items||[]).forEach(cat=>(cat.projects||[]).forEach(p=>out.push({live:false,cat:cat.id,catTitle:t(cat.title),title:t(p.title),place:p.address||'',year:p.year||'',img:img(p.image||(p.images||[])[0]),lat:+p.latitude,lng:+p.longitude,url:projUrl(cat,p)})));
+ (c.currentProjects&&c.currentProjects.items||[]).forEach(p=>{const cat=catOf(p.category);out.push({live:true,cat:p.category,catTitle:cat?t(cat.title):'',title:t(p.title),place:p.address||'',full:fullPlace(p),year:p.year||'',img:img((p.images||[])[0]||p.image),lat:+p.latitude,lng:+p.longitude,url:curUrl(p)});});
+ (c.references.items||[]).forEach(cat=>(cat.projects||[]).forEach(p=>out.push({live:false,cat:cat.id,catTitle:t(cat.title),title:t(p.title),place:p.address||'',full:fullPlace(p),year:p.year||'',img:img(p.image||(p.images||[])[0]),lat:+p.latitude,lng:+p.longitude,url:projUrl(cat,p)})));
  return out;
 }
 function render(){
@@ -301,6 +301,9 @@ function renderProcess(c){const p=c.process;if(!$('process-steps'))return;txt('p
 function renderBand(c,u,U){if(!$('home-band'))return;const ct=c.contact;txt('home-contact-kicker',t(ct.kicker));htm('home-contact-title',esc(t(ct.title).replace(/<br\s*\/?>/gi,' ')));txt('home-contact-intro',t(ct.intro));
  const hl=$('home-contact-link');hl.textContent=u.quote+' →';hl.href=U.contact;
  const bandImg=(c.references.items[0]&&c.references.items[0].projects[1]&&c.references.items[0].projects[1].images||[])[2];$('home-band').style.backgroundImage='url("'+img(bandImg||c.hero.image)+'")';}
+function fullPlace(p){const c=shortPlace(p.address||''),k=t(p.country);return c&&k?c+', '+k:(c||k);}
+function projFacts(p,s){const L={fr:['Lieu','Année','Surface au sol','Bardage'],de:['Ort','Jahr','Grundfläche','Fassadenbekleidung'],en:['Location','Year','Floor area','Cladding']}[LANG];
+ return [[L[0],fullPlace(p)],[L[1],p.year||''],[L[2],p.surface?String(p.surface).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':(LANG==='de'?'.':'\u202f'))+' m²':''],[L[3],t(p.cladding)]].filter(a=>a[1]);}
 function shortPlace(a){if(!a)return'';const m=a.match(/\d{4,5}\s+(.+)$/);return m?m[1]:a;}
 /* filtres + carte */
 let MAP=null,LAYER=null,FILTER='all';
@@ -319,7 +322,7 @@ function drawMarkers(fit){
  if(!MAP)return;const u=UI[LANG];LAYER.clearLayers();const pts=[];
  const list=allProjects().filter(x=>Number.isFinite(x.lat)&&Number.isFinite(x.lng)&&x.lat&&x.lng&&(FILTER==='all'||x.cat===FILTER));
  list.forEach(x=>{const m=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="mk '+(x.live?'cur':'done')+'"></div>',iconSize:[20,20],iconAnchor:[10,10],popupAnchor:[0,-10]})}).addTo(LAYER);
-  const place=shortPlace(x.place);
+  const place=x.full||shortPlace(x.place);
   m.bindPopup('<div class="rpop">'+(x.img?'<img src="'+esc(x.img)+'" alt="">':'')+'<div><small>'+esc(x.catTitle)+(x.live?'<span class="st">'+u.live+'</span>':'')+'</small><strong>'+esc(x.title)+'</strong><p>'+esc(place)+(x.year?' · '+esc(x.year):'')+'</p><a href="'+esc(x.url)+'">'+u.see+' →</a></div></div>');pts.push([x.lat,x.lng]);});
  txt('map-count',u.count(list.length));
  if(fit&&pts.length){if(pts.length===1)MAP.setView(pts[0],11);else MAP.fitBounds(pts,{padding:[60,60],maxZoom:11});}
