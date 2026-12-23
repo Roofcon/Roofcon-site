@@ -215,7 +215,8 @@
         },
         "text": {
           "fr": "Réalisation de façades ventilées pour bâtiments résidentiels, professionnels et industriels. ROOFCON assure la mise en œuvre de solutions adaptées à l'architecture du bâtiment, aux exigences techniques et au choix des matériaux, avec une attention particulière portée à la qualité des finitions.",
-          "de": "Ausführung hinterlüfteter Fassaden für Wohn-, Gewerbe- und Industriegebäude. ROOFCON realisiert Lösungen, die auf die Architektur des Gebäudes, die technischen Anforderungen und die gewählten Materialien abgestimmt sind, mit besonderem Augenmerk auf eine hochwertige Ausführung."
+          "de": "Ausführung hinterlüfteter Fassaden für Wohn-, Gewerbe- und Industriegebäude. ROOFCON realisiert Lösungen, die auf die Architektur des Gebäudes, die technischen Anforderungen und die gewählten Materialien abgestimmt sind, mit besonderem Augenmerk auf eine hochwertige Ausführung.",
+          "en": "Ventilated façades for residential, commercial and industrial buildings. ROOFCON delivers solutions tailored to the building's architecture, technical requirements and choice of materials, with particular attention to the quality of the finishes."
         },
         "infoWhat": {
           "title": {
@@ -295,7 +296,8 @@
         },
         "text": {
           "fr": "Conception et réalisation de toitures plates pour les constructions neuves comme pour les projets de rénovation. ROOFCON met en œuvre des solutions adaptées à chaque bâtiment, en accordant une attention particulière à l'isolation, à l'étanchéité, aux raccords et aux détails techniques.",
-          "de": "Planung und Ausführung von Flachdächern für Neubauten und Sanierungsprojekte. ROOFCON setzt Lösungen um, die auf das jeweilige Gebäude abgestimmt sind, mit besonderem Augenmerk auf Dämmung, Abdichtung, Anschlüsse und technische Details."
+          "de": "Planung und Ausführung von Flachdächern für Neubauten und Sanierungsprojekte. ROOFCON setzt Lösungen um, die auf das jeweilige Gebäude abgestimmt sind, mit besonderem Augenmerk auf Dämmung, Abdichtung, Anschlüsse und technische Details.",
+          "en": "Design and construction of flat roofs for new buildings and renovation projects. ROOFCON implements solutions tailored to each building, with particular attention to insulation, waterproofing, connections and technical details."
         },
         "infoWhat": {
           "title": {
@@ -371,7 +373,8 @@
         },
         "text": {
           "fr": "Conception et réalisation de charpentes et de structures en bois pour maisons, bâtiments professionnels et projets sur mesure. De la préparation des éléments à leur assemblage et leur mise en place sur chantier, ROOFCON réalise des structures adaptées aux contraintes et aux exigences de chaque projet.",
-          "de": "Planung und Ausführung von Dachstühlen und Holzkonstruktionen für Wohnhäuser, Gewerbegebäude und individuelle Bauvorhaben. Von der Vorbereitung der Elemente über die Montage bis zur Ausführung auf der Baustelle realisiert ROOFCON Konstruktionen, die auf die Anforderungen jedes Projekts abgestimmt sind."
+          "de": "Planung und Ausführung von Dachstühlen und Holzkonstruktionen für Wohnhäuser, Gewerbegebäude und individuelle Bauvorhaben. Von der Vorbereitung der Elemente über die Montage bis zur Ausführung auf der Baustelle realisiert ROOFCON Konstruktionen, die auf die Anforderungen jedes Projekts abgestimmt sind.",
+          "en": "Design and construction of timber frames and structures for houses, commercial buildings and custom projects. From preparing the elements to assembling and installing them on site, ROOFCON builds structures suited to the constraints and requirements of each project."
         },
         "image": "images/poles/charpentes-1793353244086.png",
         "infoWhat": {
@@ -447,7 +450,8 @@
         },
         "text": {
           "fr": "Réalisation et rénovation de couvertures de toiture pour différents types de bâtiments. ROOFCON veille à la qualité de la mise en œuvre, à la protection du bâtiment contre les intempéries et à la précision des raccords et finitions, aussi bien en construction neuve qu'en rénovation.",
-          "de": "Ausführung und Sanierung von Dachdeckungen für unterschiedliche Gebäudetypen. ROOFCON legt Wert auf eine hochwertige Ausführung, den zuverlässigen Schutz des Gebäudes vor Witterungseinflüssen sowie auf präzise Anschlüsse und Abschlussarbeiten – sowohl im Neubau als auch bei Sanierungen."
+          "de": "Ausführung und Sanierung von Dachdeckungen für unterschiedliche Gebäudetypen. ROOFCON legt Wert auf eine hochwertige Ausführung, den zuverlässigen Schutz des Gebäudes vor Witterungseinflüssen sowie auf präzise Anschlüsse und Abschlussarbeiten – sowohl im Neubau als auch bei Sanierungen.",
+          "en": "Installation and renovation of roof coverings for all types of buildings. ROOFCON ensures quality workmanship, weather protection and precise connections and finishes, in new construction as well as renovation."
         },
         "image": "images/poles/couvertures-1793353247750.png",
         "infoWhat": {
@@ -523,7 +527,8 @@
         },
         "text": {
           "fr": "Construction de maisons, extensions, annexes et petites constructions en ossature bois, conçues selon les besoins de chaque projet. ROOFCON prend en charge la réalisation des structures bois avec une approche précise et adaptée aux contraintes du bâtiment, de la préparation des éléments jusqu'à leur mise en œuvre sur chantier.",
-          "de": "Bau von Häusern, Erweiterungen, Anbauten und Kleinbauten in Holzrahmenbauweise, die entsprechend den Anforderungen jedes Projekts geplant werden. ROOFCON realisiert die Holzkonstruktionen präzise und abgestimmt auf die jeweiligen baulichen Anforderungen – von der Vorbereitung der Elemente bis zur Montage auf der Baustelle."
+          "de": "Bau von Häusern, Erweiterungen, Anbauten und Kleinbauten in Holzrahmenbauweise, die entsprechend den Anforderungen jedes Projekts geplant werden. ROOFCON realisiert die Holzkonstruktionen präzise und abgestimmt auf die jeweiligen baulichen Anforderungen – von der Vorbereitung der Elemente bis zur Montage auf der Baustelle.",
+          "en": "Timber-frame houses, extensions, annexes and small constructions, designed around the needs of each project. ROOFCON builds the timber structures with a precise approach adapted to the building's constraints, from preparing the elements to installing them on site."
         },
         "infoWhat": {
           "title": {
@@ -942,11 +947,13 @@
     "services": {
       "title": {
         "fr": "Nos services | Toiture, charpente & façade ventilée | ROOFCON",
-        "de": "Unsere Leistungen | Dach, Holzbau & Fassaden | ROOFCON"
+        "de": "Unsere Leistungen | Dach, Holzbau & Fassaden | ROOFCON",
+        "en": "Our services | Roofing, timber frames & ventilated façades | ROOFCON"
       },
       "description": {
         "fr": "Découvrez les services de ROOFCON au Luxembourg : façades ventilées, toitures plates, charpentes, couvertures et constructions en ossature bois.",
-        "de": "Entdecken Sie die Leistungen von ROOFCON in Luxemburg: hinterlüftete Fassaden, Flachdächer, Holzbau, Dacheindeckungen und Holzrahmenbau."
+        "de": "Entdecken Sie die Leistungen von ROOFCON in Luxemburg: hinterlüftete Fassaden, Flachdächer, Holzbau, Dacheindeckungen und Holzrahmenbau.",
+        "en": "Discover ROOFCON’s services in Luxembourg: ventilated façades, flat roofs, timber frames, roof coverings and timber-frame constructions."
       }
     },
     "references": {

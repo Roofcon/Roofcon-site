@@ -150,6 +150,7 @@ footer{background:#141213;color:rgba(255,255,255,.65);padding:70px 0 30px;font-s
 .fb{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fb nav{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:980px){.hero-in,.who{grid-template-columns:1fr;gap:40px}.steps{grid-template-columns:1fr 1fr}.svcs{grid-template-columns:1fr 1fr;grid-template-rows:auto}.svc{height:230px}.svc:first-child{grid-row:auto;grid-column:span 2;height:300px}.pjs{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.head,.band .wrap{flex-direction:column;align-items:flex-start}section{padding:90px 0}}
 @media(max-width:600px){.hero h1{hyphens:auto;-webkit-hyphens:auto}.hero::after{background:linear-gradient(180deg,rgba(20,16,14,.35),rgba(20,16,14,.55) 35%,rgba(20,16,14,.85))}.hero-in{padding:150px 0 60px}.steps{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.svc:first-child{grid-column:auto}.ft{grid-template-columns:1fr}.map-box{height:460px}.lang button{width:30px}.who-img::after{left:-12px;bottom:-12px}}
+
 </style>
 </head>
 <body>
@@ -179,9 +180,24 @@ footer{background:#141213;color:rgba(255,255,255,.65);padding:70px 0 30px;font-s
 <div><h4 id="footer-social-title"></h4><div class="soc"><a id="footer-facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6c0-.9.6-1 1-1h2V2h-3c-3 0-4 2-4 4v2H8v3h2v11h4V11h3l.5-3H14z"/></svg></a><a id="footer-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2A3.2 3.2 0 1112 8.8a3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.3 2.3 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.6 2.2 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.6-2.2-5.6-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a></div></div>
 </div><div class="fb"><span id="footer-copyright"></span><nav id="footer-legal"></nav></div></div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>window.PAGE={seo:"home",paths:{fr:"/",de:"/",en:"/"}};
+function renderPage(c,u,U){
+ const h=c.hero;$('accueil').style.backgroundImage='url("'+img(h.image)+'")';
+ txt('hero-kicker',t(h.kicker));
+ const ht=t(h.title),parts=ht.split(/<br\s*\/?>/i);
+ htm('hero-title',esc(parts[0].replace(/<[^>]+>/g,'')));
+ const motto=ht.match(/<span>([\s\S]*?)<\/span>/i);htm('hero-quote',motto?esc(motto[1].replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')):'');
+ txt('hero-text',t(h.text));htm('hero-checks',u.checks.map(x=>'<li>'+esc(x)+'</li>').join(''));
+ const hq=$('hero-quote-btn');hq.textContent=u.quote+' →';hq.href=U.contact;const hr=$('hero-refs');hr.textContent=u.refs+' →';hr.href=U.references;
+ renderProcess(c);renderBand(c,u,U);
+}
+</script>
 <script>
 let CONTENT=null;
-let LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('roofconLangHome')||localStorage.getItem('roofconLang')||'fr';
+const PAGE=window.PAGE||{seo:'home',paths:{fr:'/',de:'/',en:'/'}};
+const QL=new URLSearchParams(location.search).get('lang');
+function pathLang(){const p=location.pathname;if(PAGE.paths.de!==PAGE.paths.fr){if(p===PAGE.paths.de)return'de';if(p===PAGE.paths.fr)return'fr';}return null;}
+let LANG=QL||(localStorage.getItem('roofconLangHome')==='en'?'en':null)||pathLang()||localStorage.getItem('roofconLangHome')||localStorage.getItem('roofconLang')||'fr';
 if(!['fr','de','en'].includes(LANG))LANG='fr';
 const UI={
  fr:{quote:'Demander un devis',refs:'Découvrir nos réalisations',checks:['Un interlocuteur unique','Étude et plans en interne','Luxembourg & Grande Région'],who:'Qui sommes-nous →',services:'Tous nos services →',projTitle:'Nos derniers chantiers.',allRefs:'Toutes nos réalisations →',live:'En cours',done:'Terminé',mapKicker:'Nos chantiers',mapTitle:'Où nous intervenons',mapSub:'Nos réalisations terminées et nos chantiers en cours, au Luxembourg et dans la Grande Région. Cliquez sur un point pour découvrir le chantier.',all:'Tous les services',count:n=>n+(n>1?' chantiers':' chantier'),see:'Voir le chantier',year:'Année',contactT:'Contact',navT:'Navigation',socialT:'Suivez-nous',legal:[['Mentions légales','/mentions-legales.html'],['Confidentialité','/politique-confidentialite.html'],['Cookies','/politique-cookies.html']]},
@@ -214,7 +230,7 @@ function allProjects(){
 function render(){
  const c=CONTENT,u=UI[LANG],U=URLS[LANG];
  document.documentElement.lang=LANG;
- if(c.seo&&c.seo.home){document.title=t(c.seo.home.title);const m=document.querySelector('meta[name="description"]');if(m)m.content=t(c.seo.home.description);}
+ const SEO=PAGE.title?{title:PAGE.title,description:PAGE.desc}:(c.seo&&c.seo[PAGE.seo]);if(SEO){document.title=t(SEO.title);const m=document.querySelector('meta[name="description"]');if(m)m.content=t(SEO.description);}
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
  /* navigation */
  [['nav-about','about','about'],['nav-references','references','references'],['nav-jobs','jobs','jobs'],['nav-contact','contact','contact']].forEach(([id,k,uk])=>{const a=$(id);a.textContent=t(c.nav[k]);a.href=U[uk];});
@@ -222,25 +238,11 @@ function render(){
  $('logo-home').href='/';
  const cta=$('cta-top');cta.textContent=u.quote;cta.href=U.contact;
  ['top-facebook','footer-facebook'].forEach(i=>$(i).href=c.site.facebook||'#');['top-instagram','footer-instagram'].forEach(i=>$(i).href=c.site.instagram||'#');
- /* héro */
- const h=c.hero;$('accueil').style.backgroundImage='url("'+img(h.image)+'")';
- txt('hero-kicker',t(h.kicker));
- const ht=t(h.title),parts=ht.split(/<br\s*\/?>/i);
- htm('hero-title',esc(parts[0].replace(/<[^>]+>/g,'')));
- const motto=ht.match(/<span>([\s\S]*?)<\/span>/i);htm('hero-quote',motto?esc(motto[1].replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')):'');
- txt('hero-text',t(h.text));htm('hero-checks',u.checks.map(x=>'<li>'+esc(x)+'</li>').join(''));
- const hq=$('hero-quote-btn');hq.textContent=u.quote+' →';hq.href=U.contact;const hr=$('hero-refs');hr.textContent=u.refs+' →';hr.href=U.references;
- /* méthode */
- const p=c.process;txt('process-kicker',t(p.kicker));txt('process-title',t(p.title));
- htm('process-steps',(p.steps||[]).map((s,i)=>'<li class="reveal"><span class="n">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(t(s.name))+'</h3><p>'+esc(t(s.text))+'</p></li>').join(''));
- /* bandeau contact */
- const ct=c.contact;txt('home-contact-kicker',t(ct.kicker));htm('home-contact-title',esc(t(ct.title).replace(/<br\s*\/?>/gi,' ')));txt('home-contact-intro',t(ct.intro));
- const hl=$('home-contact-link');hl.textContent=u.quote+' →';hl.href=U.contact;
- const bandImg=(c.references.items[0]&&c.references.items[0].projects[1]&&c.references.items[0].projects[1].images||[])[2];$('home-band').style.backgroundImage='url("'+img(bandImg||h.image)+'")';
+ if(window.renderPage)renderPage(c,u,U);
  /* carte */
- txt('map-kicker',u.mapKicker);txt('map-title',u.mapTitle);txt('map-subtitle',u.mapSub);
+ if($('map-section')){txt('map-kicker',u.mapKicker);txt('map-title',u.mapTitle);txt('map-subtitle',u.mapSub);
  htm('map-legend','<span><i class="lg-done"></i>'+u.done+'</span><span><i class="lg-cur"></i>'+u.live+'</span>');
- renderFilters();
+ renderFilters();}
  /* pied de page */
  txt('footer-description',t(c.footer.description));txt('footer-contact-title',u.contactT);txt('footer-nav-title',u.navT);txt('footer-social-title',u.socialT);
  htm('footer-phone','<a href="tel:'+esc((c.site.phone||'').replace(/\s/g,''))+'">'+esc(c.site.phone||'')+'</a>');htm('footer-email','<a href="mailto:'+esc(c.site.email||'')+'">'+esc(c.site.email||'')+'</a>');
@@ -249,6 +251,11 @@ function render(){
  txt('footer-copyright',t(c.footer.copyright));htm('footer-legal',u.legal.map(([l,hr])=>'<a href="'+hr+'">'+esc(l)+'</a>').join(''));
  observe();
 }
+function renderProcess(c){const p=c.process;if(!$('process-steps'))return;txt('process-kicker',t(p.kicker));txt('process-title',t(p.title));
+ htm('process-steps',(p.steps||[]).map((s,i)=>'<li class="reveal"><span class="n">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(t(s.name))+'</h3><p>'+esc(t(s.text))+'</p></li>').join(''));}
+function renderBand(c,u,U){if(!$('home-band'))return;const ct=c.contact;txt('home-contact-kicker',t(ct.kicker));htm('home-contact-title',esc(t(ct.title).replace(/<br\s*\/?>/gi,' ')));txt('home-contact-intro',t(ct.intro));
+ const hl=$('home-contact-link');hl.textContent=u.quote+' →';hl.href=U.contact;
+ const bandImg=(c.references.items[0]&&c.references.items[0].projects[1]&&c.references.items[0].projects[1].images||[])[2];$('home-band').style.backgroundImage='url("'+img(bandImg||c.hero.image)+'")';}
 function shortPlace(a){if(!a)return'';const m=a.match(/\d{4,5}\s+(.+)$/);return m?m[1]:a;}
 /* filtres + carte */
 let MAP=null,LAYER=null,FILTER='all';
@@ -275,7 +282,9 @@ function drawMarkers(fit){
 $('map-fs').onclick=()=>{const b=$('map-box');b.classList.toggle('fs');document.body.style.overflow=b.classList.contains('fs')?'hidden':'';setTimeout(()=>MAP&&MAP.invalidateSize(),60);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('map-box').classList.contains('fs'))$('map-fs').click();});
 /* langue : les autres pages ne connaissent que FR/DE, on ne leur transmet donc jamais "en" */
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.lang;localStorage.setItem('roofconLangHome',LANG);localStorage.setItem('roofconLang',LANG==='de'?'de':'fr');render();drawMarkers(false);});
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{const L=b.dataset.lang;localStorage.setItem('roofconLangHome',L);localStorage.setItem('roofconLang',L==='de'?'de':'fr');
+ const target=PAGE.paths[L]||PAGE.paths.fr;if(target!==location.pathname){location.href=target+(L==='en'?'?lang=en':'');return;}
+ LANG=L;history.replaceState(null,'',location.pathname+(L==='en'?'?lang=en':''));render();drawMarkers(false);});
 /* en-tête */
 const H=$('site-header');function onScroll(){H.classList.toggle('solid',scrollY>60);}addEventListener('scroll',onScroll,{passive:true});onScroll();
 $('mobile-menu-button').onclick=()=>H.classList.toggle('menu-open');document.querySelectorAll('#main-menu a').forEach(a=>a.addEventListener('click',()=>H.classList.remove('menu-open')));
@@ -283,7 +292,7 @@ $('mobile-menu-button').onclick=()=>H.classList.toggle('menu-open');document.que
 let IO=null;function observe(){if(!('IntersectionObserver' in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return;}
  IO=IO||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');IO.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal:not(.in)').forEach(e=>IO.observe(e));}
 fetch('/content.json?v='+Date.now()).then(r=>r.json()).then(d=>{CONTENT=d;render();
- const mo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mo.disconnect();initMap();}},{rootMargin:'300px'});mo.observe($('map-section'));
+ const mo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){mo.disconnect();initMap();}},{rootMargin:'300px'});if($('map-section'))mo.observe($('map-section'));
 }).catch(e=>console.error('Impossible de charger content.json',e));
 </script>
 </body>
