@@ -927,7 +927,8 @@
         "description": {
           "fr": "",
           "de": ""
-        }
+        },
+        "slugDe": "bueros-moenchengladbach"
       }
     ]
   },
@@ -969,11 +970,13 @@
     "currentProjects": {
       "title": {
         "fr": "Projets en cours | Chantiers ROOFCON au Luxembourg",
-        "de": "Aktuelle Projekte | Baustellen von ROOFCON in Luxemburg"
+        "de": "Aktuelle Projekte | Baustellen von ROOFCON in Luxemburg",
+        "en": "Current projects | ROOFCON building sites in Luxembourg"
       },
       "description": {
         "fr": "Découvrez les projets actuellement réalisés par les équipes ROOFCON sur leurs chantiers au Luxembourg.",
-        "de": "Entdecken Sie die aktuellen Bauprojekte, die von den Teams von ROOFCON in Luxemburg realisiert werden."
+        "de": "Entdecken Sie die aktuellen Bauprojekte, die von den Teams von ROOFCON in Luxemburg realisiert werden.",
+        "en": "Discover the projects currently being built by the ROOFCON teams in Luxembourg and the Greater Region."
       }
     },
     "jobs": {

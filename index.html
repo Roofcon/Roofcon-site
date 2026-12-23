@@ -219,7 +219,7 @@ function htm(id,v){const e=$(id);if(e)e.innerHTML=v;}
 function img(src){if(!src)return'';return src.startsWith('/')||src.startsWith('http')?src:'/'+src;}
 function catOf(id){return (CONTENT.references.items||[]).find(c=>c.id===id);}
 function projUrl(cat,p){const u=LANG==='de'?'/referenzen/':'/realisations/';const cs=cat&&cat.slug?(LANG==='de'?cat.slug.de:cat.slug.fr):'';return u+cs+'/'+(p.slug?p.slug+'/':'');}
-function curUrl(p){return (LANG==='de'?'/aktuelle-projekte/':'/projets-en-cours/')+(p.slug?p.slug+'/':'');}
+function curUrl(p){const sl=LANG==='de'?(p.slugDe||p.slug):p.slug;return (LANG==='de'?'/aktuelle-projekte/':'/projets-en-cours/')+(sl?sl+'/':'')+(LANG==='en'?'?lang=en':'');}
 /* tous les chantiers (terminés + en cours) */
 function allProjects(){
  const out=[];const c=CONTENT;
