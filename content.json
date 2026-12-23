@@ -738,26 +738,31 @@
   "jobs": {
     "kicker": {
       "fr": "Offres d’emploi",
-      "de": "Stellenangebote"
+      "de": "Stellenangebote",
+      "en": "Careers"
     },
     "title": {
       "fr": "Rejoignez l’équipe ROOFCON",
-      "de": "Werden Sie Teil des ROOFCON-Teams"
+      "de": "Werden Sie Teil des ROOFCON-Teams",
+      "en": "Join the ROOFCON team"
     },
     "intro": {
       "fr": "Découvrez les opportunités professionnelles chez ROOFCON et participez à des projets variés dans les domaines de la construction bois, de la charpente, de la toiture et des façades ventilées. Nous recherchons des personnes motivées, attachées au travail bien fait et désireuses de mettre leur savoir-faire au service de réalisations de qualité.",
-      "de": "Entdecken Sie berufliche Möglichkeiten bei ROOFCON und arbeiten Sie an vielseitigen Projekten in den Bereichen Holzbau, Dachkonstruktionen, Dachdeckerarbeiten und hinterlüftete Fassaden mit. Wir suchen motivierte Menschen, die Wert auf sorgfältige Arbeit legen und ihre Fähigkeiten bei hochwertigen Bauprojekten einbringen möchten."
+      "de": "Entdecken Sie berufliche Möglichkeiten bei ROOFCON und arbeiten Sie an vielseitigen Projekten in den Bereichen Holzbau, Dachkonstruktionen, Dachdeckerarbeiten und hinterlüftete Fassaden mit. Wir suchen motivierte Menschen, die Wert auf sorgfältige Arbeit legen und ihre Fähigkeiten bei hochwertigen Bauprojekten einbringen möchten.",
+      "en": "Discover career opportunities at ROOFCON and take part in varied projects in timber construction, roof structures, roofing and ventilated façades. We are looking for motivated people who care about quality work and want to put their skills into high-quality projects."
     },
     "items": [
       {
         "id": "job-1789375039262",
         "title": {
           "fr": "COUVREURS/CHARPENTIERS (h/f/x) ",
-          "de": "DACHDECKER/ZIMMERER (m/w/x)"
+          "de": "DACHDECKER/ZIMMERER (m/w/x)",
+          "en": "ROOFERS/CARPENTERS (m/f/x)"
         },
         "description": {
           "fr": "Vous avez de l´expérience dans le domaine des toitures et souhaitez relever de nouveaux défis ? Rejoignez notre équipe pour des projets variés et stimulants. ",
-          "de": "Sie verfügen über Erfahrung im Bereich Dachdeckerarbeiten und möchten sich neuen Herausforderungen stellen? Werden Sie Teil unseres Teams und arbeiten Sie an abwechslungsreichen und spannenden Projekten mit. "
+          "de": "Sie verfügen über Erfahrung im Bereich Dachdeckerarbeiten und möchten sich neuen Herausforderungen stellen? Werden Sie Teil unseres Teams und arbeiten Sie an abwechslungsreichen und spannenden Projekten mit. ",
+          "en": "Do you have experience in roofing and want to take on new challenges? Join our team for varied and stimulating projects."
         },
         "images": {
           "fr": "images/jobs/job-1789375039262-fr-1793105316678-3gioki.png",
@@ -982,21 +987,25 @@
     "jobs": {
       "title": {
         "fr": "Offres d'emploi | Rejoindre ROOFCON au Luxembourg",
-        "de": "Karriere | Arbeiten bei ROOFCON in Luxemburg"
+        "de": "Karriere | Arbeiten bei ROOFCON in Luxemburg",
+        "en": "Careers | Join ROOFCON in Luxembourg"
       },
       "description": {
         "fr": "Découvrez les opportunités professionnelles chez ROOFCON au Luxembourg et rejoignez une équipe spécialisée dans la construction, la toiture et le bois.",
-        "de": "Entdecken Sie berufliche Möglichkeiten bei ROOFCON in Luxemburg und werden Sie Teil eines Teams für Bau, Dach und Holzbau."
+        "de": "Entdecken Sie berufliche Möglichkeiten bei ROOFCON in Luxemburg und werden Sie Teil eines Teams für Bau, Dach und Holzbau.",
+        "en": "Job offers at ROOFCON: roofers, carpenters and timber construction professionals in Luxembourg."
       }
     },
     "contact": {
       "title": {
         "fr": "Contact | ROOFCON Luxembourg",
-        "de": "Kontakt | ROOFCON Luxemburg"
+        "de": "Kontakt | ROOFCON Luxemburg",
+        "en": "Contact | ROOFCON – Luxembourg"
       },
       "description": {
         "fr": "Contactez ROOFCON pour vos projets de construction, toiture, charpente, façade ventilée ou ossature bois au Luxembourg.",
-        "de": "Kontaktieren Sie ROOFCON für Ihre Bau-, Dach-, Holzbau-, Fassaden- oder Holzrahmenbauprojekte in Luxemburg."
+        "de": "Kontaktieren Sie ROOFCON für Ihre Bau-, Dach-, Holzbau-, Fassaden- oder Holzrahmenbauprojekte in Luxemburg.",
+        "en": "Contact ROOFCON for your roofing, timber frame, ventilated façade or timber-frame construction project in Luxembourg."
       }
     }
   }
