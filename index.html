@@ -112,7 +112,7 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{fon
 .hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:end;padding:200px 0 90px}
 .kicker{display:flex;align-items:center;gap:16px;font-size:12.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--brown)}.kicker::before{content:"";width:54px;height:2px;background:currentColor;flex:none}
 .hero .kicker,.dark .kicker,.band .kicker{color:var(--brown-light)}.hero .kicker{text-shadow:0 1px 10px rgba(0,0,0,.5)}
-.hero h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;font-size:clamp(38px,5.6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:22px 0 0}
+.hero h1{overflow-wrap:break-word;font-size:clamp(38px,5.6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:22px 0 0}
 .motto{text-shadow:0 1px 12px rgba(0,0,0,.5);margin-top:20px;font-size:clamp(18px,1.7vw,24px);line-height:1.35;color:var(--brown-light);font-weight:700}
 .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;padding:16px 24px;border-radius:6px;background:var(--brown);color:#fff;transition:background .25s}.btn:hover{background:var(--brown-dark)}.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6)}.btn.ghost:hover{background:rgba(255,255,255,.12)}
 .side p{font-size:clamp(16px,1.25vw,18.5px);line-height:1.65;text-shadow:0 1px 14px rgba(0,0,0,.55)}
@@ -149,7 +149,7 @@ footer{background:#141213;color:rgba(255,255,255,.65);padding:70px 0 30px;font-s
 .ft .lg{width:160px;height:78px;background:var(--logo-light) left/contain no-repeat;margin-bottom:16px}.ft .soc{display:flex;gap:8px}.ft .soc a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;justify-content:center}.ft .soc svg{width:16px;height:16px;fill:#fff}.ft .soc a:hover{background:var(--brown);border-color:var(--brown)}
 .fb{border-top:1px solid rgba(255,255,255,.1);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fb nav{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:980px){.hero-in,.who{grid-template-columns:1fr;gap:40px}.steps{grid-template-columns:1fr 1fr}.svcs{grid-template-columns:1fr 1fr;grid-template-rows:auto}.svc{height:230px}.svc:first-child{grid-row:auto;grid-column:span 2;height:300px}.pjs{grid-template-columns:1fr}.ft{grid-template-columns:1fr 1fr}.head,.band .wrap{flex-direction:column;align-items:flex-start}section{padding:90px 0}}
-@media(max-width:600px){.hero::after{background:linear-gradient(180deg,rgba(20,16,14,.35),rgba(20,16,14,.55) 35%,rgba(20,16,14,.85))}.hero-in{padding:150px 0 60px}.steps{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.svc:first-child{grid-column:auto}.ft{grid-template-columns:1fr}.map-box{height:460px}.lang button{width:30px}.who-img::after{left:-12px;bottom:-12px}}
+@media(max-width:600px){.hero h1{hyphens:auto;-webkit-hyphens:auto}.hero::after{background:linear-gradient(180deg,rgba(20,16,14,.35),rgba(20,16,14,.55) 35%,rgba(20,16,14,.85))}.hero-in{padding:150px 0 60px}.steps{grid-template-columns:1fr}.svcs{grid-template-columns:1fr}.svc:first-child{grid-column:auto}.ft{grid-template-columns:1fr}.map-box{height:460px}.lang button{width:30px}.who-img::after{left:-12px;bottom:-12px}}
 </style>
 </head>
 <body>
@@ -166,11 +166,7 @@ footer{background:#141213;color:rgba(255,255,255,.65);padding:70px 0 30px;font-s
 <div class="btns"><a class="btn" id="hero-quote-btn" href="/contact/"></a><a class="btn ghost" id="hero-refs" href="/realisations/"></a></div></div>
 <div class="side"><p id="hero-text"></p><ul class="checks" id="hero-checks"></ul></div>
 </div></section>
-<section><div class="wrap who"><div class="reveal"><p class="kicker" id="who-kicker"></p><h2 class="h2" id="who-intro"></h2><p id="who-text1"></p><p id="who-text2"></p><a class="link" id="who-link" href="/qui-sommes-nous/"></a></div>
-<div class="who-img reveal"><img id="who-img" src="/images/realisations/project-1797837549067-2.jpg" alt="" loading="lazy"></div></div></section>
 <section class="dark"><div class="wrap"><p class="kicker" id="process-kicker"></p><h2 class="h2" id="process-title"></h2><ul class="steps" id="process-steps"></ul></div></section>
-<section id="home-services-preview"><div class="wrap"><div class="head"><div><p class="kicker" id="home-services-kicker"></p><h2 class="h2" id="home-services-title"></h2></div><a class="link" id="home-services-link" href="/services/"></a></div><div class="svcs" id="home-services-grid"></div></div></section>
-<section class="beige" id="home-projects-section"><div class="wrap"><div class="head"><div><p class="kicker" id="home-projects-kicker"></p><h2 class="h2" id="home-projects-title"></h2></div><a class="link" id="home-projects-link-done" href="/realisations/"></a></div><div class="pjs" id="home-projects-grid"></div></div></section>
 <div class="band" id="home-band"><div class="wrap"><div><p class="kicker" id="home-contact-kicker"></p><h2 class="h2" id="home-contact-title"></h2><p id="home-contact-intro"></p></div><a class="btn" id="home-contact-link" href="/contact/"></a></div></div>
 <section class="rmap" id="map-section"><div class="wrap"><div class="rmap-top"><div><p class="kicker" id="map-kicker"></p><h2 class="h2" id="map-title"></h2><p id="map-subtitle"></p></div><div class="legend" id="map-legend"></div></div>
 <div class="filters" id="map-filters"></div></div>
@@ -234,21 +230,9 @@ function render(){
  const motto=ht.match(/<span>([\s\S]*?)<\/span>/i);htm('hero-quote',motto?esc(motto[1].replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'')):'');
  txt('hero-text',t(h.text));htm('hero-checks',u.checks.map(x=>'<li>'+esc(x)+'</li>').join(''));
  const hq=$('hero-quote-btn');hq.textContent=u.quote+' →';hq.href=U.contact;const hr=$('hero-refs');hr.textContent=u.refs+' →';hr.href=U.references;
- /* qui sommes-nous */
- const w=c.who;txt('who-kicker',t(w.kicker));txt('who-intro',t(w.intro));txt('who-text1',t(w.text1));
- htm('who-text2','<strong>'+esc(t(w.text2))+'</strong> '+esc(t(w.text3)));const wl=$('who-link');wl.textContent=u.who;wl.href=U.who;
  /* méthode */
  const p=c.process;txt('process-kicker',t(p.kicker));txt('process-title',t(p.title));
  htm('process-steps',(p.steps||[]).map((s,i)=>'<li class="reveal"><span class="n">'+String(i+1).padStart(2,'0')+'</span><h3>'+esc(t(s.name))+'</h3><p>'+esc(t(s.text))+'</p></li>').join(''));
- /* services */
- txt('home-services-kicker',t(c.about.kicker));txt('home-services-title',{fr:'Des solutions adaptées à chaque projet.',de:'Lösungen für jedes Projekt.',en:'Solutions tailored to every project.'}[LANG]);
- const sl=$('home-services-link');sl.textContent=u.services;sl.href=U.about;
- htm('home-services-grid',(c.about.poles||[]).slice(0,5).map((po,i)=>'<a class="svc reveal" href="'+(SVC_URL[LANG][po.id]||U.about)+'"><img src="'+esc(img(po.image))+'" alt="'+esc(t(po.title))+'" loading="lazy"><span><small>'+esc(po.number||String(i+1).padStart(2,'0'))+'</small>'+esc(t(po.title))+'</span></a>').join(''));
- /* derniers chantiers */
- txt('home-projects-kicker',t(c.references.kicker));txt('home-projects-title',u.projTitle);const pl=$('home-projects-link-done');pl.textContent=u.allRefs;pl.href=U.references;
- const list=allProjects().slice(0,3);
- htm('home-projects-grid',list.map(x=>'<a class="pj reveal" href="'+esc(x.url)+'"><div class="pj-img">'+(x.img?'<img src="'+esc(x.img)+'" alt="'+esc(x.title)+'" loading="lazy">':'')+'<em class="'+(x.live?'live':'')+'">'+(x.live?u.live:u.done)+'</em></div><div class="pj-body"><small>'+esc(x.catTitle)+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(shortPlace(x.place))+(x.year?' · '+esc(x.year):'')+'</p></div></a>').join(''));
- $('home-projects-section').style.display=list.length?'':'none';
  /* bandeau contact */
  const ct=c.contact;txt('home-contact-kicker',t(ct.kicker));htm('home-contact-title',esc(t(ct.title).replace(/<br\s*\/?>/gi,' ')));txt('home-contact-intro',t(ct.intro));
  const hl=$('home-contact-link');hl.textContent=u.quote+' →';hl.href=U.contact;
