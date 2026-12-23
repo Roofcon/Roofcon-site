@@ -7,7 +7,8 @@
     "address": "Z.A.E.R Op Stackem 5, 9952 Drinklange",
     "hours": {
       "fr": "Lundi au vendredi · 08h00 – 17h00",
-      "de": "Montag bis Freitag · 08:00 – 17:00"
+      "de": "Montag bis Freitag · 08:00 – 17:00",
+      "en": "Monday to Friday · 8:00 am – 5:00 pm"
     },
     "facebook": "https://www.facebook.com/profile.php?id=61594591794889",
     "instagram": "https://www.instagram.com/roofcon.lu/"
@@ -15,42 +16,51 @@
   "nav": {
     "home": {
       "fr": "Accueil",
-      "de": "Startseite"
+      "de": "Startseite",
+      "en": "Home"
     },
     "about": {
       "fr": "Nos services",
-      "de": "Unsere Leistungen"
+      "de": "Unsere Leistungen",
+      "en": "Our services"
     },
     "references": {
       "fr": "Réalisations",
-      "de": "Projekte"
+      "de": "Projekte",
+      "en": "Projects"
     },
     "jobs": {
       "fr": "Offres d'emploi",
-      "de": "Stellenangebote"
+      "de": "Stellenangebote",
+      "en": "Careers"
     },
     "contact": {
       "fr": "Contact",
-      "de": "Kontakt"
+      "de": "Kontakt",
+      "en": "Contact"
     }
   },
   "hero": {
     "kicker": {
       "fr": "Bienvenue chez ROOFCON",
-      "de": "Willkommen bei ROOFCON"
+      "de": "Willkommen bei ROOFCON",
+      "en": "Welcome to ROOFCON"
     },
     "title": {
       "fr": "Construction bois, toitures, charpentes et façades au Luxembourg<br><span>Planifier, calculer, dessiner, fabriquer, construire.<br>Tel est notre devise.</span>",
-      "de": "Holzbau, Dächer, Holzbaukonstruktionen und Fassaden in Luxemburg<br><span>Planen, berechnen, zeichnen, fertigen, bauen.<br>Das ist unser Motto.</span>"
+      "de": "Holzbau, Dächer, Holzbaukonstruktionen und Fassaden in Luxemburg<br><span>Planen, berechnen, zeichnen, fertigen, bauen.<br>Das ist unser Motto.</span>",
+      "en": "Timber construction, roofs, timber frames and façades in Luxembourg<br><span>Plan, calculate, draw, manufacture, build.<br>That is our motto.</span>"
     },
     "text": {
       "fr": "ROOFCON accompagne vos projets de construction et de rénovation au Luxembourg et dans la Grande Région. Notre savoir-faire couvre les façades ventilées, les toitures plates, les charpentes, les couvertures ainsi que les maisons et annexes en ossature bois. Nous mettons notre expertise technique et notre expérience au service de réalisations solides, durables et soignées.",
-      "de": "ROOFCON begleitet Ihre Bau- und Renovierungsprojekte in Luxemburg und der Großregion. Unser Leistungsspektrum umfasst hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dacheindeckungen sowie Häuser und Anbauten in Holzrahmenbauweise. Mit technischem Know-how und Erfahrung setzen wir Projekte solide, langlebig und hochwertig um."
+      "de": "ROOFCON begleitet Ihre Bau- und Renovierungsprojekte in Luxemburg und der Großregion. Unser Leistungsspektrum umfasst hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dacheindeckungen sowie Häuser und Anbauten in Holzrahmenbauweise. Mit technischem Know-how und Erfahrung setzen wir Projekte solide, langlebig und hochwertig um.",
+      "en": "ROOFCON supports your construction and renovation projects in Luxembourg and the Greater Region. Our expertise covers ventilated façades, flat roofs, timber frames, roof coverings, as well as timber-frame houses and extensions. We put our technical know-how and experience into solid, durable and carefully finished projects."
     },
     "image": "images/hero/hero-1789642586728.jpg",
     "aboutButton": {
       "fr": "Qui sommes-nous ?",
-      "de": "Wer sind wir?"
+      "de": "Wer sind wir?",
+      "en": "Who are we?"
     },
     "referencesButton": {
       "fr": "",
@@ -60,82 +70,139 @@
   "who": {
     "kicker": {
       "fr": "Qui sommes-nous ?",
-      "de": "Wer sind wir?"
+      "de": "Wer sind wir?",
+      "en": "Who are we?"
     },
     "title": {
       "fr": "ROOFCON",
-      "de": "ROOFCON "
+      "de": "ROOFCON ",
+      "en": "ROOFCON"
     },
     "intro": {
       "fr": "Synonyme d'une longue expérience, d'un savoir-faire technique et d'un savoir-faire artisanal de haute qualité.",
-      "de": "Steht für langjährige Erfahrung, technisches Know-how und hochwertiges Handwerk. "
+      "de": "Steht für langjährige Erfahrung, technisches Know-how und hochwertiges Handwerk. ",
+      "en": "Synonymous with long experience, technical know-how and high-quality craftsmanship."
     },
     "text1": {
       "fr": "Derrière ROOFCON se trouvent Joël Brück et Gregor Schütz. Après de nombreuses années d’expérience dans différents domaines de la construction en bois, de la charpente, de la couverture et des façades, nous avons réuni nos compétences afin de mener à bien des projets de manière globale.",
-      "de": "Hinter ROOFCON stehen Joël Brück und Gregor Schütz. Nach langjähriger Erfahrung in verschiedenen Bereichen des Holzbaus, des Zimmerhandwerks, des Dachdeckerhandwerks und des Fassadenbaus haben wir unsere Kompetenzen gebündelt, um Projekte ganzheitlich umzusetzen."
+      "de": "Hinter ROOFCON stehen Joël Brück und Gregor Schütz. Nach langjähriger Erfahrung in verschiedenen Bereichen des Holzbaus, des Zimmerhandwerks, des Dachdeckerhandwerks und des Fassadenbaus haben wir unsere Kompetenzen gebündelt, um Projekte ganzheitlich umzusetzen.",
+      "en": "Behind ROOFCON are Joël Brück and Gregor Schütz. After many years of experience in timber construction, carpentry, roofing and façades, we combined our skills to deliver projects from start to finish."
     },
     "text2": {
       "fr": "Notre atout : une offre tout-en-un.",
-      "de": "Unsere Stärke: Alles aus einer Hand. "
+      "de": "Unsere Stärke: Alles aus einer Hand. ",
+      "en": "Our strength: everything from a single source."
     },
     "text3": {
       "fr": "De l’entretien initial au conseil et à l’estimation, en passant par la conception, le développement, les calculs statiques et les plans techniques, tout est réalisé au sein de notre propre équipe. ",
-      "de": "Vom Erstgespräch über Beratung und Kalkulation bis hin zur Planung, Entwicklung, statischen Berechnung und technischen Zeichnung - alles entsteht bei uns im eigenen Team. "
+      "de": "Vom Erstgespräch über Beratung und Kalkulation bis hin zur Planung, Entwicklung, statischen Berechnung und technischen Zeichnung - alles entsteht bei uns im eigenen Team. ",
+      "en": "From the first meeting, advice and estimate to design, development, structural calculations and technical drawings, everything is done within our own team."
     },
     "text4": {
       "fr": "La conception et la réalisation de charpentes et structures en bois, la fabrication et le montage de constructions bois complexes, ainsi que la réalisation dans les règles de l’art de nos travaux de toiture, couverture et façade ventilée, sont également assurés par notre équipe.",
-      "de": "Die Planung und Ausführung von Dachstühlen und Holzkonstruktionen, die Fertigung und Montage komplexer Holzkonstruktionen sowie die fachgerechte Ausführung unserer Arbeiten im Bereich Dachdeckerarbeiten, Dachabdeckungen und hinterlüftete Fassaden werden ebenfalls von unserem Team übernommen."
+      "de": "Die Planung und Ausführung von Dachstühlen und Holzkonstruktionen, die Fertigung und Montage komplexer Holzkonstruktionen sowie die fachgerechte Ausführung unserer Arbeiten im Bereich Dachdeckerarbeiten, Dachabdeckungen und hinterlüftete Fassaden werden ebenfalls von unserem Team übernommen.",
+      "en": "The design and construction of roof structures and timber frames, the manufacture and assembly of complex timber structures, and the professional execution of our roofing, roof covering and ventilated façade work are also carried out by our team."
     },
     "objective": {
       "fr": "Nous concevons, calculons, dessinons, fabriquons et construisons. Avec un interlocuteur unique et une exigence commune en matière de qualité.",
-      "de": "Wir planen, berechnen, zeichnen, fertigen und bauen - mit einem Ansprechpartner und einem gemeinsamen Qualitätsanspruch."
+      "de": "Wir planen, berechnen, zeichnen, fertigen und bauen - mit einem Ansprechpartner und einem gemeinsamen Qualitätsanspruch.",
+      "en": "We design, calculate, draw, manufacture and build – with a single point of contact and a shared commitment to quality."
     },
     "hallcon": {
       "fr": "Découvrir nos réalisations →",
-      "de": "Unsere Referenzen entdecken →"
+      "de": "Unsere Referenzen entdecken →",
+      "en": "Discover our projects →"
     }
   },
   "process": {
-    "kicker": { "fr": "Notre méthode", "de": "Unsere Arbeitsweise" },
+    "kicker": {
+      "fr": "Notre méthode",
+      "de": "Unsere Arbeitsweise",
+      "en": "Our method"
+    },
     "title": {
       "fr": "Un interlocuteur unique, de l’idée au chantier",
-      "de": "Ein Ansprechpartner – von der Idee bis zur Baustelle"
+      "de": "Ein Ansprechpartner – von der Idee bis zur Baustelle",
+      "en": "One point of contact, from the idea to the building site"
     },
     "steps": [
       {
-        "name": { "fr": "Concevoir", "de": "Konzipieren" },
-        "text": { "fr": "Premier entretien, conseil et estimation de votre projet.", "de": "Erstgespräch, Beratung und Kostenschätzung Ihres Projekts." }
+        "name": {
+          "fr": "Concevoir",
+          "de": "Konzipieren",
+          "en": "Design"
+        },
+        "text": {
+          "fr": "Premier entretien, conseil et estimation de votre projet.",
+          "de": "Erstgespräch, Beratung und Kostenschätzung Ihres Projekts.",
+          "en": "First meeting, advice and estimate for your project."
+        }
       },
       {
-        "name": { "fr": "Calculer", "de": "Berechnen" },
-        "text": { "fr": "Calculs statiques réalisés par notre propre équipe.", "de": "Statische Berechnungen durch unser eigenes Team." }
+        "name": {
+          "fr": "Calculer",
+          "de": "Berechnen",
+          "en": "Calculate"
+        },
+        "text": {
+          "fr": "Calculs statiques réalisés par notre propre équipe.",
+          "de": "Statische Berechnungen durch unser eigenes Team.",
+          "en": "Structural calculations by our own team."
+        }
       },
       {
-        "name": { "fr": "Dessiner", "de": "Zeichnen" },
-        "text": { "fr": "Plans techniques et développement détaillé.", "de": "Technische Pläne und detaillierte Ausarbeitung." }
+        "name": {
+          "fr": "Dessiner",
+          "de": "Zeichnen",
+          "en": "Draw"
+        },
+        "text": {
+          "fr": "Plans techniques et développement détaillé.",
+          "de": "Technische Pläne und detaillierte Ausarbeitung.",
+          "en": "Technical drawings and detailed development."
+        }
       },
       {
-        "name": { "fr": "Fabriquer", "de": "Fertigen" },
-        "text": { "fr": "Préfabrication des charpentes et structures bois.", "de": "Vorfertigung von Dachstühlen und Holzkonstruktionen." }
+        "name": {
+          "fr": "Fabriquer",
+          "de": "Fertigen",
+          "en": "Manufacture"
+        },
+        "text": {
+          "fr": "Préfabrication des charpentes et structures bois.",
+          "de": "Vorfertigung von Dachstühlen und Holzkonstruktionen.",
+          "en": "Prefabrication of roof structures and timber frames."
+        }
       },
       {
-        "name": { "fr": "Construire", "de": "Bauen" },
-        "text": { "fr": "Montage, toiture, couverture et façade ventilée.", "de": "Montage, Bedachung und hinterlüftete Fassade." }
+        "name": {
+          "fr": "Construire",
+          "de": "Bauen",
+          "en": "Build"
+        },
+        "text": {
+          "fr": "Montage, toiture, couverture et façade ventilée.",
+          "de": "Montage, Bedachung und hinterlüftete Fassade.",
+          "en": "Assembly, roofing, roof covering and ventilated façade."
+        }
       }
     ]
   },
   "about": {
     "kicker": {
       "fr": "Nos services",
-      "de": "Unsere Leistungen"
+      "de": "Unsere Leistungen",
+      "en": "Our services"
     },
     "title": {
       "fr": "Nos services en construction bois, toiture, charpente, couvertures et façade",
-      "de": "Unsere Leistungen in Holzbau, Dach, Holzbaukonstruktionen, Dacheindeckungen und Fassaden"
+      "de": "Unsere Leistungen in Holzbau, Dach, Holzbaukonstruktionen, Dacheindeckungen und Fassaden",
+      "en": "Our services in timber construction, roofing, timber frames, roof coverings and façades"
     },
     "intro": {
       "fr": "ROOFCON intervient dans plusieurs domaines complémentaires de la construction et de l'enveloppe du bâtiment au Luxembourg et dans la Grande Région. De la réalisation de façades ventilées et de toitures plates à la conception et au montage de charpentes et de structures en bois, nous réunissons différentes compétences au sein d'une même équipe. Nous réalisons également des travaux de couverture ainsi que des maisons et annexes en ossature bois. Notre objectif : proposer à chaque projet une solution technique durable, précise et adaptée aux exigences du bâtiment.",
-      "de": "ROOFCON ist in mehreren sich ergänzenden Bereichen des Bauwesens und der Gebäudehülle in Luxemburg und der Großregion tätig. Von der Ausführung hinterlüfteter Fassaden und Flachdächer bis zur Planung und Montage von Dachstühlen und Holzkonstruktionen vereinen wir verschiedene Kompetenzen in einem Team. Darüber hinaus führen wir Dacheindeckungen sowie Häuser und Anbauten in Holzrahmenbauweise aus. Unser Ziel ist es, für jedes Projekt eine technisch durchdachte, langlebige und präzise Lösung zu bieten, die den Anforderungen des Gebäudes entspricht."
+      "de": "ROOFCON ist in mehreren sich ergänzenden Bereichen des Bauwesens und der Gebäudehülle in Luxemburg und der Großregion tätig. Von der Ausführung hinterlüfteter Fassaden und Flachdächer bis zur Planung und Montage von Dachstühlen und Holzkonstruktionen vereinen wir verschiedene Kompetenzen in einem Team. Darüber hinaus führen wir Dacheindeckungen sowie Häuser und Anbauten in Holzrahmenbauweise aus. Unser Ziel ist es, für jedes Projekt eine technisch durchdachte, langlebige und präzise Lösung zu bieten, die den Anforderungen des Gebäudes entspricht.",
+      "en": "ROOFCON works in several complementary areas of construction and building envelopes in Luxembourg and the Greater Region: ventilated façades, flat roofs, timber frames and roof structures, roof coverings, and timber-frame houses and extensions. Our goal: a durable, precise technical solution tailored to every building."
     },
     "poles": [
       {
@@ -143,7 +210,8 @@
         "number": "01",
         "title": {
           "fr": "Façades ventilées",
-          "de": "Hinterlüftete Fassaden"
+          "de": "Hinterlüftete Fassaden",
+          "en": "Ventilated façades"
         },
         "text": {
           "fr": "Réalisation de façades ventilées pour bâtiments résidentiels, professionnels et industriels. ROOFCON assure la mise en œuvre de solutions adaptées à l'architecture du bâtiment, aux exigences techniques et au choix des matériaux, avec une attention particulière portée à la qualité des finitions.",
@@ -222,7 +290,8 @@
         "number": "02",
         "title": {
           "fr": "Toitures plates",
-          "de": "Flachdächer"
+          "de": "Flachdächer",
+          "en": "Flat roofs"
         },
         "text": {
           "fr": "Conception et réalisation de toitures plates pour les constructions neuves comme pour les projets de rénovation. ROOFCON met en œuvre des solutions adaptées à chaque bâtiment, en accordant une attention particulière à l'isolation, à l'étanchéité, aux raccords et aux détails techniques.",
@@ -297,7 +366,8 @@
         "number": "03",
         "title": {
           "fr": "Charpentes",
-          "de": "Holzkonstruktionen"
+          "de": "Holzkonstruktionen",
+          "en": "Timber frames"
         },
         "text": {
           "fr": "Conception et réalisation de charpentes et de structures en bois pour maisons, bâtiments professionnels et projets sur mesure. De la préparation des éléments à leur assemblage et leur mise en place sur chantier, ROOFCON réalise des structures adaptées aux contraintes et aux exigences de chaque projet.",
@@ -372,7 +442,8 @@
         "number": "04",
         "title": {
           "fr": "Couvertures",
-          "de": "Dachdeckungen"
+          "de": "Dachdeckungen",
+          "en": "Roof coverings"
         },
         "text": {
           "fr": "Réalisation et rénovation de couvertures de toiture pour différents types de bâtiments. ROOFCON veille à la qualité de la mise en œuvre, à la protection du bâtiment contre les intempéries et à la précision des raccords et finitions, aussi bien en construction neuve qu'en rénovation.",
@@ -447,7 +518,8 @@
         "number": "05",
         "title": {
           "fr": "Ossatures bois & petites constructions",
-          "de": "Holzrahmenbau & Kleinbauten"
+          "de": "Holzrahmenbau & Kleinbauten",
+          "en": "Timber-frame & small constructions"
         },
         "text": {
           "fr": "Construction de maisons, extensions, annexes et petites constructions en ossature bois, conçues selon les besoins de chaque projet. ROOFCON prend en charge la réalisation des structures bois avec une approche précise et adaptée aux contraintes du bâtiment, de la préparation des éléments jusqu'à leur mise en œuvre sur chantier.",
@@ -522,11 +594,13 @@
   "references": {
     "kicker": {
       "fr": "Nos projets",
-      "de": "Unsere Projekte"
+      "de": "Unsere Projekte",
+      "en": "Our projects"
     },
     "title": {
       "fr": "Nos réalisations en façades ventilées, toitures plates, charpentes, couvertures, ossature bois et petites constructions",
-      "de": "Unsere Projekte in den Bereichen hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dachdeckungen sowie Holzrahmenbau und Kleinbauten"
+      "de": "Unsere Projekte in den Bereichen hinterlüftete Fassaden, Flachdächer, Holzkonstruktionen, Dachdeckungen sowie Holzrahmenbau und Kleinbauten",
+      "en": "Our projects in ventilated façades, flat roofs, timber frames, roof coverings and timber-frame constructions"
     },
     "intro": {
       "fr": "Découvrez une sélection de réalisations réalisées par ROOFCON au Luxembourg et dans la Grande Région. Nos projets couvrent différents domaines de la construction et de l'enveloppe du bâtiment, notamment les façades ventilées, les toitures plates, les charpentes, les couvertures ainsi que les maisons et annexes en ossature bois. Chaque réalisation reflète notre approche technique, notre précision dans l'exécution et notre attention portée à la qualité des finitions.",
@@ -535,10 +609,14 @@
     "items": [
       {
         "id": "facades",
-        "slug": { "fr": "facades-ventilees", "de": "hinterlueftete-fassaden" },
+        "slug": {
+          "fr": "facades-ventilees",
+          "de": "hinterlueftete-fassaden"
+        },
         "title": {
           "fr": "Façades ventilées",
-          "de": "Hinterlüftete Fassaden"
+          "de": "Hinterlüftete Fassaden",
+          "en": "Ventilated façades"
         },
         "image": "images/realisations/facades-cover-1794313106667.png",
         "projects": [
@@ -547,11 +625,13 @@
             "slug": "roetgen",
             "title": {
               "fr": "Façade ventilée à Roetgen",
-              "de": "Hinterlüftete Fassade in Roetgen"
+              "de": "Hinterlüftete Fassade in Roetgen",
+              "en": "Ventilated façade in Roetgen"
             },
             "description": {
               "fr": "Façade ventilée en bardage bois à lames verticales, associée à des allèges en Trespa anthracite et à de grandes baies vitrées. ",
-              "de": "Hinterlüftete Fassade aus vertikaler Holzverkleidung, kombiniert mit Brüstungen aus anthrazitfarbenem Trespa und großen Fensterfronten. "
+              "de": "Hinterlüftete Fassade aus vertikaler Holzverkleidung, kombiniert mit Brüstungen aus anthrazitfarbenem Trespa und großen Fensterfronten. ",
+              "en": "Ventilated façade with vertical timber cladding, combined with anthracite Trespa spandrels and large glazed openings."
             },
             "image": "images/realisations/project-1794387077637-1794387290720-q9cnfm.png",
             "images": [
@@ -569,11 +649,13 @@
             "slug": "drinklange",
             "title": {
               "fr": "Façade ventilée à Drinklange",
-              "de": "Hinterlüftete Fassade in Drinklange"
+              "de": "Hinterlüftete Fassade in Drinklange",
+              "en": "Ventilated façade in Drinklange"
             },
             "description": {
               "fr": "Façade ventilée en bardage bois Dura Patina gris lave 21/65. Les terrasses accueilleront prochainement un garde-corps vitré.",
-              "de": "Hinterlüftete Fassade mit Holzverkleidung Dura Patina Lavagrau 21/65. Die Terrassen erhalten demnächst ein Glasgeländer."
+              "de": "Hinterlüftete Fassade mit Holzverkleidung Dura Patina Lavagrau 21/65. Die Terrassen erhalten demnächst ein Glasgeländer.",
+              "en": "Ventilated façade with Dura Patina lava grey 21/65 timber cladding. The terraces will soon receive a glass railing."
             },
             "image": "images/realisations/project-1797837549067-1.jpg",
             "images": [
@@ -592,40 +674,56 @@
       },
       {
         "id": "toitures",
-        "slug": { "fr": "toitures-plates", "de": "flachdaecher" },
+        "slug": {
+          "fr": "toitures-plates",
+          "de": "flachdaecher"
+        },
         "title": {
           "fr": "Toitures plates",
-          "de": "Flachdächer"
+          "de": "Flachdächer",
+          "en": "Flat roofs"
         },
         "image": "images/realisations/toitures-cover-1793009362485.png",
         "projects": []
       },
       {
         "id": "charpentes",
-        "slug": { "fr": "charpentes", "de": "dachstuhlbau" },
+        "slug": {
+          "fr": "charpentes",
+          "de": "dachstuhlbau"
+        },
         "title": {
           "fr": "Charpentes",
-          "de": "Holzkonstruktionen"
+          "de": "Holzkonstruktionen",
+          "en": "Timber frames"
         },
         "image": "images/realisations/charpentes-cover-1793009372760.png",
         "projects": []
       },
       {
         "id": "couvertures",
-        "slug": { "fr": "couvertures", "de": "dachdeckungen" },
+        "slug": {
+          "fr": "couvertures",
+          "de": "dachdeckungen"
+        },
         "title": {
           "fr": "Couvertures",
-          "de": "Dachdeckungen"
+          "de": "Dachdeckungen",
+          "en": "Roof coverings"
         },
         "image": "images/realisations/couvertures-cover-1793009385786.png",
         "projects": []
       },
       {
         "id": "maisons",
-        "slug": { "fr": "maisons-annexes-ossature-bois", "de": "holzhaeuser-anbauten" },
+        "slug": {
+          "fr": "maisons-annexes-ossature-bois",
+          "de": "holzhaeuser-anbauten"
+        },
         "title": {
           "fr": "Ossatures bois & petites constructions",
-          "de": "Holzrahmenbau & Kleinbauten"
+          "de": "Holzrahmenbau & Kleinbauten",
+          "en": "Timber-frame & small constructions"
         },
         "image": "images/realisations/maisons-cover-1793009401625.png",
         "projects": []
@@ -666,19 +764,23 @@
   "contact": {
     "kicker": {
       "fr": "Contact",
-      "de": "Kontakt"
+      "de": "Kontakt",
+      "en": "Contact"
     },
     "title": {
       "fr": "Vous avez un projet ?<br>Parlons-en.",
-      "de": "Sie haben ein Projekt?<br>Sprechen wir darüber."
+      "de": "Sie haben ein Projekt?<br>Sprechen wir darüber.",
+      "en": "Do you have a project?<br>Let’s talk."
     },
     "intro": {
       "fr": "Vous souhaitez obtenir un devis ou discuter de votre projet ? Contactez-nous directement.",
-      "de": "Sie möchten ein Angebot erhalten oder über Ihr Projekt sprechen? Kontaktieren Sie uns direkt."
+      "de": "Sie möchten ein Angebot erhalten oder über Ihr Projekt sprechen? Kontaktieren Sie uns direkt.",
+      "en": "Would you like a quote or to discuss your project? Contact us directly."
     },
     "cardTitle": {
       "fr": "Une question ? Un projet ?",
-      "de": "Eine Frage? Ein Projekt?"
+      "de": "Eine Frage? Ein Projekt?",
+      "en": "A question? A project?"
     },
     "cardText": {
       "fr": "Envoyez-nous votre demande et les principales informations concernant votre projet. Notre équipe pourra ensuite vous recontacter.",
@@ -686,7 +788,8 @@
     },
     "button": {
       "fr": "Envoyer ma demande",
-      "de": "Anfrage senden"
+      "de": "Anfrage senden",
+      "en": "Send my request"
     },
     "form": {
       "name": {
@@ -714,11 +817,13 @@
   "footer": {
     "description": {
       "fr": "Façades ventilées · Toitures plates · Charpentes · Couvertures · Maisons · Annexes ",
-      "de": "Hinterlüftete Fassaden · Flachdächer · Holzkonstruktionen · Dachdeckungen · Häuser · Anbauten"
+      "de": "Hinterlüftete Fassaden · Flachdächer · Holzkonstruktionen · Dachdeckungen · Häuser · Anbauten",
+      "en": "Ventilated façades · Flat roofs · Timber frames · Roof coverings · Houses · Extensions"
     },
     "copyright": {
       "fr": "© 2026 ROOFCON — Tous droits réservés.",
-      "de": "© 2026 ROOFCON — Alle Rechte vorbehalten."
+      "de": "© 2026 ROOFCON — Alle Rechte vorbehalten.",
+      "en": "© 2026 ROOFCON — All rights reserved."
     }
   },
   "methode": {
@@ -785,15 +890,18 @@
   "currentProjects": {
     "kicker": {
       "fr": "PROJETS EN COURS",
-      "de": "AKTUELLE PROJEKTE"
+      "de": "AKTUELLE PROJEKTE",
+      "en": "Current projects"
     },
     "title": {
       "fr": "Des projets actuellement en réalisation",
-      "de": "Aktuelle Projekte in der Umsetzung"
+      "de": "Aktuelle Projekte in der Umsetzung",
+      "en": "Projects currently under construction"
     },
     "intro": {
       "fr": "Découvrez quelques-uns des projets actuellement réalisés par les équipes ROOFCON au Luxembourg et dans la Grande Région. De la préparation à la mise en œuvre sur chantier, nos équipes assurent chaque étape avec la même exigence de précision, de qualité et de savoir-faire.",
-      "de": "Entdecken Sie eine Auswahl der Projekte, die derzeit von den ROOFCON-Teams in Luxemburg und der Großregion umgesetzt werden. Von der Vorbereitung bis zur Ausführung auf der Baustelle begleiten unsere Teams jeden Schritt mit dem gleichen Anspruch an Präzision, Qualität und handwerkliches Know-how."
+      "de": "Entdecken Sie eine Auswahl der Projekte, die derzeit von den ROOFCON-Teams in Luxemburg und der Großregion umgesetzt werden. Von der Vorbereitung bis zur Ausführung auf der Baustelle begleiten unsere Teams jeden Schritt mit dem gleichen Anspruch an Präzision, Qualität und handwerkliches Know-how.",
+      "en": "Discover some of the projects currently being carried out by the ROOFCON teams in Luxembourg and the Greater Region."
     },
     "items": [
       {
@@ -802,7 +910,8 @@
         "category": "facades",
         "title": {
           "fr": "Bureaux à Mönchengladbach",
-          "de": "Büros in Mönchengladbach"
+          "de": "Büros in Mönchengladbach",
+          "en": "Offices in Mönchengladbach"
         },
         "address": "Einruhrstraße 100 41199 Mönchengladbach",
         "latitude": 51.1412553,
@@ -821,11 +930,13 @@
     "home": {
       "title": {
         "fr": "ROOFCON | Construction bois, toitures & façades au Luxembourg",
-        "de": "ROOFCON | Holzbau, Dächer & Fassaden in Luxemburg"
+        "de": "ROOFCON | Holzbau, Dächer & Fassaden in Luxemburg",
+        "en": "ROOFCON | Timber construction, roofs & façades in Luxembourg"
       },
       "description": {
         "fr": "ROOFCON accompagne vos projets de construction et de rénovation au Luxembourg et dans la Grande Région : charpentes, toitures, couvertures, façades ventilées et constructions en ossature bois.",
-        "de": "ROOFCON begleitet Ihre Bau- und Renovierungsprojekte in Luxemburg und der Großregion: Holzbau, Dachkonstruktionen, Dacheindeckungen, hinterlüftete Fassaden und Holzrahmenbau."
+        "de": "ROOFCON begleitet Ihre Bau- und Renovierungsprojekte in Luxemburg und der Großregion: Holzbau, Dachkonstruktionen, Dacheindeckungen, hinterlüftete Fassaden und Holzrahmenbau.",
+        "en": "ROOFCON supports your construction and renovation projects in Luxembourg and the Greater Region: timber frames, roofs, roof coverings, ventilated façades and timber-frame constructions."
       }
     },
     "services": {
